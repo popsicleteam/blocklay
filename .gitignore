@@ -169,14 +169,17 @@ dist
 .pnp.\*
 
 # IntelliJ based IDEs
+
 .idea
 
 # Finder (MacOS) folder config
+
 .DS_Store
 
-# bun
+# Bun
+
 bun.lock*
 
-#zed
+# Zed
+
 .zed/
-arduino_cli/
