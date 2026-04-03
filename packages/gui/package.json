@@ -1,0 +1,16 @@
+{
+  "name": "@blocklay/gui",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Yeqin Gong",
+  "type": "module",
+  "exports": {
+    ".": "./src/main.js"
+  },
+  "scripts": {
+    "playground": "bun ./playground/**/*.html"
+  },
+  "dependencies": {
+    "two.js": "catalog:"
+  }
+}
