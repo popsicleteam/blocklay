@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>Two.js 交互式按钮</title>
+    <link
+      href="../style.css"
+      rel="stylesheet"
+    />
+    <script
+      src="./main.js"
+      type="module"
+    ></script>
+  </head>
+  <body>
+    <div id="two-container"></div>
+
+    <div
+      class="control-panel collapsed"
+      id="controlPanel"
+    >
+      <div class="panel-header">
+        <div class="panel-title">🎮 按钮属性调节 <span>实时</span></div>
+        <div class="toggle-icon">▼</div>
+      </div>
+      <div class="panel-content">
+        <div class="section-title">📌 基础样式</div>
+        <div class="ctrl-group">
+          <label>🎨 填充色</label
+          ><input
+            type="color"
+            id="fillColorPicker"
+            value="#3b82f6"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🖌️ 边框色</label
+          ><input
+            type="color"
+            id="strokeColorPicker"
+            value="#ffffff"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📏 边框粗细</label
+          ><input
+            type="number"
+            id="strokeWidthSlider"
+            value="0"
+            step="0.5"
+            min="0"
+            max="8"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📝 文本</label
+          ><input
+            type="text"
+            id="buttonTextInput"
+            value="Button"
+            maxlength="12"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>✏️ 文字颜色</label
+          ><input
+            type="color"
+            id="textColorPicker"
+            value="#ffffff"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🔤 文字大小</label
+          ><input
+            type="number"
+            id="fontSizeSlider"
+            value="12"
+            step="1"
+            min="12"
+            max="48"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📝 字体</label
+          ><select id="fontFamilySelect">
+            <option value="Inter, system-ui, sans-serif">Inter (默认)</option>
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Helvetica, sans-serif">Helvetica</option>
+            <option value="'Segoe UI', system-ui">Segoe UI</option>
+            <option value="'Roboto', sans-serif">Roboto</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+            <option value="'Courier New', monospace">Courier New</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label>💪 字重</label
+          ><select id="fontWeightSelect">
+            <option value="normal">Normal (400)</option>
+            <option value="500">Medium (500)</option>
+            <option value="600">SemiBold (600)</option>
+            <option value="bold">Bold (700)</option>
+            <option value="800">ExtraBold (800)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label>📏 宽度</label
+          ><input
+            type="number"
+            id="widthSlider"
+            value="80"
+            step="5"
+            min="100"
+            max="280"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📏 高度</label
+          ><input
+            type="number"
+            id="heightSlider"
+            value="32"
+            step="4"
+            min="44"
+            max="120"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🔘 圆角</label
+          ><input
+            type="number"
+            id="radiusSlider"
+            value="4"
+            step="2"
+            min="8"
+            max="50"
+          />
+        </div>
+
+        <div class="section-title">🎭 交互样式</div>
+        <div class="ctrl-group">
+          <label>🟢 悬停填充色</label
+          ><input
+            type="color"
+            id="hoverFillColorPicker"
+            value="#3b82f6"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🖌️ 悬停边框色</label
+          ><input
+            type="color"
+            id="hoverStrokeColorPicker"
+            value="#ffffff"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🔴 按下填充色</label
+          ><input
+            type="color"
+            id="pressedFillColorPicker"
+            value="#5b21b6"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🖌️ 按下边框色</label
+          ><input
+            type="color"
+            id="pressedStrokeColorPicker"
+            value="#ffffff"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🔽 按下文字颜色</label
+          ><input
+            type="color"
+            id="pressedTextColorPicker"
+            value="#e2e8f0"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>✨ 光晕颜色</label
+          ><input
+            type="color"
+            id="glowColorPicker"
+            value="#f59e0b"
+          />
+        </div>
+
+        <div class="section-title">⚡ 光晕动画参数</div>
+        <div class="ctrl-group">
+          <label>📏 最大超出(px)</label
+          ><input
+            type="number"
+            id="glowMaxExtra"
+            value="8"
+            step="2"
+            min="4"
+            max="32"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📏 扩展步长(px)</label
+          ><input
+            type="number"
+            id="glowStepExpand"
+            value="1"
+            step="1"
+            min="1"
+            max="8"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🌫️ 初始透明度</label
+          ><input
+            type="number"
+            id="glowStartOpacity"
+            value="0.4"
+            step="0.05"
+            min="0.1"
+            max="1"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🌫️ 淡出步长</label
+          ><input
+            type="number"
+            id="glowFadeStep"
+            value="0.02"
+            step="0.005"
+            min="0.005"
+            max="0.1"
+          />
+        </div>
+
+        <hr />
+        <div style="font-size: 10px; text-align: center; margin-top: 8px; opacity: 0.6">
+          ✔️ 事件: pointerenter | move | down | up | click | leave | cancel<br />
+          📡 所有事件日志输出至控制台<br />
+          🔘 圆角自动限制 ≤ min(宽度/2, 高度/2)<br />
+          🖱️ 鼠标移入按钮区域自动变为手型<br />
+          ✨ 点击按钮时光晕扩散（可调颜色、大小、速度、透明度）
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

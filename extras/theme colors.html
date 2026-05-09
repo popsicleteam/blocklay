@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Blocklay · 全色展示 · 双按钮动态配色</title>
+    <style>
+      /* ----- CSS 变量 (亮模式 默认) ----- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      body {
+        font-family:
+          'Inter',
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        background-color: var(--bg);
+        color: var(--text-primary);
+        line-height: 1.5;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+        margin: 0;
+      }
+
+      /* 亮模式变量 (根) */
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --primary: #7c3aed; /* 炫紫 */
+        --primary-dark: #5b21b6; /* 深紫 */
+        --secondary: #3b82f6; /* 亮蓝 */
+        --accent: #f59e0b; /* 琥珀橙 */
+        --success: #10b981; /* 翠绿 */
+        --error: #dc2626; /* 错误红 */
+        --text-primary: #1e293b; /* 主要文字 */
+        --text-secondary: #64748b; /* 次要文字 */
+        --text-extra: #2d3748; /* 额外文字 */
+        --border: #e2e8f0;
+        --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        --hover-scale: scale(1.02);
+
+        /* 积木分类色 (亮) */
+        --color-motion: #4c97ff; /* 运动 */
+        --color-looks: #9966ff; /* 外观 */
+        --color-sound: #cf63cf; /* 声音 */
+        --color-event: #ffbf00; /* 事件 */
+        --color-control: #ff8c42; /* 控制 */
+        --color-sensing: #5cb1d6; /* 侦测 */
+        --color-operators: #59c059; /* 运算 */
+        --color-text: #e67e22; /* 文本 */
+        --color-pin: #1abc9c; /* 引脚 */
+        --color-variables: #f39c12; /* 变量 */
+        --color-data: #d35400; /* 数据 (原列表) */
+        --color-extensions: #8e44ad; /* 扩展 */
+        --color-myblocks: #e63946; /* 自制积木 */
+        --color-protocol: #2471a3; /* 协议 */
+        --color-operation: #f7dc6f; /* 操作 */
+        --color-note: #fff2b5; /* 注释 */
+      }
+
+      /* 暗模式变量 (定义在 body.dark 上，覆盖根变量) */
+      body.dark {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --primary: #a78bfa; /* 浅紫 */
+        --primary-dark: #8b5cf6; /* 深紫（暗） */
+        --secondary: #60a5fa; /* 亮蓝 */
+        --accent: #fbbf24; /* 琥珀黄 */
+        --success: #34d399; /* 翠绿 */
+        --error: #f87171; /* 错误红 */
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-extra: #e2e8f0;
+        --border: #334155;
+        --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+
+        /* 积木分类色 (暗) */
+        --color-motion: #5aa9ff;
+        --color-looks: #b085ff;
+        --color-sound: #e08ce0;
+        --color-event: #ffcc33;
+        --color-control: #ffa75e;
+        --color-sensing: #6fc1e0;
+        --color-operators: #6cd96c;
+        --color-text: #f39c12;
+        --color-pin: #3fcfb0;
+        --color-variables: #f5b041;
+        --color-data: #e67e22; /* 数据 (暗) */
+        --color-extensions: #af7ac5;
+        --color-myblocks: #ff5a5a;
+        --color-protocol: #5dade2;
+        --color-operation: #f9e79f;
+        --color-note: #fff3b0;
+      }
+
+      /* 容器 */
+      .container {
+        max-width: 1100px;
+        width: 100%;
+        background-color: var(--surface);
+        border-radius: 2rem;
+        padding: 2rem;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border);
+      }
+
+      /* 头部 */
+      .header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .logo-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        background: var(--primary);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+      }
+
+      .logo-text {
+        font-size: 1.8rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .logo-text span {
+        color: var(--primary);
+      }
+
+      .theme-toggle {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        padding: 0.6rem 1.4rem;
+        border-radius: 40px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.2s;
+      }
+
+      .theme-toggle:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      /* 描述 */
+      .subhead {
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+        border-left: 4px solid var(--accent);
+        padding-left: 1rem;
+      }
+
+      /* 品牌色盘 */
+      .palette-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .color-card {
+        background: var(--bg);
+        border-radius: 1rem;
+        padding: 0.8rem 0.4rem;
+        text-align: center;
+        border: 1px solid var(--border);
+        transition: transform 0.1s;
+      }
+
+      .color-card:hover {
+        transform: var(--hover-scale);
+      }
+
+      .color-swatch {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        margin: 0 auto 0.6rem;
+        border: 2px solid var(--surface);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .color-name {
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-secondary);
+      }
+
+      .color-hex {
+        font-family: monospace;
+        font-size: 0.75rem;
+        color: var(--text-primary);
+        background: var(--surface);
+        padding: 0.2rem 0.4rem;
+        border-radius: 20px;
+        display: inline-block;
+        margin-top: 0.3rem;
+      }
+
+      /* 积木分类网格 */
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 1.2rem;
+        margin: 1.5rem 0 2.5rem;
+      }
+
+      .category-item {
+        text-align: center;
+      }
+
+      .category-block {
+        width: 100%;
+        aspect-ratio: 1/1;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        box-shadow:
+          0 6px 0 rgba(0, 0, 0, 0.1),
+          0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: transform 0.15s;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .category-block:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow:
+          0 10px 0 rgba(0, 0, 0, 0.1),
+          0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .category-label {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        background: var(--bg);
+        padding: 0.2rem 0.6rem;
+        border-radius: 30px;
+        display: inline-block;
+        border: 1px solid var(--border);
+        margin-top: 0.3rem;
+      }
+
+      .category-hex {
+        font-family: monospace;
+        font-size: 0.7rem;
+        color: var(--text-secondary);
+        background: var(--surface);
+        padding: 0.15rem 0.4rem;
+        border-radius: 12px;
+        display: inline-block;
+        margin-top: 0.25rem;
+        border: 1px solid var(--border);
+      }
+
+      /* 动态积木色块类 */
+      .block-motion {
+        background: var(--color-motion);
+      }
+      .block-looks {
+        background: var(--color-looks);
+      }
+      .block-sound {
+        background: var(--color-sound);
+      }
+      .block-event {
+        background: var(--color-event);
+      }
+      .block-control {
+        background: var(--color-control);
+      }
+      .block-sensing {
+        background: var(--color-sensing);
+      }
+      .block-operators {
+        background: var(--color-operators);
+      }
+      .block-text {
+        background: var(--color-text);
+      }
+      .block-pin {
+        background: var(--color-pin);
+      }
+      .block-variables {
+        background: var(--color-variables);
+      }
+      .block-data {
+        background: var(--color-data);
+      }
+      .block-extensions {
+        background: var(--color-extensions);
+      }
+      .block-myblocks {
+        background: var(--color-myblocks);
+      }
+      .block-protocol {
+        background: var(--color-protocol);
+      }
+      .block-operation {
+        background: var(--color-operation);
+      }
+      .block-note {
+        background: var(--color-note);
+        color: #1e293b;
+        text-shadow: none;
+      }
+      body.dark .block-note {
+        color: #0f172a;
+      }
+
+      /* 按钮区域 */
+      .buttons-showcase {
+        margin-bottom: 2.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .btn {
+        padding: 0.7rem 1.8rem;
+        border-radius: 40px;
+        font-weight: 500;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.15s;
+        border: 1px solid transparent;
+      }
+
+      /* 主要按钮：悬停用辅助蓝，按下用主色深 */
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+      }
+      .btn-primary:hover {
+        background: var(--secondary);
+        transform: scale(1.02);
+        box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+      }
+      .btn-primary:active {
+        background: var(--primary-dark);
+        transform: scale(0.98);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      /* 线框按钮：悬停边框/文字变辅助蓝，按下边框/文字变主色深 */
+      .btn-outline {
+        background: transparent;
+        color: var(--text-primary);
+        border: 1.5px solid var(--border);
+      }
+      .btn-outline:hover {
+        border-color: var(--secondary);
+        color: var(--secondary);
+        transform: scale(1.02);
+      }
+      .btn-outline:active {
+        border-color: var(--primary-dark);
+        color: var(--primary-dark);
+        background: rgba(124, 58, 237, 0.08);
+        transform: scale(0.98);
+      }
+
+      /* 错误示例 */
+      .error-message {
+        background: var(--error);
+        color: white;
+        padding: 0.5rem 1.2rem;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 4px 8px rgba(220, 38, 38, 0.2);
+      }
+
+      /* 额外文字示例 */
+      .extra-text-sample {
+        color: var(--text-extra);
+        background: var(--bg);
+        padding: 0.3rem 1rem;
+        border-radius: 30px;
+        border: 1px solid var(--border);
+        font-size: 0.9rem;
+      }
+
+      /* 卡片示例 */
+      .card-showcase {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .card {
+        background: var(--bg);
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+        border: 1px solid var(--border);
+        transition: transform 0.1s;
+      }
+
+      .card:hover {
+        transform: var(--hover-scale);
+      }
+
+      .card-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+      }
+
+      .card-text {
+        color: var(--text-secondary);
+        margin-bottom: 1.2rem;
+        font-size: 0.95rem;
+      }
+
+      .card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .tag {
+        background: var(--primary);
+        color: white;
+        padding: 0.2rem 1rem;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .sparkle {
+        display: inline-block;
+        font-size: 1.2rem;
+        animation: sparkle 1.5s infinite;
+      }
+
+      @keyframes sparkle {
+        0% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.1);
+          color: var(--accent);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .footer-note {
+        margin-top: 2rem;
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border);
+        padding-top: 1.5rem;
+      }
+
+      @media (max-width: 600px) {
+        .card-showcase {
+          grid-template-columns: 1fr;
+        }
+        .header {
+          flex-direction: column;
+          align-items: start;
+          gap: 1rem;
+        }
+        .category-grid {
+          gap: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- 头部 -->
+      <div class="header">
+        <div class="logo-area">
+          <div class="logo-icon">B</div>
+          <div class="logo-text">block<span>lay</span></div>
+        </div>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+        >
+          <span
+            class="icon"
+            id="toggleIcon"
+            >☀️</span
+          >
+          <span id="toggleText">暗色模式</span>
+        </button>
+      </div>
+
+      <!-- 简介 -->
+      <div class="subhead">⚡ 全色展示 · 按钮悬停辅助蓝 · 按下主色深 · 动态色值</div>
+
+      <!-- 品牌色盘 -->
+      <div
+        class="section-title"
+        style="margin-bottom: 1rem"
+      >
+        🎨 品牌色系
+        <span
+          class="badge"
+          style="
+            background: var(--accent);
+            color: #1e293b;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 500;
+          "
+          >共10色</span
+        >
+      </div>
+      <div
+        class="palette-grid"
+        id="colorPaletteGrid"
+      ></div>
+
+      <!-- 积木分类色块展示 (16色，移除字典，列表→数据) -->
+      <div class="section-title">
+        🧩 积木分类色（16色）
+        <span
+          class="badge"
+          style="
+            background: var(--accent);
+            color: #1e293b;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 500;
+          "
+          >变量/数据同色系</span
+        >
+      </div>
+      <div
+        class="category-grid"
+        id="categoryGrid"
+      ></div>
+
+      <!-- 按钮区域 (两种按钮) -->
+      <div class="buttons-showcase">
+        <button class="btn btn-primary">主要按钮</button>
+        <button class="btn btn-outline">线框按钮</button>
+        <div class="error-message">⛔ 错误示例</div>
+        <span class="extra-text-sample">📝 额外文字</span>
+        <span class="sparkle">✨</span>
+      </div>
+
+      <!-- 卡片示例 -->
+      <div class="card-showcase">
+        <div class="card">
+          <div class="card-title">⚡ 极光脉冲</div>
+          <div class="card-text">用炫紫与琥珀橙搭建逻辑，每一块积木都严丝合缝。未来感配色让思维跳跃。</div>
+          <div class="card-meta">
+            <span class="tag">新模块</span>
+            <span style="color: var(--accent)">▶ 尝试一下</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🧱 榫卯 · Blocklay</div>
+          <div class="card-text">像东方智慧一样精准，咔哒一声，积木咬合。暗夜模式下色彩更闪耀。</div>
+          <div class="card-meta">
+            <span class="tag">即将发布</span>
+            <span style="color: var(--secondary)">✨ 预约</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部 -->
+      <div class="footer-note">Blocklay · 全色展示 · 按钮悬停辅助蓝，按下主色深 · 动态色值 · 亮/暗双主题</div>
+    </div>
+
+    <script>
+      (function () {
+        // 非积木颜色列表
+        const brandColors = [
+          { name: '主品牌', varName: 'primary' },
+          { name: '主色深(按下)', varName: 'primary-dark' },
+          { name: '辅助蓝(悬停)', varName: 'secondary' },
+          { name: '琥珀/强调', varName: 'accent' },
+          { name: '翠绿/成功', varName: 'success' },
+          { name: '错误色', varName: 'error' },
+          { name: '主要文字', varName: 'text-primary' },
+          { name: '次要文字', varName: 'text-secondary' },
+          { name: '额外文字', varName: 'text-extra' },
+          { name: '表面色', varName: 'surface' },
+        ];
+
+        // 积木颜色列表 (移除字典，列表→数据)
+        const blockColors = [
+          { name: '运动', varName: 'color-motion', icon: '⚡' },
+          { name: '外观', varName: 'color-looks', icon: '🎨' },
+          { name: '声音', varName: 'color-sound', icon: '🔊' },
+          { name: '事件', varName: 'color-event', icon: '📅' },
+          { name: '控制', varName: 'color-control', icon: '🎮' },
+          { name: '侦测', varName: 'color-sensing', icon: '👀' },
+          { name: '运算', varName: 'color-operators', icon: '➕' },
+          { name: '文本', varName: 'color-text', icon: '🔤' },
+          { name: '引脚', varName: 'color-pin', icon: '🔌' },
+          { name: '变量', varName: 'color-variables', icon: '📦' },
+          { name: '数据', varName: 'color-data', icon: '📊' }, // 原列表，更名为数据，图标更换为数据图表
+          { name: '扩展', varName: 'color-extensions', icon: '🧩' },
+          { name: '协议', varName: 'color-protocol', icon: '📡' },
+          { name: '操作', varName: 'color-operation', icon: '🕹️' },
+          { name: '注释', varName: 'color-note', icon: '📝' },
+          { name: '自制积木', varName: 'color-myblocks', icon: '⚠️' },
+        ];
+
+        // 从 body 元素获取计算样式（暗模式变量定义在 body.dark 上）
+        function getComputedColor(varName) {
+          const style = getComputedStyle(document.body);
+          return style.getPropertyValue(`--${varName}`).trim();
+        }
+
+        function renderBrandPalette() {
+          const container = document.getElementById('colorPaletteGrid');
+          if (!container) return;
+          let html = '';
+          for (let color of brandColors) {
+            const colorValue = getComputedColor(color.varName);
+            html += `
+                        <div class="color-card">
+                            <div class="color-swatch" style="background: ${colorValue};"></div>
+                            <div class="color-name">${color.name}</div>
+                            <div class="color-hex">${colorValue}</div>
+                        </div>
+                    `;
+          }
+          container.innerHTML = html;
+        }
+
+        function renderBlockGrid() {
+          const container = document.getElementById('categoryGrid');
+          if (!container) return;
+          let html = '';
+          for (let block of blockColors) {
+            const colorValue = getComputedColor(block.varName);
+            const isNote = block.varName === 'color-note';
+            const textColor = isNote ? '#1E293B' : 'white';
+            const textShadow = isNote ? 'none' : '0 2px 4px rgba(0,0,0,0.3)';
+            const blockClass = `block-${block.varName.replace('color-', '')}`;
+            html += `
+                        <div class="category-item">
+                            <div class="category-block ${blockClass}" style="background: ${colorValue}; color: ${textColor}; text-shadow: ${textShadow};">${block.icon}</div>
+                            <div class="category-label">${block.name}</div>
+                            <div class="category-hex">${colorValue}</div>
+                        </div>
+                    `;
+          }
+          container.innerHTML = html;
+        }
+
+        function updateAllColors() {
+          renderBrandPalette();
+          renderBlockGrid();
+        }
+
+        // 主题切换逻辑
+        const body = document.body;
+        const toggleBtn = document.getElementById('themeToggle');
+        const toggleIcon = document.getElementById('toggleIcon');
+        const toggleText = document.getElementById('toggleText');
+
+        function setTheme(isDark) {
+          if (isDark) {
+            body.classList.add('dark');
+            toggleIcon.textContent = '🌙';
+            toggleText.textContent = '亮色模式';
+          } else {
+            body.classList.remove('dark');
+            toggleIcon.textContent = '☀️';
+            toggleText.textContent = '暗色模式';
+          }
+          updateAllColors();
+        }
+
+        toggleBtn.addEventListener('click', () => {
+          const nowDark = body.classList.contains('dark');
+          setTheme(!nowDark);
+        });
+
+        // 初始化
+        const isDark = body.classList.contains('dark');
+        setTheme(isDark);
+      })();
+    </script>
+  </body>
+</html>

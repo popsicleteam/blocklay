@@ -1,0 +1,50 @@
+import { useCallback } from 'preact/hooks';
+import { useSignal } from '@preact/signals';
+
+import { surface } from '../../theme';
+import { defaultRightDockWidth } from '../right-dock';
+
+import { defaultLeftDockWidth } from './index';
+
+const minWidth = 360;
+
+export function Agent() {
+  const dockWidth = useSignal(parseInt(localStorage['ui:agentWidth'] ?? defaultLeftDockWidth));
+
+  const handleResize = useCallback((e) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startWidth = dockWidth.value;
+    const rightDockWidth = parseInt(localStorage['ui:rightDockWidth'] ?? defaultRightDockWidth);
+    const maxWidth = window.innerWidth - rightDockWidth - 200;
+    const resizePreview = (e) => {
+      let width = startWidth + (e.clientX - startX);
+      if (width > maxWidth) width = maxWidth;
+      if (width < minWidth) width = minWidth;
+      if (isNaN(width)) width = parseInt(localStorage['ui:agentWidth'] ?? defaultLeftDockWidth);
+      dockWidth.value = width;
+    };
+    document.addEventListener('pointermove', resizePreview);
+    document.addEventListener('pointerup', () => {
+      localStorage['ui:agentWidth'] = dockWidth.value;
+      localStorage['ui:leftDockWidth'] = dockWidth.value;
+      document.removeEventListener('pointermove', resizePreview);
+    });
+  }, []);
+
+  return (
+    <div
+      class={surface({
+        class: 'z-10 flex',
+      })}
+      style={{ width: `${dockWidth.value}px` }}
+    >
+      <div class="grow"></div>
+
+      <div
+        class="w-0.75 h-full border-r border-gray-200 dark:border-gray-700 cursor-col-resize"
+        onPointerDown={handleResize}
+      ></div>
+    </div>
+  );
+}

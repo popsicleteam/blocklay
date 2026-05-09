@@ -3,14 +3,19 @@
   "version": "0.1.0",
   "license": "MIT",
   "author": "Yeqin Gong",
-  "type": "module",
-  "exports": {
-    ".": "./src/main.js"
-  },
-  "scripts": {
-    "playground": "bun ./playground/**/*.html"
-  },
   "dependencies": {
+    "@blocklay/blocks": "workspace:*",
+    "@blocklay/core": "workspace:*",
+    "@blocklay/i18n": "workspace:*",
+    "@preact/signals": "catalog:",
+    "preact": "catalog:",
+    "preact-i18n": "catalog:",
+    "tailwind-variants": "catalog:",
+    "tailwindcss": "^4.2.4",
     "two.js": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "^4.2.4",
+    "@tailwindcss/oxide": "^4.2.4"
   }
 }

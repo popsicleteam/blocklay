@@ -1,0 +1,35 @@
+language = "English"
+
+[menu.file]
+title = "File"
+new = "New"
+open = "Open..."
+openRemote = "Open Remote..."
+save = "Save"
+saveAs = "Save As..."
+export = "Export Blocks As..."
+
+[menu.edit]
+title = "Edit"
+undo = "Undo"
+redo = "Redo"
+cut = "Cut"
+copy = "Copy"
+paste = "Paste"
+delete = "Delete"
+
+[menu.user]
+signUp = "Sign Up"
+signIn = "Sign In"
+signOut = "Sign Out"
+about = "About..."
+settings = "Settings"
+
+[menu.device]
+connectBLE = "Connect via BLE"
+connectUSB = "Connect via USB"
+disconnect = "Disconnect"
+play = "Play"
+stop = "Stop"
+reset = "Reset"
+firmware = "Update Firmware on Board..."

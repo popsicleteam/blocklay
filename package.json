@@ -8,18 +8,16 @@
       "packages/*"
     ],
     "catalog": {
-      "alien-signals": "^3.1.2",
+      "@preact/signals": "latest",
+      "preact": "latest",
+      "preact-i18n": "preactx",
+      "tailwind-variants": "latest",
       "two.js": "latest"
     }
   },
   "scripts": {
-    "dev": "cd packages/app && bun ./src/index.html --watch",
-    "_build": "bun build --outdir ../../dist --target browser --format esm --env PUBLIC_* --drop console --splitting --production",
-    "prebuild": "rm -rf ./dist && cd packages/app",
-    "build": "bun run _build -- ./src/main.js",
-    "publish": "bun run _build -- ./src/index.html --feature WEB"
-  },
-  "devDependencies": {
-    "shx": "^0.4.0"
+    "dev": "cd packages/gui && bun ./src/index.html --hot",
+    "_build": "rm -rf ./dist && cd packages/gui && bun ./bundler/build.js",
+    "build": "bun run _build"
   }
 }
