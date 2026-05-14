@@ -1,0 +1,30 @@
+import { name, version } from './package.json';
+
+export default {
+  app: {
+    name,
+    version,
+    identifier: `${name}.popsicle.team`,
+  },
+  runtime: {
+    exitOnLastWindowClosed: true,
+  },
+  build: {
+    bun: {
+      entrypoint: 'packages/app/bun/main.js',
+      minify: Bun.env.NODE_ENV === 'production',
+    },
+    copy: {
+      dist: 'views/mainview',
+    },
+    mac: {
+      bundleCEF: false,
+    },
+    linux: {
+      bundleCEF: false,
+    },
+    win: {
+      bundleCEF: false,
+    },
+  },
+};

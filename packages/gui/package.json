@@ -5,17 +5,15 @@
   "author": "Yeqin Gong",
   "dependencies": {
     "@blocklay/blocks": "workspace:*",
-    "@blocklay/core": "workspace:*",
     "@blocklay/i18n": "workspace:*",
+    "@blocklay/utils": "workspace:*",
     "@preact/signals": "catalog:",
+    "hotkeys-js": "^4.0.4",
     "preact": "catalog:",
     "preact-i18n": "catalog:",
+    "tailwind-merge": "catalog:",
     "tailwind-variants": "catalog:",
     "tailwindcss": "^4.2.4",
     "two.js": "catalog:"
-  },
-  "devDependencies": {
-    "@tailwindcss/node": "^4.2.4",
-    "@tailwindcss/oxide": "^4.2.4"
   }
 }

@@ -4,9 +4,7 @@ import { useSignal } from '@preact/signals';
 import { surface } from '../../theme';
 import { defaultLeftDockWidth } from '../left-dock';
 
-import { defaultRightDockWidth } from './index';
-
-const minWidth = 300;
+import { defaultRightDockWidth, minRightDockWidth } from './index';
 
 export function PropertySheet() {
   const dockWidth = useSignal(parseInt(localStorage['ui:propertySheetWidth'] ?? defaultRightDockWidth));
@@ -20,7 +18,7 @@ export function PropertySheet() {
     const resizePreview = (e) => {
       let width = startWidth - (e.clientX - startX);
       if (width > maxWidth) width = maxWidth;
-      if (width < minWidth) width = minWidth;
+      if (width < minRightDockWidth) width = minRightDockWidth;
       if (isNaN(width)) width = parseInt(localStorage['ui:propertySheetWidth'] ?? defaultRightDockWidth);
       dockWidth.value = width;
     };

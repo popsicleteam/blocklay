@@ -1,7 +1,7 @@
 import { render } from 'preact';
 import './tailwind.css';
 
-import { ThemeProvider } from '@blocklay/core';
+import { ThemeProvider } from '@blocklay/utils';
 import { LocaleProvider } from '@blocklay/i18n';
 
 import { DocksProvider } from './lib/docks';

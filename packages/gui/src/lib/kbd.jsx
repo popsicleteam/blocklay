@@ -1,18 +1,58 @@
-import { CmdIcon, ShiftIcon, BackspaceIcon, EnterIcon } from './kbd-icons';
+import { cn } from 'tailwind-variants';
 
-const isMac = navigator.platform.includes('Mac');
+import { isMac } from './ismac';
+import { CmdIcon, ShiftIcon, CtrlIcon, BackspaceIcon, EnterIcon } from './kbd-icons';
 
-export const kbd = (keys) =>
-  Array.isArray(keys)
-    ? keys.map((key, i) =>
+const unifiedKeys = (keys) => {
+  return keys
+    .replace(/\s+/g, '')
+    .split('+')
+    .map((key) =>
+      isMac
+        ? key === 'cmd'
+          ? 'command'
+          : key === 'enter'
+            ? 'return'
+            : key === 'back'
+              ? 'backspace'
+              : key
+        : key === 'cmd'
+          ? 'ctrl'
+          : key === 'return'
+            ? 'enter'
+            : key === 'back'
+              ? 'backspace'
+              : key,
+    )
+    .join('+');
+};
+
+export const Kbd = ({ class: classNames, keys }) => (
+  <kbd
+    class={cn(
+      'text-xs px-1 h-4',
+      'rounded-sm inline-flex gap-0.5 items-center',
+      'bg-gray-200/40 dark:bg-gray-700/40',
+      'group-hover:bg-gray-300/60 dark:group-hover:bg-gray-600/60',
+      'border border-gray-200 dark:border-gray-700',
+      'group-hover:border-gray-300 dark:group-hover:border-gray-600',
+      classNames,
+    )}
+  >
+    {keys
+      .replace(/\s+/g, '')
+      .split('+')
+      .map((key, i) =>
         isMac ? (
-          key === 'cmd' ? (
+          key === 'command' ? (
             <CmdIcon />
           ) : key === 'shift' ? (
             <ShiftIcon />
+          ) : key === 'ctrl' ? (
+            <CtrlIcon />
           ) : key === 'backspace' ? (
             <BackspaceIcon />
-          ) : key === 'enter' ? (
+          ) : key === 'return' ? (
             <EnterIcon />
           ) : (
             key.replace(/\b\w/g, (char) => char.toUpperCase())
@@ -22,5 +62,36 @@ export const kbd = (keys) =>
         ) : (
           `${i === 0 ? '' : '+'}${key.replace(/\b\w/g, (char) => char.toUpperCase())}`
         ),
-      )
-    : keys;
+      )}
+  </kbd>
+);
+
+export const HotKeys = {
+  // Status bar
+  LeftDock: unifiedKeys('cmd+b'),
+  BottomDock: unifiedKeys('cmd+j'),
+  RightDock: unifiedKeys('cmd+k'),
+  ToolboxPanel: unifiedKeys('cmd+u'),
+  ExtensionsPanel: unifiedKeys('shift+cmd+x'),
+  AgentPanel: unifiedKeys('cmd+/'),
+  DataGraphPanel: unifiedKeys('cmd+g'),
+  TerminalPanel: unifiedKeys('ctrl+`'),
+  PropertySheetPanel: unifiedKeys('cmd+p'),
+  FileExplorerPanel: unifiedKeys('shift+cmd+f'),
+  // File menu
+  New: unifiedKeys('cmd+n'),
+  Open: unifiedKeys('cmd+o'),
+  Save: unifiedKeys('cmd+s'),
+  // Edit menu
+  Undo: unifiedKeys('cmd+z'),
+  Redo: unifiedKeys('shift+cmd+z'),
+  Cut: unifiedKeys('cmd+x'),
+  Copy: unifiedKeys('cmd+c'),
+  Paste: unifiedKeys('cmd+v'),
+  Delete: unifiedKeys('back'),
+  // Device menu
+  Run: unifiedKeys('cmd+return'),
+  Stop: unifiedKeys('esc'),
+  // User menu
+  Settings: unifiedKeys('cmd+,'),
+};

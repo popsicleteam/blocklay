@@ -3,12 +3,10 @@ import { useSignal } from '@preact/signals';
 
 import { surface } from '../../theme';
 
-import { defaultBottomDockHeight } from './index';
+import { defaultBottomDockHeight, minBottomDockHeight } from './index';
 
-const minHeight = 100;
-
-export function ChipInfo() {
-  const dockHeight = useSignal(parseInt(localStorage['ui:chipInfoHeight'] ?? defaultBottomDockHeight));
+export function DataGraph() {
+  const dockHeight = useSignal(parseInt(localStorage['ui:dataGraphHeight'] ?? defaultBottomDockHeight));
 
   const handleResize = useCallback((e) => {
     e.preventDefault();
@@ -18,13 +16,13 @@ export function ChipInfo() {
     const resizePreview = (e) => {
       let height = startHeight - (e.clientY - startY);
       if (height > maxHeight) height = maxHeight;
-      if (height < minHeight) height = minHeight;
-      if (isNaN(height)) height = parseInt(localStorage['ui:chipInfoHeight'] ?? defaultBottomDockHeight);
+      if (height < minBottomDockHeight) height = minBottomDockHeight;
+      if (isNaN(height)) height = parseInt(localStorage['ui:dataGraphHeight'] ?? defaultBottomDockHeight);
       dockHeight.value = height;
     };
     document.addEventListener('pointermove', resizePreview);
     document.addEventListener('pointerup', () => {
-      localStorage['ui:chipInfoHeight'] = dockHeight.value;
+      localStorage['ui:dataGraphHeight'] = dockHeight.value;
       localStorage['ui:bottomDockHeight'] = dockHeight.value;
       document.removeEventListener('pointermove', resizePreview);
     });

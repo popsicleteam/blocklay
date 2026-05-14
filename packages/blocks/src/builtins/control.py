@@ -7,7 +7,7 @@ zh-hans = "控制"
 
 async def wait(sec: int) -> None:
     """
-    keyword = "sleep(%1)"
+    code = "sleep(%1)"
 
     [label]
     en = "wait (sec) secs"
@@ -21,7 +21,7 @@ async def wait(sec: int) -> None:
 
 def repeat(num: int) -> None:
     """
-    keyword = "for _ in range(%1):_"
+    code = "for _ in range(%1):_"
 
     [label]
     en = ["repeat (num)", ">#repeat"]
@@ -32,7 +32,7 @@ def repeat(num: int) -> None:
 
 def forever() -> None:
     """
-    keyword = "while 1:"
+    code = "while 1:"
 
     [label]
     en = ["forever", ">#repeat"]
@@ -46,7 +46,7 @@ def forever() -> None:
 
 def ifthen(cond: bool) -> None:
     """
-    keyword = "if %1:_"
+    code = "if %1:_"
 
     [label]
     en = "if <cond> then"
@@ -57,7 +57,7 @@ def ifthen(cond: bool) -> None:
 
 def ifelse(cond: bool) -> None:
     """
-    keywords = ["if %1:_", "else:_"]
+    codes = ["if %1:_", "else:_"]
 
     [label]
     en = ["if <cond> then", "else"]
@@ -68,7 +68,7 @@ def ifelse(cond: bool) -> None:
 
 async def wait_until(cond: bool) -> None:
     """
-    keyword = "while not %1: await sleep_millisecs(1)"
+    code = "while not %1: await sleep_millisecs(1)"
 
     [label]
     en = "wait <cond>"
@@ -79,7 +79,7 @@ async def wait_until(cond: bool) -> None:
 
 def repeat_until(cond: bool) -> None:
     """
-    keyword = "while not %1:_"
+    code = "while not %1:_"
 
     [label]
     en = ["repeat until <cond>", ">#repeat"]
@@ -93,7 +93,7 @@ def repeat_until(cond: bool) -> None:
 
 def stop() -> None:
     """
-    keyword = "return"
+    code = "return"
 
     [label]
     en = "stop this script"
@@ -104,7 +104,7 @@ def stop() -> None:
 
 def stop_scripts() -> None:
     """
-    keyword = "worker.stop()"
+    code = "worker.stop()"
 
     [label]
     en = "stop other scripts"
@@ -118,7 +118,7 @@ def stop_scripts() -> None:
 
 def comment(msg: str) -> None:
     """
-    keyword = "# %1"
+    code = "# %1"
 
     [label]
     en = "# (msg)"
@@ -131,7 +131,7 @@ def comment(msg: str) -> None:
 
 async def millisecs() -> int:
     """
-    keyword = "millisecs()"
+    code = "millisecs()"
 
     [label]
     en = "running time"
@@ -142,7 +142,7 @@ async def millisecs() -> int:
 
 async def wait_ms(num: int) -> None:
     """
-    keyword = "sleep_ms(%1)"
+    code = "sleep_ms(%1)"
 
     [label]
     en = "wait (num) millisecs"
@@ -156,7 +156,7 @@ async def wait_ms(num: int) -> None:
 
 def forin_repeat(rang: range) -> None:
     """
-    keyword = "for $i in %1:_"
+    code = "for $i in %1:_"
 
     [label]
     en = ""
@@ -167,7 +167,7 @@ def forin_repeat(rang: range) -> None:
 
 def break_repeat() -> None:
     """
-    keyword = "break"
+    code = "break"
 
     [label]
     en = "exit repeat"
@@ -178,7 +178,7 @@ def break_repeat() -> None:
 
 def stopall() -> None:
     """
-    keyword = "return stop()"
+    code = "return stop()"
 
     [label]
     en = "stop all"

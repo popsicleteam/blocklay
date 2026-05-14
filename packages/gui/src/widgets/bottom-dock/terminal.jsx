@@ -3,9 +3,7 @@ import { useSignal } from '@preact/signals';
 
 import { surface } from '../../theme';
 
-import { defaultBottomDockHeight } from './index';
-
-const minHeight = 50;
+import { defaultBottomDockHeight, minBottomDockHeight } from './index';
 
 export function Terminal() {
   const dockHeight = useSignal(parseInt(localStorage['ui:terminalHeight'] ?? defaultBottomDockHeight));
@@ -18,7 +16,7 @@ export function Terminal() {
     const resizePreview = (e) => {
       let height = startHeight - (e.clientY - startY);
       if (height > maxHeight) height = maxHeight;
-      if (height < minHeight) height = minHeight;
+      if (height < minBottomDockHeight) height = minBottomDockHeight;
       if (isNaN(height)) height = parseInt(localStorage['ui:terminalHeight'] ?? defaultBottomDockHeight);
       dockHeight.value = height;
     };

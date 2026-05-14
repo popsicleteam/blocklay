@@ -1,6 +1,7 @@
 import { Text } from 'preact-i18n';
 
 import { Menu, MenuItem, MenuLine } from '../menu';
+import { HotKeys } from '../../lib/kbd';
 
 import { UndoIcon, RedoIcon, CutIcon, CopyIcon, PasteIcon, DeleteIcon } from './menu-icons';
 
@@ -9,14 +10,14 @@ export function EditMenu() {
     <Menu withIcon>
       <MenuItem
         icon={<UndoIcon />}
-        kbd={['cmd', 'z']}
+        kbd={HotKeys.Undo}
       >
         <Text id="menu.edit.undo">Undo</Text>
       </MenuItem>
 
       <MenuItem
         icon={<RedoIcon />}
-        kbd={['shift', 'cmd', 'z']}
+        kbd={HotKeys.Redo}
       >
         <Text id="menu.edit.redo">Redo</Text>
       </MenuItem>
@@ -25,28 +26,28 @@ export function EditMenu() {
 
       <MenuItem
         icon={<CutIcon />}
-        kbd={['cmd', 'x']}
+        kbd={HotKeys.Cut}
       >
         <Text id="menu.edit.cut">Cut</Text>
       </MenuItem>
 
       <MenuItem
         icon={<CopyIcon />}
-        kbd={['cmd', 'c']}
+        kbd={HotKeys.Copy}
       >
         <Text id="menu.edit.copy">Copy</Text>
       </MenuItem>
 
       <MenuItem
         icon={<PasteIcon />}
-        kbd={['cmd', 'v']}
+        kbd={HotKeys.Paste}
       >
         <Text id="menu.edit.paste">Paste</Text>
       </MenuItem>
 
       <MenuItem
         icon={<DeleteIcon />}
-        kbd={['backspace']}
+        kbd={HotKeys.Delete}
       >
         <Text id="menu.edit.delete">Delete</Text>
       </MenuItem>

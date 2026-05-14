@@ -2,7 +2,7 @@ import { tv } from 'tailwind-variants';
 
 export const button = tv({
   base: [
-    'select-none cursor-pointer inline-flex items-center',
+    'select-none cursor-pointer inline-flex items-center flex-nowrap text-nowrap',
     'border border-transparent dark:border-transparent',
     'hover:shadow-none active:shadow-none] active:translate-y-px active:scale-99',
   ],
@@ -14,7 +14,7 @@ export const button = tv({
       lg: 'text-md h-11 px-5',
     },
     shape: {
-      icon: 'rounded-sm',
+      icon: 'rounded-sm [&>svg]:flex-1',
       default: 'rounded-sm',
       rounded: 'rounded-full',
     },
@@ -33,6 +33,30 @@ export const button = tv({
         'inset-shadow-[var(--pattern-fg)_0_-2px_0_0]',
         '[--pattern-fg:var(--color-violet-800)]',
         'dark:[--pattern-fg:var(--color-violet-700)]',
+      ],
+      accent: [
+        'text-gray-50',
+        'bg-amber-500 dark:bg-amber-400 border border-amber-600 dark:border-amber-500',
+        'hover:bg-amber-600 dark:hover:bg-amber-500',
+        'inset-shadow-[var(--pattern-fg)_0_-2px_0_0]',
+        '[--pattern-fg:var(--color-amber-600)]',
+        'dark:[--pattern-fg:var(--color-amber-500)]',
+      ],
+      success: [
+        'text-gray-50',
+        'bg-emerald-500 dark:bg-emerald-400 border border-emerald-600 dark:border-emerald-500',
+        'hover:bg-emerald-600 dark:hover:bg-emerald-500',
+        'inset-shadow-[var(--pattern-fg)_0_-2px_0_0]',
+        '[--pattern-fg:var(--color-emerald-600)]',
+        'dark:[--pattern-fg:var(--color-emerald-500)]',
+      ],
+      warning: [
+        'text-gray-50',
+        'bg-red-500 dark:bg-red-400 border border-red-600 dark:border-red-500',
+        'hover:bg-red-600 dark:hover:bg-red-500',
+        'inset-shadow-[var(--pattern-fg)_0_-2px_0_0]',
+        '[--pattern-fg:var(--color-red-600)]',
+        'dark:[--pattern-fg:var(--color-red-500)]',
       ],
       ghost: 'bg-transparent dark:bg-transparent hover:bg-gray-200 dark:hover:bg-gray-700',
     },

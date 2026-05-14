@@ -1,8 +1,9 @@
 import { Text } from 'preact-i18n';
 
 import { Menu, MenuItem, MenuLine } from '../menu';
+import { HotKeys } from '../../lib/kbd';
 
-import { PlayIcon, StopIcon, ResetIcon } from './menu-icons';
+import { UsbIcon, BleIcon, FlagIcon, StopIcon, ResetIcon, DisconnectIcon } from './menu-icons';
 
 export function DeviceMenu() {
   return (
@@ -10,26 +11,26 @@ export function DeviceMenu() {
       compact
       withIcon
     >
-      <MenuItem>
+      <MenuItem icon={<BleIcon />}>
         <Text id="menu.device.connectBLE">Connect via BLE</Text>
       </MenuItem>
 
-      <MenuItem>
+      <MenuItem icon={<UsbIcon />}>
         <Text id="menu.device.connectUSB">Connect via USB</Text>
       </MenuItem>
 
       <MenuLine />
 
       <MenuItem
-        icon={<PlayIcon />}
-        kbd={['cmd', 'enter']}
+        icon={<FlagIcon />}
+        kbd={HotKeys.Run}
       >
-        <Text id="menu.device.play">Play</Text>
+        <Text id="menu.device.run">Run</Text>
       </MenuItem>
 
       <MenuItem
         icon={<StopIcon />}
-        kbd={['esc']}
+        kbd={HotKeys.Stop}
       >
         <Text id="menu.device.stop">Stop</Text>
       </MenuItem>
@@ -48,7 +49,7 @@ export function DeviceMenu() {
 
       <MenuLine />
 
-      <MenuItem>
+      <MenuItem icon={<DisconnectIcon />}>
         <Text id="menu.device.disconnect">Disconnect</Text>
       </MenuItem>
     </Menu>

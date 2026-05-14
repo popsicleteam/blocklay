@@ -10,8 +10,8 @@
     "playground": "bun ./playground/**/*.html"
   },
   "dependencies": {
-    "@blocklay/core": "workspace:*",
     "@blocklay/i18n": "workspace:*",
+    "@blocklay/utils": "workspace:*",
     "@preact/signals": "catalog:",
     "preact-i18n": "catalog:",
     "two.js": "catalog:"

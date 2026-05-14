@@ -7,7 +7,7 @@ zh-hans = "运算"
 
 def plus(num1: float = 0, num2: float = 0) -> float:
     """
-    keyword = "(%1 + %2)"
+    code = "(%1 + %2)"
 
     [label]
     en = "(num1) + (num2)"
@@ -17,7 +17,7 @@ def plus(num1: float = 0, num2: float = 0) -> float:
 
 def minus(num1: float = 0, num2: float = 0) -> float:
     """
-    keyword = "(%1 - %2)"
+    code = "(%1 - %2)"
 
     [label]
     en = "(num1) - (num2)"
@@ -27,7 +27,7 @@ def minus(num1: float = 0, num2: float = 0) -> float:
 
 def times(num1: float = 0, num2: float = 0) -> float:
     """
-    keyword = "(%1 * %2)"
+    code = "(%1 * %2)"
 
     [label]
     en = "(num1) × (num2)"
@@ -37,7 +37,7 @@ def times(num1: float = 0, num2: float = 0) -> float:
 
 def divided(num1: float = 0, num2: float = 0) -> float:
     """
-    keyword = "(%1 / %2)"
+    code = "(%1 / %2)"
 
     [label]
     en = "(num1) ÷ (num2)"
@@ -47,7 +47,7 @@ def divided(num1: float = 0, num2: float = 0) -> float:
 
 def mod(num1: float = 0, num2: float = 0) -> float:
     """
-    keyword = "(%1 % %2)"
+    code = "(%1 % %2)"
 
     [label]
     en = "(num1) mod (num2)"
@@ -58,7 +58,7 @@ def mod(num1: float = 0, num2: float = 0) -> float:
 
 def power(num1: float = 0, num2: int = 0) -> float:
     """
-    keyword = "(%1 ** %2)"
+    code = "(%1 ** %2)"
 
     [label]
     en = "(num1) pow (num2)"
@@ -72,7 +72,7 @@ def power(num1: float = 0, num2: int = 0) -> float:
 
 def equal(num1: str = "0", num2: str = "0") -> bool:
     """
-    keyword = "(%1 == %2)"
+    code = "(%1 == %2)"
 
     [label]
     en = "(num1) = (num2)"
@@ -82,7 +82,7 @@ def equal(num1: str = "0", num2: str = "0") -> bool:
 
 def unequal(num1: str = "0", num2: str = "0") -> bool:
     """
-    keyword = "(%1 != %2)"
+    code = "(%1 != %2)"
 
     [label]
     en = "(num1) ≠ (num2)"
@@ -92,7 +92,7 @@ def unequal(num1: str = "0", num2: str = "0") -> bool:
 
 def greater(num1: float = 0, num2: float = 0) -> bool:
     """
-    keyword = "(%1 > %2)"
+    code = "(%1 > %2)"
 
     [label]
     en = "(num1) > (num2)"
@@ -102,7 +102,7 @@ def greater(num1: float = 0, num2: float = 0) -> bool:
 
 def lesser(num1: float = 0, num2: float = 0) -> bool:
     """
-    keyword = "(%1 < %2)"
+    code = "(%1 < %2)"
 
     [label]
     en = "(num1) < (num2)"
@@ -115,7 +115,7 @@ def lesser(num1: float = 0, num2: float = 0) -> bool:
 
 def and_(cond1: bool, cond2: bool) -> bool:
     """
-    keyword = "(%1 and %2)"
+    code = "(%1 and %2)"
 
     [label]
     en = "<cond1> and <cond2>"
@@ -125,7 +125,7 @@ def and_(cond1: bool, cond2: bool) -> bool:
 
 def or_(cond1: bool, cond2: bool) -> bool:
     """
-    keyword = "(%1 or %2)"
+    code = "(%1 or %2)"
 
     [label]
     en = "<cond1> or <cond2>"
@@ -135,7 +135,7 @@ def or_(cond1: bool, cond2: bool) -> bool:
 
 def not_(cond: bool) -> bool:
     """
-    keyword = "(not %1)"
+    code = "(not %1)"
 
     [label]
     en = "not <cond>"
@@ -148,7 +148,7 @@ def not_(cond: bool) -> bool:
 
 def random(num1: int = 1, num2: int = 10) -> int:
     """
-    keyword = "random(%1, %1)"
+    code = "random(%1, %1)"
 
     [label]
     en = "pick random (num1) to (num2)"
@@ -159,7 +159,7 @@ def random(num1: int = 1, num2: int = 10) -> int:
 
 def range_(num1: int = 1, num2: int = 10, step: int = 1) -> range:
     """
-    keyword = "range(%1, %2, %3)"
+    code = "range(%1, %2, %3)"
 
     [label]
     en = "range (num1) to (num2) -> by (step)"
@@ -170,7 +170,7 @@ def range_(num1: int = 1, num2: int = 10, step: int = 1) -> range:
 
 def round_(num: float = 0) -> float:
     """
-    keyword = "round(%1)"
+    code = "round(%1)"
 
     [label]
     en = "round (num)"
@@ -184,7 +184,7 @@ def round_(num: float = 0) -> float:
 
 def min_(num1: float = 0, num2: float = 0, *args) -> float:
     """
-    keyword = "min(%1, %2, _)"
+    code = "min(%1, %2, _)"
 
     [label]
     en = "min (num1) (num2) -->"
@@ -195,7 +195,7 @@ def min_(num1: float = 0, num2: float = 0, *args) -> float:
 
 def max_(num1: float = 0, num2: float = 0, *args) -> float:
     """
-    keyword = "max(%1, %2, _)"
+    code = "max(%1, %2, _)"
 
     [label]
     en = "max (num1) (num2) -->"
@@ -206,7 +206,7 @@ def max_(num1: float = 0, num2: float = 0, *args) -> float:
 
 def sum_(num1: float = 0, num2: float = 0, *args) -> float:
     """
-    keyword = "sum(%1, %2, _)"
+    code = "sum(%1, %2, _)"
 
     [label]
     en = "sum (num1) (num2) -->"
@@ -217,7 +217,7 @@ def sum_(num1: float = 0, num2: float = 0, *args) -> float:
 
 def math_(num: float = 0, opt: str = "abs") -> float:
     """
-    keyword = "math.$2(%1)"
+    code = "math.$2(%1)"
 
     [label]
     en = "[opt|menu.math] of (num)"
@@ -282,7 +282,7 @@ def math_(num: float = 0, opt: str = "abs") -> float:
 
 def lenof(obj: str = "") -> float:
     """
-    keyword = "len(%1)"
+    code = "len(%1)"
 
     [label]
     en = "length of (obj)"
@@ -293,7 +293,7 @@ def lenof(obj: str = "") -> float:
 
 def convert(num: str = "1", opt: str = "int") -> int:
     """
-    keyword = "$2(%1)"
+    code = "$2(%1)"
 
     [label]
     en = "convert (num) to [opt|menu.type]"
@@ -331,7 +331,7 @@ def convert(num: str = "1", opt: str = "int") -> int:
 
 def constant(opt: str = "pi") -> float:
     """
-    keyword = "math.$1"
+    code = "math.$1"
 
     [label]
     en = "[opt|menu.const]"
@@ -347,7 +347,7 @@ def constant(opt: str = "pi") -> float:
 
 def greater_equal(num1: float = 0, num2: float = 0) -> bool:
     """
-    keyword = "(%1 >= %2)"
+    code = "(%1 >= %2)"
 
     [label]
     en = "(num1) ≥ (num2)"
@@ -357,7 +357,7 @@ def greater_equal(num1: float = 0, num2: float = 0) -> bool:
 
 def lesser_equal(num1: float = 0, num2: float = 0) -> bool:
     """
-    keyword = "(%1 <= %2)"
+    code = "(%1 <= %2)"
 
     [label]
     en = "(num1) ≤ (num2)"
@@ -370,7 +370,7 @@ def lesser_equal(num1: float = 0, num2: float = 0) -> bool:
 
 def clamp(num: int = 0, min: int = 0, max: int = 255) -> int:
     """
-    keyword = "clamp(%1, %2, %3)"
+    code = "clamp(%1, %2, %3)"
 
     [label]
     en = "clamp (num) between (min) to (max)"
@@ -381,7 +381,7 @@ def clamp(num: int = 0, min: int = 0, max: int = 255) -> int:
 
 def wrap_clamp(num: int = 0, min: int = 0, max: int = 255) -> int:
     """
-    keyword = "wrap_clamp(%1, %2, %3)"
+    code = "wrap_clamp(%1, %2, %3)"
 
     [label]
     en = "wrap clamp (num) between (min) to (max)"
@@ -394,7 +394,7 @@ def mapping(
     num: int = 0, min1: int = 0, max1: int = 255, min2: int = 0, max2: int = 1023
 ) -> int:
     """
-    keyword = "mapping(%1, %2, %3, %4, %5)"
+    code = "mapping(%1, %2, %3, %4, %5)"
 
     [label]
     en = "map (num) from (min1) and (max1) to (min2) and (max2)"
@@ -408,7 +408,7 @@ def mapping(
 
 def bitwise_not(num: int = 0) -> int:
     """
-    keyword = "(~%1)"
+    code = "(~%1)"
 
     [label]
     en = "~ (num1)"
@@ -418,7 +418,7 @@ def bitwise_not(num: int = 0) -> int:
 
 def bitwise_and(num1: int = 0, num2: int = 0) -> int:
     """
-    keyword = "(%1 & %2)"
+    code = "(%1 & %2)"
 
     [label]
     en = "(num1) & (num2)"
@@ -428,7 +428,7 @@ def bitwise_and(num1: int = 0, num2: int = 0) -> int:
 
 def bitwise_or(num1: int = 0, num2: int = 0) -> int:
     """
-    keyword = "(%1 | %2)"
+    code = "(%1 | %2)"
 
     [label]
     en = "(num1) | (num2)"
@@ -438,7 +438,7 @@ def bitwise_or(num1: int = 0, num2: int = 0) -> int:
 
 def bitwise_xor(num1: int = 0, num2: int = 0) -> int:
     """
-    keyword = "(%1 ^ %2)"
+    code = "(%1 ^ %2)"
 
     [label]
     en = "(num1) ∧ (num2)"
@@ -448,7 +448,7 @@ def bitwise_xor(num1: int = 0, num2: int = 0) -> int:
 
 def bitwise_left(num1: int = 0, num2: int = 0) -> int:
     """
-    keyword = "(%1 << %2)"
+    code = "(%1 << %2)"
 
     [label]
     en = "(num1) « (num2)"
@@ -458,7 +458,7 @@ def bitwise_left(num1: int = 0, num2: int = 0) -> int:
 
 def bitwise_right(num1: int = 0, num2: int = 0) -> int:
     """
-    keyword = "(%1 >> %2)"
+    code = "(%1 >> %2)"
 
     [label]
     en = "(num1) » (num2)"

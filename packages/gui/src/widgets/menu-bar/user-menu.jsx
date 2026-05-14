@@ -1,11 +1,12 @@
 import { Text } from 'preact-i18n';
 
 import { Menu, MenuItem, MenuLine } from '../menu';
+import { HotKeys } from '../../lib/kbd';
 
 export function UserMenu() {
   return (
     <Menu compact>
-      <MenuItem kbd={['cmd', ',']}>
+      <MenuItem kbd={HotKeys.Settings}>
         <Text id="menu.user.settings">Settings</Text>
       </MenuItem>
 

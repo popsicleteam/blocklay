@@ -3,9 +3,8 @@ import { useSignal } from '@preact/signals';
 
 import { surface } from '../../theme';
 import { defaultLeftDockWidth } from '../left-dock';
-import { defaultRightDockWidth } from './index';
 
-const minWidth = 300;
+import { defaultRightDockWidth, minRightDockWidth } from './index';
 
 export function FileExplorer() {
   const dockWidth = useSignal(parseInt(localStorage['ui:fileExplorerWidth'] ?? defaultRightDockWidth));
@@ -19,7 +18,7 @@ export function FileExplorer() {
     const resizePreview = (e) => {
       let width = startWidth - (e.clientX - startX);
       if (width > maxWidth) width = maxWidth;
-      if (width < minWidth) width = minWidth;
+      if (width < minRightDockWidth) width = minRightDockWidth;
       if (isNaN(width)) width = parseInt(localStorage['ui:fileExplorerWidth'] ?? defaultRightDockWidth);
       dockWidth.value = width;
     };

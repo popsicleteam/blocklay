@@ -4,9 +4,7 @@ import { useSignal } from '@preact/signals';
 import { surface } from '../../theme';
 import { defaultRightDockWidth } from '../right-dock';
 
-import { defaultLeftDockWidth } from './index';
-
-const minWidth = 260;
+import { defaultLeftDockWidth, minLeftDockWidth } from './index';
 
 export function ToolBox() {
   const dockWidth = useSignal(parseInt(localStorage['ui:toolBoxWidth'] ?? defaultLeftDockWidth));
@@ -20,7 +18,7 @@ export function ToolBox() {
     const resizePreview = (e) => {
       let width = startWidth + (e.clientX - startX);
       if (width > maxWidth) width = maxWidth;
-      if (width < minWidth) width = minWidth;
+      if (width < minLeftDockWidth) width = minLeftDockWidth;
       if (isNaN(width)) width = parseInt(localStorage['ui:toolBoxWidth'] ?? defaultLeftDockWidth);
       dockWidth.value = width;
     };

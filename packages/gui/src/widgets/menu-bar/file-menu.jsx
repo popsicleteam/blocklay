@@ -1,36 +1,40 @@
 import { Text } from 'preact-i18n';
 
 import { Menu, MenuItem, MenuLine } from '../menu';
+import { HotKeys } from '../../lib/kbd';
 
-import { RemoteIcon, ExportIcon } from './menu-icons';
+import { NewIcon, RemoteIcon, SaveIcon, ExportIcon } from './menu-icons';
 
 export function FileMenu() {
   return (
     <Menu withIcon>
-      <MenuItem kbd={['cmd', 'n']}>
+      <MenuItem
+        icon={<NewIcon />}
+        kbd={HotKeys.New}
+      >
         <Text id="menu.file.new">New</Text>
       </MenuItem>
 
       <MenuLine />
 
-      <MenuItem kbd={['cmd', 'o']}>
+      <MenuItem kbd={HotKeys.Open}>
         <Text id="menu.file.open">Open</Text>
       </MenuItem>
 
-      <MenuItem
-        icon={<RemoteIcon />}
-        kbd={['shift', 'cmd', 'o']}
-      >
+      <MenuItem icon={<RemoteIcon />}>
         <Text id="menu.file.openRemote">Open Remote...</Text>
       </MenuItem>
 
       <MenuLine />
 
-      <MenuItem kbd={['cmd', 's']}>
+      <MenuItem
+        icon={<SaveIcon />}
+        kbd={HotKeys.Save}
+      >
         <Text id="menu.file.save">Save</Text>
       </MenuItem>
 
-      <MenuItem kbd={['shift', 'cmd', 's']}>
+      <MenuItem>
         <Text id="menu.file.saveAs">Save As...</Text>
       </MenuItem>
 

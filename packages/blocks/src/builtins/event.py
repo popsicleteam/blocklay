@@ -8,7 +8,7 @@ zh-hans = "事件"
 def entrypoint() -> None:
     """
     hat = "@worker.entry()"
-    keyword = "_"
+    code = "_"
 
     [label]
     en = "when started"
@@ -20,7 +20,7 @@ def entrypoint() -> None:
 def condition(cond: bool) -> None:
     """
     hat = "@worker.entry(%1)"
-    keyword = "_"
+    code = "_"
 
     [label]
     en = "when <cond>"
@@ -35,7 +35,7 @@ def condition(cond: bool) -> None:
 def receive(msg: str = "hi") -> None:
     """
     hat = "@worker.receive(%1)"
-    keyword = "_"
+    code = "_"
 
     [label]
     en = "when receive (msg|menu.broadcast)"
@@ -49,7 +49,7 @@ def receive(msg: str = "hi") -> None:
 
 def broadcast(msg: str = "hi") -> None:
     """
-    keyword = "worker.broadcast(%1)"
+    code = "worker.broadcast(%1)"
 
     [label]
     en = "broadcast (msg|menu.broadcast)"

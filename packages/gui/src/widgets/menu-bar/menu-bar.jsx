@@ -8,10 +8,10 @@ import { Portal } from '../../lib/portal';
 import { MenuLabel } from './menu-label';
 import { FileMenu } from './file-menu';
 import { EditMenu } from './edit-menu';
-import { DeviceMenu } from './device-menu';
 import { UserMenu } from './user-menu';
+import { DeviceButton } from './device-button';
 import { ThemeSwitcher } from './theme-switcher';
-import { ChevronDownIcon, ConnectIcon, SettingIcon } from './menu-icons';
+import { SettingIcon } from './menu-icons';
 
 const BarItemGroup = ({ children }) => <div class="items-center inline-grid grid-flow-col gap-2 mx-2">{children}</div>;
 
@@ -24,11 +24,11 @@ export function MenuBar() {
 
   const hoverActive = useCallback((item) => isActived('file', 'edit') && (activedMenu.value = item), []);
 
-  const clickActive = useCallback((item) => (activedMenu.value = isActived(item) ? false : item), []);
+  const toggleActive = useCallback((item) => (activedMenu.value = isActived(item) ? false : item), []);
+
+  const stopActive = useCallback((e) => activedMenu.value && e.stopPropagation(), []);
 
   const deactiveMenu = useCallback(() => (activedMenu.value = false), []);
-
-  const stopPropagation = useCallback((e) => activedMenu.value && e.stopPropagation(), []);
 
   useSignalEffect(() => {
     if (activedMenu.value) {
@@ -49,9 +49,9 @@ export function MenuBar() {
         <MenuLabel
           text={<Text id="menu.file.title">File</Text>}
           actived={isActived('file')}
-          onPointerDown={stopPropagation}
+          onPointerDown={stopActive}
           onPointerEnter={useCallback(() => hoverActive('file'), [])}
-          onClick={useCallback(() => clickActive('file'), [])}
+          onClick={useCallback(() => toggleActive('file'), [])}
         >
           {isActived('file') && (
             <Portal>
@@ -63,9 +63,9 @@ export function MenuBar() {
         <MenuLabel
           text={<Text id="menu.edit.title">Edit</Text>}
           actived={isActived('edit')}
-          onPointerDown={stopPropagation}
+          onPointerDown={stopActive}
           onPointerEnter={useCallback(() => hoverActive('edit'), [])}
-          onClick={useCallback(() => clickActive('edit'), [])}
+          onClick={useCallback(() => toggleActive('edit'), [])}
         >
           {isActived('edit') && (
             <Portal>
@@ -76,38 +76,11 @@ export function MenuBar() {
       </BarItemGroup>
 
       <BarItemGroup>
-        <span class="inline-flex items-center">
-          <span
-            class={button({
-              size: 'md',
-              shape: 'icon',
-              grain: 'primary',
-              class: 'rounded-r-none border-r-0',
-            })}
-            onClick={useCallback(() => {}, [])}
-          >
-            <ConnectIcon />
-          </span>
-
-          <span
-            class={button({
-              size: 'md',
-              shape: 'icon',
-              grain: 'primary',
-              class: 'w-4 p-0.5 rounded-l-none [&>svg]:p-0',
-            })}
-            onPointerDown={stopPropagation}
-            onClick={useCallback(() => clickActive('device'), [])}
-          >
-            <ChevronDownIcon />
-
-            {isActived('device') && (
-              <Portal placement="bottom-right">
-                <DeviceMenu />
-              </Portal>
-            )}
-          </span>
-        </span>
+        <DeviceButton
+          actived={isActived('device')}
+          onPointerDown={stopActive}
+          onActiveMenu={useCallback(() => toggleActive('device'), [])}
+        />
 
         <Vr />
 
@@ -118,8 +91,8 @@ export function MenuBar() {
             grain: 'ghost',
             class: 'p-1 rounded-full',
           })}
-          onPointerDown={stopPropagation}
-          onClick={useCallback(() => clickActive('user'), [])}
+          onPointerDown={stopActive}
+          onClick={useCallback(() => toggleActive('user'), [])}
         >
           <SettingIcon />
 
