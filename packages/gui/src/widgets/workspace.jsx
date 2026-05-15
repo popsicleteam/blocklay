@@ -13,14 +13,12 @@ export function Workspace() {
       {leftDock.value && <LeftDock />}
 
       <div class="flex flex-col grow">
-        <div class="flex grow">
-          <BlocksEditor />
-
-          {rightDock.value && <RightDock />}
-        </div>
+        <BlocksEditor />
 
         {bottomDock.value && <BottomDock />}
       </div>
+
+      {rightDock.value && <RightDock />}
     </div>
   );
 }

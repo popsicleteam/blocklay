@@ -73,17 +73,17 @@ export function MenuBar() {
             </Portal>
           )}
         </MenuLabel>
-      </BarItemGroup>
 
-      <BarItemGroup>
+        <Vr />
+
         <DeviceButton
           actived={isActived('device')}
           onPointerDown={stopActive}
           onActiveMenu={useCallback(() => toggleActive('device'), [])}
         />
+      </BarItemGroup>
 
-        <Vr />
-
+      <BarItemGroup>
         <span
           class={button({
             size: 'md',

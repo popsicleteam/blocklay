@@ -17,5 +17,4 @@ export const bg = tv({
       ],
     },
   },
-  defaultVariants: { grain: 'default' },
 });

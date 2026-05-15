@@ -6,9 +6,9 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
-    <title>Blocklay · 全色展示 · 双按钮动态配色</title>
+    <title>Blocklay · 完整配色 · 动态色名 · Tailwind 色板</title>
     <style>
-      /* ----- CSS 变量 (亮模式 默认) ----- */
+      /* ----- CSS 变量 (亮模式 默认，基于 Tailwind 色板) ----- */
       * {
         margin: 0;
         padding: 0;
@@ -17,7 +17,8 @@
           background-color 0.2s ease,
           border-color 0.2s ease,
           color 0.2s ease,
-          box-shadow 0.2s ease;
+          box-shadow 0.2s ease,
+          transform 0.1s ease;
       }
 
       body {
@@ -41,75 +42,87 @@
         margin: 0;
       }
 
-      /* 亮模式变量 (根) */
+      /* 亮模式变量 (根) — 全部引用 Tailwind 色值 */
       :root {
-        --bg: #f8fafc;
-        --surface: #ffffff;
-        --primary: #7c3aed; /* 炫紫 */
-        --primary-dark: #5b21b6; /* 深紫 */
-        --secondary: #3b82f6; /* 亮蓝 */
-        --accent: #f59e0b; /* 琥珀橙 */
-        --success: #10b981; /* 翠绿 */
-        --error: #dc2626; /* 错误红 */
-        --text-primary: #1e293b; /* 主要文字 */
-        --text-secondary: #64748b; /* 次要文字 */
-        --text-extra: #2d3748; /* 额外文字 */
-        --border: #e2e8f0;
+        --bg: #f9fafb; /* gray-50 */
+        --surface: #ffffff; /* white */
+        --primary: #7c3aed; /* violet-600 */
+        --primary-dark: #5b21b6; /* violet-800 */
+        --secondary: #3b82f6; /* blue-500 */
+        --accent: #f59e0b; /* amber-500 */
+        --accent-hover: #d97706; /* amber-600 */
+        --accent-active: #b45309; /* amber-700 */
+        --success: #10b981; /* emerald-500 */
+        --success-hover: #059669; /* emerald-600 */
+        --success-active: #047857; /* emerald-700 */
+        --error: #ef4444; /* red-500 */
+        --error-hover: #dc2626; /* red-600 */
+        --error-active: #b91c1c; /* red-700 */
+        --text-primary: #1f2937; /* gray-800 */
+        --text-secondary: #4b5563; /* gray-600 */
+        --text-extra: #374151; /* gray-700 */
+        --border: #e5e7eb; /* gray-200 */
         --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
         --hover-scale: scale(1.02);
 
-        /* 积木分类色 (亮) */
-        --color-motion: #4c97ff; /* 运动 */
-        --color-looks: #9966ff; /* 外观 */
-        --color-sound: #cf63cf; /* 声音 */
-        --color-event: #ffbf00; /* 事件 */
-        --color-control: #ff8c42; /* 控制 */
-        --color-sensing: #5cb1d6; /* 侦测 */
-        --color-operators: #59c059; /* 运算 */
-        --color-text: #e67e22; /* 文本 */
-        --color-pin: #1abc9c; /* 引脚 */
-        --color-variables: #f39c12; /* 变量 */
-        --color-data: #d35400; /* 数据 (原列表) */
-        --color-extensions: #8e44ad; /* 扩展 */
-        --color-myblocks: #e63946; /* 自制积木 */
-        --color-protocol: #2471a3; /* 协议 */
-        --color-operation: #f7dc6f; /* 操作 */
-        --color-note: #fff2b5; /* 注释 */
+        /* 积木分类色 (亮) — Tailwind 标准色板 */
+        --color-motion: #3b82f6; /* blue-500 */
+        --color-looks: #8b5cf6; /* purple-500 */
+        --color-sound: #ec4899; /* pink-500 */
+        --color-event: #eab308; /* yellow-500 */
+        --color-control: #f97316; /* orange-500 */
+        --color-sensing: #06b6d4; /* cyan-500 */
+        --color-operators: #10b981; /* emerald-500 */
+        --color-text: #d97706; /* amber-600 */
+        --color-pin: #14b89c; /* teal-500 */
+        --color-variables: #fbbf24; /* amber-400 */
+        --color-lists: #ea580c; /* orange-600 */
+        --color-extensions: #6366f1; /* indigo-500 */
+        --color-protocol: #0284c7; /* sky-600 */
+        --color-operation: #84cc16; /* lime-500 */
+        --color-note: #fef9c3; /* yellow-100 */
+        --color-myblocks: #e11d48; /* rose-600 */
       }
 
-      /* 暗模式变量 (定义在 body.dark 上，覆盖根变量) */
+      /* 暗模式变量 (定义在 body.dark 上，沿用 Tailwind 暗色系) */
       body.dark {
-        --bg: #0f172a;
-        --surface: #1e293b;
-        --primary: #a78bfa; /* 浅紫 */
-        --primary-dark: #8b5cf6; /* 深紫（暗） */
-        --secondary: #60a5fa; /* 亮蓝 */
-        --accent: #fbbf24; /* 琥珀黄 */
-        --success: #34d399; /* 翠绿 */
-        --error: #f87171; /* 错误红 */
-        --text-primary: #f1f5f9;
-        --text-secondary: #94a3b8;
-        --text-extra: #e2e8f0;
-        --border: #334155;
+        --bg: #111827; /* gray-900 */
+        --surface: #1f2937; /* gray-800 */
+        --primary: #8b5cf6; /* violet-500 */
+        --primary-dark: #6d28d9; /* violet-700 */
+        --secondary: #60a5fa; /* blue-400 */
+        --accent: #fbbf24; /* amber-400 */
+        --accent-hover: #f59e0b; /* amber-500 */
+        --accent-active: #d97706; /* amber-600 */
+        --success: #34d399; /* emerald-400 */
+        --success-hover: #10b981; /* emerald-500 */
+        --success-active: #059669; /* emerald-600 */
+        --error: #f87171; /* red-400 */
+        --error-hover: #ef4444; /* red-500 */
+        --error-active: #dc2626; /* red-600 */
+        --text-primary: #f9fafb; /* gray-50 */
+        --text-secondary: #d1d5db; /* gray-300 */
+        --text-extra: #e5e7eb; /* gray-200 */
+        --border: #374151; /* gray-700 */
         --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
 
-        /* 积木分类色 (暗) */
-        --color-motion: #5aa9ff;
-        --color-looks: #b085ff;
-        --color-sound: #e08ce0;
-        --color-event: #ffcc33;
-        --color-control: #ffa75e;
-        --color-sensing: #6fc1e0;
-        --color-operators: #6cd96c;
-        --color-text: #f39c12;
-        --color-pin: #3fcfb0;
-        --color-variables: #f5b041;
-        --color-data: #e67e22; /* 数据 (暗) */
-        --color-extensions: #af7ac5;
-        --color-myblocks: #ff5a5a;
-        --color-protocol: #5dade2;
-        --color-operation: #f9e79f;
-        --color-note: #fff3b0;
+        /* 积木分类色 (暗) — 提升亮度 */
+        --color-motion: #60a5fa; /* blue-400 */
+        --color-looks: #a78bfa; /* purple-400 */
+        --color-sound: #f472b6; /* pink-400 */
+        --color-event: #fcd34d; /* yellow-400 */
+        --color-control: #fb923c; /* orange-400 */
+        --color-sensing: #22d3ee; /* cyan-400 */
+        --color-operators: #34d399; /* emerald-400 */
+        --color-text: #f59e0b; /* amber-500 */
+        --color-pin: #2dd4bf; /* teal-400 */
+        --color-variables: #fbbf24; /* amber-400 */
+        --color-lists: #f97316; /* orange-500 */
+        --color-extensions: #818cf8; /* indigo-400 */
+        --color-protocol: #38bdf8; /* sky-400 */
+        --color-operation: #a3e635; /* lime-400 */
+        --color-note: #fef08a; /* yellow-200 */
+        --color-myblocks: #fb7185; /* rose-400 */
       }
 
       /* 容器 */
@@ -183,7 +196,6 @@
         border-color: var(--primary);
       }
 
-      /* 描述 */
       .subhead {
         color: var(--text-secondary);
         margin-bottom: 2rem;
@@ -301,7 +313,7 @@
         border: 1px solid var(--border);
       }
 
-      /* 动态积木色块类 */
+      /* 积木色块 */
       .block-motion {
         background: var(--color-motion);
       }
@@ -332,8 +344,8 @@
       .block-variables {
         background: var(--color-variables);
       }
-      .block-data {
-        background: var(--color-data);
+      .block-lists {
+        background: var(--color-lists);
       }
       .block-extensions {
         background: var(--color-extensions);
@@ -356,138 +368,192 @@
         color: #0f172a;
       }
 
-      /* 按钮区域 */
-      .buttons-showcase {
-        margin-bottom: 2.5rem;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.5rem;
-        align-items: center;
-      }
-
+      /* 按钮通用样式 */
       .btn {
-        padding: 0.7rem 1.8rem;
+        padding: 0.6rem 1.5rem;
         border-radius: 40px;
         font-weight: 500;
-        font-size: 1rem;
+        font-size: 0.9rem;
         cursor: pointer;
         transition: all 0.15s;
         border: 1px solid transparent;
+        font-family: inherit;
+      }
+      .btn-sm {
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
       }
 
-      /* 主要按钮：悬停用辅助蓝，按下用主色深 */
+      /* 主要按钮 (primary) — 保持原有逻辑，未要求改动 */
       .btn-primary {
         background: var(--primary);
         color: white;
-        box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+        box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3);
       }
-      .btn-primary:hover {
+      .btn-primary:hover:not(:disabled) {
         background: var(--secondary);
         transform: scale(1.02);
-        box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
       }
-      .btn-primary:active {
+      .btn-primary:active:not(:disabled) {
         background: var(--primary-dark);
         transform: scale(0.98);
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        color: rgba(255, 255, 255, 0.9);
       }
 
-      /* 线框按钮：悬停边框/文字变辅助蓝，按下边框/文字变主色深 */
+      /* 强调按钮 (accent) — 只使用自身颜色系列 */
+      .btn-accent {
+        background: var(--accent);
+        color: #1f2937;
+        box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+      }
+      body.dark .btn-accent {
+        color: #1f2937;
+      }
+      .btn-accent:hover:not(:disabled) {
+        background: var(--accent-hover);
+        transform: scale(1.02);
+      }
+      .btn-accent:active:not(:disabled) {
+        background: var(--accent-active);
+        transform: scale(0.98);
+      }
+
+      /* 成功按钮 (success) — 独立状态 */
+      .btn-success {
+        background: var(--success);
+        color: white;
+        box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+      }
+      .btn-success:hover:not(:disabled) {
+        background: var(--success-hover);
+        transform: scale(1.02);
+      }
+      .btn-success:active:not(:disabled) {
+        background: var(--success-active);
+        transform: scale(0.98);
+      }
+
+      /* 错误按钮 (error) — 独立状态 */
+      .btn-error {
+        background: var(--error);
+        color: white;
+        box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+      }
+      .btn-error:hover:not(:disabled) {
+        background: var(--error-hover);
+        transform: scale(1.02);
+      }
+      .btn-error:active:not(:disabled) {
+        background: var(--error-active);
+        transform: scale(0.98);
+      }
+
+      /* 线框按钮 (outline) — 保持原有 */
       .btn-outline {
         background: transparent;
         color: var(--text-primary);
         border: 1.5px solid var(--border);
       }
-      .btn-outline:hover {
+      .btn-outline:hover:not(:disabled) {
         border-color: var(--secondary);
         color: var(--secondary);
-        transform: scale(1.02);
       }
-      .btn-outline:active {
+      .btn-outline:active:not(:disabled) {
         border-color: var(--primary-dark);
         color: var(--primary-dark);
         background: rgba(124, 58, 237, 0.08);
-        transform: scale(0.98);
       }
 
-      /* 错误示例 */
+      /* 按钮演示区域布局 */
+      .button-demo-section {
+        margin: 2rem 0 1.5rem;
+        border-top: 1px solid var(--border);
+        padding-top: 1.5rem;
+      }
+      .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        background: var(--bg);
+        padding: 1rem;
+        border-radius: 1.5rem;
+        border: 1px solid var(--border);
+      }
+      .button-group-title {
+        font-weight: 600;
+        min-width: 100px;
+        color: var(--text-primary);
+      }
+      .state-badge {
+        font-size: 0.7rem;
+        background: var(--surface);
+        padding: 0.2rem 0.5rem;
+        border-radius: 20px;
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
+        margin-left: 0.25rem;
+      }
+
       .error-message {
         background: var(--error);
         color: white;
-        padding: 0.5rem 1.2rem;
+        padding: 0.4rem 1rem;
         border-radius: 30px;
-        font-size: 0.9rem;
+        font-size: 0.8rem;
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        box-shadow: 0 4px 8px rgba(220, 38, 38, 0.2);
       }
-
-      /* 额外文字示例 */
       .extra-text-sample {
         color: var(--text-extra);
         background: var(--bg);
         padding: 0.3rem 1rem;
         border-radius: 30px;
         border: 1px solid var(--border);
-        font-size: 0.9rem;
+        font-size: 0.85rem;
       }
-
-      /* 卡片示例 */
       .card-showcase {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 1.5rem;
-        margin-bottom: 1rem;
+        margin: 1.5rem 0;
       }
-
       .card {
         background: var(--bg);
         border-radius: 1.5rem;
-        padding: 1.5rem;
+        padding: 1.2rem;
         border: 1px solid var(--border);
-        transition: transform 0.1s;
       }
-
-      .card:hover {
-        transform: var(--hover-scale);
-      }
-
       .card-title {
-        font-size: 1.2rem;
         font-weight: 600;
         margin-bottom: 0.5rem;
         color: var(--text-primary);
       }
-
       .card-text {
         color: var(--text-secondary);
-        margin-bottom: 1.2rem;
-        font-size: 0.95rem;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
       }
-
-      .card-meta {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
       .tag {
         background: var(--primary);
         color: white;
-        padding: 0.2rem 1rem;
+        padding: 0.2rem 0.8rem;
         border-radius: 30px;
-        font-size: 0.8rem;
-        font-weight: 500;
+        font-size: 0.7rem;
       }
-
       .sparkle {
-        display: inline-block;
-        font-size: 1.2rem;
         animation: sparkle 1.5s infinite;
+        display: inline-block;
       }
-
       @keyframes sparkle {
         0% {
           opacity: 1;
@@ -503,16 +569,14 @@
           transform: scale(1);
         }
       }
-
       .footer-note {
         margin-top: 2rem;
         text-align: center;
+        font-size: 0.8rem;
         color: var(--text-secondary);
-        font-size: 0.85rem;
         border-top: 1px solid var(--border);
-        padding-top: 1.5rem;
+        padding-top: 1rem;
       }
-
       @media (max-width: 600px) {
         .card-showcase {
           grid-template-columns: 1fr;
@@ -522,15 +586,15 @@
           align-items: start;
           gap: 1rem;
         }
-        .category-grid {
-          gap: 0.8rem;
+        .button-group {
+          flex-direction: column;
+          align-items: flex-start;
         }
       }
     </style>
   </head>
   <body>
     <div class="container">
-      <!-- 头部 -->
       <div class="header">
         <div class="logo-area">
           <div class="logo-icon">B</div>
@@ -548,27 +612,24 @@
           <span id="toggleText">暗色模式</span>
         </button>
       </div>
-
-      <!-- 简介 -->
-      <div class="subhead">⚡ 全色展示 · 按钮悬停辅助蓝 · 按下主色深 · 动态色值</div>
+      <div class="subhead">🎨 Tailwind 标准色板 · 按钮状态独立色 · 主题切换时色名也会更新</div>
 
       <!-- 品牌色盘 -->
       <div
         class="section-title"
         style="margin-bottom: 1rem"
       >
-        🎨 品牌色系
-        <span
+        🎨 品牌色系 (Tailwind)<span
           class="badge"
           style="
             background: var(--accent);
             color: #1e293b;
-            font-size: 0.75rem;
-            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
             border-radius: 20px;
-            font-weight: 500;
+            margin-left: 0.5rem;
           "
-          >共10色</span
+          >10色</span
         >
       </div>
       <div
@@ -576,19 +637,11 @@
         id="colorPaletteGrid"
       ></div>
 
-      <!-- 积木分类色块展示 (16色，移除字典，列表→数据) -->
+      <!-- 积木分类色 -->
       <div class="section-title">
-        🧩 积木分类色（16色）
-        <span
+        🧩 积木分类色 (16色)<span
           class="badge"
-          style="
-            background: var(--accent);
-            color: #1e293b;
-            font-size: 0.75rem;
-            padding: 0.2rem 0.8rem;
-            border-radius: 20px;
-            font-weight: 500;
-          "
+          style="background: var(--accent); color: #1e293b; font-size: 0.7rem; padding: 0.2rem 0.6rem"
           >变量/数据同色系</span
         >
       </div>
@@ -597,125 +650,345 @@
         id="categoryGrid"
       ></div>
 
-      <!-- 按钮区域 (两种按钮) -->
-      <div class="buttons-showcase">
-        <button class="btn btn-primary">主要按钮</button>
-        <button class="btn btn-outline">线框按钮</button>
-        <div class="error-message">⛔ 错误示例</div>
-        <span class="extra-text-sample">📝 额外文字</span>
-        <span class="sparkle">✨</span>
+      <!-- 按钮多态演示区域 -->
+      <div class="button-demo-section">
+        <div
+          class="section-title"
+          style="margin-bottom: 1rem"
+        >
+          🔘 按钮多种状态演示（独立色）
+        </div>
+
+        <div class="button-group">
+          <span class="button-group-title">主要按钮</span>
+          <button class="btn btn-primary">默认</button>
+          <button
+            class="btn btn-primary"
+            onmouseover="this.focus()"
+            ontouchstart="this.focus()"
+          >
+            悬停
+          </button>
+          <button
+            class="btn btn-primary"
+            style="background: var(--primary-dark); transform: scale(0.98)"
+          >
+            按下 (模拟)
+          </button>
+          <button
+            class="btn btn-primary"
+            disabled
+          >
+            禁用
+          </button>
+          <span class="state-badge">悬停变辅助蓝 · 按下变深紫</span>
+        </div>
+
+        <div class="button-group">
+          <span class="button-group-title">强调<span style="color: var(--accent)"> (琥珀)</span></span>
+          <button class="btn btn-accent">默认</button>
+          <button
+            class="btn btn-accent"
+            onmouseover="this.focus()"
+            ontouchstart="this.focus()"
+          >
+            悬停
+          </button>
+          <button
+            class="btn btn-accent"
+            style="background: var(--accent-active); transform: scale(0.98); color: white"
+          >
+            按下
+          </button>
+          <button
+            class="btn btn-accent"
+            disabled
+          >
+            禁用
+          </button>
+          <span class="state-badge">悬停琥珀-600 · 按下琥珀-700</span>
+        </div>
+
+        <div class="button-group">
+          <span class="button-group-title">成功<span style="color: var(--success)"> (翠绿)</span></span>
+          <button class="btn btn-success">默认</button>
+          <button
+            class="btn btn-success"
+            onmouseover="this.focus()"
+            ontouchstart="this.focus()"
+          >
+            悬停
+          </button>
+          <button
+            class="btn btn-success"
+            style="background: var(--success-active); transform: scale(0.98)"
+          >
+            按下
+          </button>
+          <button
+            class="btn btn-success"
+            disabled
+          >
+            禁用
+          </button>
+          <span class="state-badge">悬停翠绿-600 · 按下翠绿-700</span>
+        </div>
+
+        <div class="button-group">
+          <span class="button-group-title">错误<span style="color: var(--error)"> (红)</span></span>
+          <button class="btn btn-error">默认</button>
+          <button
+            class="btn btn-error"
+            onmouseover="this.focus()"
+            ontouchstart="this.focus()"
+          >
+            悬停
+          </button>
+          <button
+            class="btn btn-error"
+            style="background: var(--error-active); transform: scale(0.98)"
+          >
+            按下
+          </button>
+          <button
+            class="btn btn-error"
+            disabled
+          >
+            禁用
+          </button>
+          <span class="state-badge">悬停红-600 · 按下红-700</span>
+        </div>
+
+        <div class="button-group">
+          <span class="button-group-title">线框按钮</span>
+          <button class="btn btn-outline">默认</button>
+          <button
+            class="btn btn-outline"
+            onmouseover="this.focus()"
+            ontouchstart="this.focus()"
+          >
+            悬停
+          </button>
+          <button
+            class="btn btn-outline"
+            style="
+              border-color: var(--primary-dark);
+              color: var(--primary-dark);
+              background: rgba(124, 58, 237, 0.08);
+              transform: scale(0.98);
+            "
+          >
+            按下
+          </button>
+          <button
+            class="btn btn-outline"
+            disabled
+          >
+            禁用
+          </button>
+          <span class="state-badge">悬停边框/文字变辅助蓝 · 按下主色深</span>
+        </div>
+
+        <div
+          class="button-group"
+          style="justify-content: flex-start"
+        >
+          <div class="error-message">⛔ 错误示例 (使用错误色背景)</div>
+          <span class="extra-text-sample">📝 额外文字 (text-extra)</span>
+          <span class="sparkle">✨ 闪光强调元素</span>
+        </div>
       </div>
 
       <!-- 卡片示例 -->
       <div class="card-showcase">
         <div class="card">
           <div class="card-title">⚡ 极光脉冲</div>
-          <div class="card-text">用炫紫与琥珀橙搭建逻辑，每一块积木都严丝合缝。未来感配色让思维跳跃。</div>
-          <div class="card-meta">
-            <span class="tag">新模块</span>
-            <span style="color: var(--accent)">▶ 尝试一下</span>
-          </div>
+          <div class="card-text">用 violet-600 与 amber-500 搭建逻辑，Tailwind 配色清新现代。</div>
+          <div class="card-meta"><span class="tag">新模块</span><span style="color: var(--accent)">▶ 尝试</span></div>
         </div>
         <div class="card">
           <div class="card-title">🧱 榫卯 · Blocklay</div>
-          <div class="card-text">像东方智慧一样精准，咔哒一声，积木咬合。暗夜模式下色彩更闪耀。</div>
+          <div class="card-text">咔哒一声，积木咬合。暗夜模式色彩闪耀。</div>
           <div class="card-meta">
-            <span class="tag">即将发布</span>
-            <span style="color: var(--secondary)">✨ 预约</span>
+            <span class="tag">即将发布</span><span style="color: var(--secondary)">✨ 预约</span>
           </div>
         </div>
       </div>
 
-      <!-- 底部 -->
-      <div class="footer-note">Blocklay · 全色展示 · 按钮悬停辅助蓝，按下主色深 · 动态色值 · 亮/暗双主题</div>
+      <div class="footer-note">
+        Blocklay · Tailwind 色板 | 强调/成功/错误悬停与按下仅使用自身色系 | 主题切换时色名同步更新
+      </div>
     </div>
 
     <script>
       (function () {
-        // 非积木颜色列表
-        const brandColors = [
-          { name: '主品牌', varName: 'primary' },
-          { name: '主色深(按下)', varName: 'primary-dark' },
-          { name: '辅助蓝(悬停)', varName: 'secondary' },
-          { name: '琥珀/强调', varName: 'accent' },
-          { name: '翠绿/成功', varName: 'success' },
-          { name: '错误色', varName: 'error' },
-          { name: '主要文字', varName: 'text-primary' },
-          { name: '次要文字', varName: 'text-secondary' },
-          { name: '额外文字', varName: 'text-extra' },
-          { name: '表面色', varName: 'surface' },
+        // 定义亮/暗模式下品牌色的显示名称
+        const brandNamesLight = [
+          '主品牌 (violet-600)',
+          '主色深 (violet-800)',
+          '辅助蓝 (blue-500)',
+          '强调 (amber-500)',
+          '成功 (emerald-500)',
+          '错误 (red-500)',
+          '主要文字 (gray-800)',
+          '次要文字 (gray-600)',
+          '额外文字 (gray-700)',
+          '表面色 (white)',
+        ];
+        const brandNamesDark = [
+          '主品牌 (violet-500)',
+          '主色深 (violet-700)',
+          '辅助蓝 (blue-400)',
+          '强调 (amber-400)',
+          '成功 (emerald-400)',
+          '错误 (red-400)',
+          '主要文字 (gray-50)',
+          '次要文字 (gray-300)',
+          '额外文字 (gray-200)',
+          '表面色 (gray-800)',
         ];
 
-        // 积木颜色列表 (移除字典，列表→数据)
-        const blockColors = [
-          { name: '运动', varName: 'color-motion', icon: '⚡' },
-          { name: '外观', varName: 'color-looks', icon: '🎨' },
-          { name: '声音', varName: 'color-sound', icon: '🔊' },
-          { name: '事件', varName: 'color-event', icon: '📅' },
-          { name: '控制', varName: 'color-control', icon: '🎮' },
-          { name: '侦测', varName: 'color-sensing', icon: '👀' },
-          { name: '运算', varName: 'color-operators', icon: '➕' },
-          { name: '文本', varName: 'color-text', icon: '🔤' },
-          { name: '引脚', varName: 'color-pin', icon: '🔌' },
-          { name: '变量', varName: 'color-variables', icon: '📦' },
-          { name: '数据', varName: 'color-data', icon: '📊' }, // 原列表，更名为数据，图标更换为数据图表
-          { name: '扩展', varName: 'color-extensions', icon: '🧩' },
-          { name: '协议', varName: 'color-protocol', icon: '📡' },
-          { name: '操作', varName: 'color-operation', icon: '🕹️' },
-          { name: '注释', varName: 'color-note', icon: '📝' },
-          { name: '自制积木', varName: 'color-myblocks', icon: '⚠️' },
+        // 积木色显示名称 (亮/暗)
+        const blockNamesLight = [
+          '运动 (blue-500)',
+          '外观 (purple-500)',
+          '声音 (pink-500)',
+          '事件 (yellow-500)',
+          '控制 (orange-500)',
+          '侦测 (cyan-500)',
+          '运算 (emerald-500)',
+          '文本 (amber-600)',
+          '引脚 (teal-500)',
+          '变量 (amber-400)',
+          '数据 (orange-600)',
+          '扩展 (indigo-500)',
+          '协议 (sky-600)',
+          '操作 (lime-500)',
+          '注释 (yellow-100)',
+          '自制积木 (rose-600)',
+        ];
+        const blockNamesDark = [
+          '运动 (blue-400)',
+          '外观 (purple-400)',
+          '声音 (pink-400)',
+          '事件 (yellow-400)',
+          '控制 (orange-400)',
+          '侦测 (cyan-400)',
+          '运算 (emerald-400)',
+          '文本 (amber-500)',
+          '引脚 (teal-400)',
+          '变量 (amber-400)',
+          '数据 (orange-500)',
+          '扩展 (indigo-400)',
+          '协议 (sky-400)',
+          '操作 (lime-400)',
+          '注释 (yellow-200)',
+          '自制积木 (rose-400)',
         ];
 
-        // 从 body 元素获取计算样式（暗模式变量定义在 body.dark 上）
+        // 品牌色对应的 var 名称 (固定顺序)
+        const brandVarNames = [
+          'primary',
+          'primary-dark',
+          'secondary',
+          'accent',
+          'success',
+          'error',
+          'text-primary',
+          'text-secondary',
+          'text-extra',
+          'surface',
+        ];
+
+        // 积木色对应的 var 名称和图标 (固定顺序)
+        const blockVarNames = [
+          'color-motion',
+          'color-looks',
+          'color-sound',
+          'color-event',
+          'color-control',
+          'color-sensing',
+          'color-operators',
+          'color-text',
+          'color-pin',
+          'color-variables',
+          'color-lists',
+          'color-extensions',
+          'color-protocol',
+          'color-operation',
+          'color-note',
+          'color-myblocks',
+        ];
+        const blockIcons = [
+          '⚡',
+          '🎨',
+          '🔊',
+          '📅',
+          '🎮',
+          '👀',
+          '➕',
+          '🔤',
+          '🔌',
+          '📦',
+          '📊',
+          '🧩',
+          '📡',
+          '🕹️',
+          '📝',
+          '⚠️',
+        ];
+
         function getComputedColor(varName) {
           const style = getComputedStyle(document.body);
           return style.getPropertyValue(`--${varName}`).trim();
         }
 
-        function renderBrandPalette() {
+        function renderBrandPalette(isDark) {
           const container = document.getElementById('colorPaletteGrid');
           if (!container) return;
+          const names = isDark ? brandNamesDark : brandNamesLight;
           let html = '';
-          for (let color of brandColors) {
-            const colorValue = getComputedColor(color.varName);
+          for (let i = 0; i < brandVarNames.length; i++) {
+            const colorValue = getComputedColor(brandVarNames[i]);
             html += `
-                        <div class="color-card">
-                            <div class="color-swatch" style="background: ${colorValue};"></div>
-                            <div class="color-name">${color.name}</div>
-                            <div class="color-hex">${colorValue}</div>
-                        </div>
-                    `;
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: ${colorValue};"></div>
+                        <div class="color-name">${names[i]}</div>
+                        <div class="color-hex">${colorValue}</div>
+                    </div>
+                `;
           }
           container.innerHTML = html;
         }
 
-        function renderBlockGrid() {
+        function renderBlockGrid(isDark) {
           const container = document.getElementById('categoryGrid');
           if (!container) return;
+          const names = isDark ? blockNamesDark : blockNamesLight;
           let html = '';
-          for (let block of blockColors) {
-            const colorValue = getComputedColor(block.varName);
-            const isNote = block.varName === 'color-note';
+          for (let i = 0; i < blockVarNames.length; i++) {
+            const colorValue = getComputedColor(blockVarNames[i]);
+            const isNote = blockVarNames[i] === 'color-note';
             const textColor = isNote ? '#1E293B' : 'white';
             const textShadow = isNote ? 'none' : '0 2px 4px rgba(0,0,0,0.3)';
-            const blockClass = `block-${block.varName.replace('color-', '')}`;
+            const blockClass = `block-${blockVarNames[i].replace('color-', '')}`;
             html += `
-                        <div class="category-item">
-                            <div class="category-block ${blockClass}" style="background: ${colorValue}; color: ${textColor}; text-shadow: ${textShadow};">${block.icon}</div>
-                            <div class="category-label">${block.name}</div>
-                            <div class="category-hex">${colorValue}</div>
-                        </div>
-                    `;
+                    <div class="category-item">
+                        <div class="category-block ${blockClass}" style="background: ${colorValue}; color: ${textColor}; text-shadow: ${textShadow};">${blockIcons[i]}</div>
+                        <div class="category-label">${names[i]}</div>
+                        <div class="category-hex">${colorValue}</div>
+                    </div>
+                `;
           }
           container.innerHTML = html;
         }
 
-        function updateAllColors() {
-          renderBrandPalette();
-          renderBlockGrid();
+        function updateAllColors(isDark) {
+          renderBrandPalette(isDark);
+          renderBlockGrid(isDark);
         }
 
-        // 主题切换逻辑
+        // 主题切换
         const body = document.body;
         const toggleBtn = document.getElementById('themeToggle');
         const toggleIcon = document.getElementById('toggleIcon');
@@ -731,7 +1004,7 @@
             toggleIcon.textContent = '☀️';
             toggleText.textContent = '暗色模式';
           }
-          updateAllColors();
+          updateAllColors(isDark);
         }
 
         toggleBtn.addEventListener('click', () => {
@@ -739,9 +1012,9 @@
           setTheme(!nowDark);
         });
 
-        // 初始化
-        const isDark = body.classList.contains('dark');
-        setTheme(isDark);
+        // 初始化：判断当前是否为暗模式
+        const initialIsDark = body.classList.contains('dark');
+        setTheme(initialIsDark);
       })();
     </script>
   </body>

@@ -31,5 +31,4 @@ export const surface = tv({
       lg: 'shadow-lg',
     },
   },
-  defaultVariants: { border: 'default' },
 });
