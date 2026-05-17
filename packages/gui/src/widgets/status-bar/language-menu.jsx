@@ -1,8 +1,8 @@
-import { useCallback, useEffect } from 'preact/hooks';
+import { useCallback } from 'preact/hooks';
 
 import { useLocale } from '@blocklay/i18n';
 
-import { Menu, MenuItem } from '../menu';
+import { Menu, MenuItem } from '../menu/menu';
 
 export function LanguageMenu({ onChange }) {
   const { language, languages } = useLocale();

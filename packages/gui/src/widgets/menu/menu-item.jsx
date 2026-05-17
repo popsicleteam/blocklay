@@ -1,7 +1,7 @@
 import { useCallback } from 'preact/hooks';
 import { cn } from 'tailwind-variants';
 
-import { Kbd } from '../../lib/kbd';
+import { Kbd } from '../kbd/kbd';
 
 const CheckIcon = () => (
   <svg
@@ -44,3 +44,5 @@ export const MenuItem = ({ children, disabled, checked, icon, kbd, onClick }) =>
     {kbd && <Kbd keys={kbd} />}
   </li>
 );
+
+export const MenuLine = () => <li class="mx-2 mb-[1px] pt-[1px] border-b border-gray-200 dark:border-gray-700"></li>;

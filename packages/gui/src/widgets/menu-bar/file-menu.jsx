@@ -1,7 +1,7 @@
 import { Text } from 'preact-i18n';
 
-import { Menu, MenuItem, MenuLine } from '../menu';
-import { HotKeys } from '../../lib/kbd';
+import { Menu, MenuItem, MenuLine } from '../menu/menu';
+import { HotKeys } from '../kbd/kbd';
 
 import { NewIcon, RemoteIcon, SaveIcon, ExportIcon } from './menu-icons';
 

@@ -14,18 +14,18 @@ const language = signal(
   localStorage['ui.language'] ?? unifiedLanguages[navigator.language] ?? navigator.language.toLowerCase(),
 );
 
-const LocaleContext = createContext();
+const locale = {
+  messages,
+  language,
+  languages: definition.languages,
+};
+
+const LocaleContext = createContext(locale);
 
 export const useLocale = () => useContext(LocaleContext);
 
 export const LocaleProvider = ({ children }) => (
-  <LocaleContext.Provider
-    value={{
-      messages,
-      language,
-      languages: definition.languages,
-    }}
-  >
+  <LocaleContext.Provider value={locale}>
     <IntlProvider
       scope={language.value}
       definition={messages.value}

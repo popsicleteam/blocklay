@@ -10,8 +10,8 @@ export const button = tv({
     size: {
       sm: 'text-xs h-6 px-2',
       md: 'text-sm h-7 px-3',
-      default: 'text-md h-9 px-4',
-      lg: 'text-md h-11 px-5',
+      default: 'text-base h-9 px-4',
+      lg: 'text-lg h-11 px-5',
     },
     shape: {
       icon: 'rounded-sm [&>svg]:flex-1',

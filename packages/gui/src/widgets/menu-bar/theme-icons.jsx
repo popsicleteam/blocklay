@@ -1,7 +1,7 @@
-import { isMac } from '../../lib/ismac';
+import { is } from '@blocklay/utils';
 
 export const SystemIcon = () =>
-  isMac ? (
+  is.mac ? (
     <svg
       viewBox="0 0 24 24"
       fill="none"

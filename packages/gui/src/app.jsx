@@ -1,13 +1,14 @@
-import { render } from 'preact';
 import './tailwind.css';
+
+import { render } from 'preact';
 
 import { ThemeProvider } from '@blocklay/utils';
 import { LocaleProvider } from '@blocklay/i18n';
 
 import { DocksProvider } from './lib/docks';
-import { MenuBar } from './widgets/menu-bar';
-import { StatusBar } from './widgets/status-bar';
-import { Workspace } from './widgets/workspace';
+import { MenuBar } from './widgets/menu-bar/menu-bar';
+import { StatusBar } from './widgets/status-bar/status-bar';
+import { Workspace } from './widgets/workspace/workspace';
 
 const App = () => (
   <ThemeProvider>

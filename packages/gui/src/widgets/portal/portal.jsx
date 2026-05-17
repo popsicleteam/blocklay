@@ -1,4 +1,4 @@
-import { h, render } from 'preact';
+import { render } from 'preact';
 import { useEffect } from 'preact/hooks';
 
 import { LocaleProvider } from '@blocklay/i18n';
@@ -32,7 +32,7 @@ export function Portal({ children, target, placement }) {
     portalNode.appendChild(contentRoot);
 
     let x, y;
-    const z = alert ? 50 : modal ? 100 : 0;
+    const z = alert ? 100 : modal ? 500 : 0;
     const offset = { x: 0, y: 0 };
     const padding = 4;
 

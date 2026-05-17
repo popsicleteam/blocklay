@@ -1,7 +1,7 @@
 import { tv } from 'tailwind-variants';
 
 export const bg = tv({
-  base: 'bg-white dark:bg-gray-800',
+  base: 'relative bg-white dark:bg-gray-800',
   variants: {
     grain: {
       sink: 'bg-gray-200/40 dark:bg-gray-700/40',

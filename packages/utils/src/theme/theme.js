@@ -1,28 +1,31 @@
 import { createContext } from 'preact';
 import { useContext } from 'preact/hooks';
-import { signal, effect } from '@preact/signals';
+import { signal, effect, useSignalEffect } from '@preact/signals';
 
 const theme = signal(localStorage['ui.theme'] ?? 'system');
 
-const ThemeContext = createContext();
+const ThemeContext = createContext(theme);
 
 export const useTheme = () => useContext(ThemeContext);
 
+export const useThemeEffect = (callback) => useSignalEffect(() => callback(isDarkMode()));
+
 export const ThemeProvider = ({ children }) => <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
+
+export const isDarkMode = () =>
+  theme.value.includes('dark') || (!('ui.theme' in localStorage) && darkModeMediaQuery.matches);
 
 // sync theme with localStorage and dark mode preference
 const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-const updateTheme = () => {
-  if (theme.value === 'system') {
+const updateTheme = (e) => {
+  if (theme.value.includes('system')) {
     delete localStorage['ui.theme'];
+    if (e) theme.value = `system.${darkModeMediaQuery.matches ? 'dark' : 'light'}`;
   } else {
     localStorage['ui.theme'] = theme.value;
   }
-  document.documentElement.classList.toggle(
-    'dark',
-    theme.value === 'dark' || (!('ui.theme' in localStorage) && darkModeMediaQuery.matches),
-  );
+  document.documentElement.classList.toggle('dark', isDarkMode());
 };
 
 darkModeMediaQuery.addEventListener('change', updateTheme);

@@ -1,14 +1,18 @@
+import hotkeys from 'hotkeys-js';
+
+import { useEffect } from 'preact/hooks';
 import { cn } from 'tailwind-variants';
 
-import { isMac } from './ismac';
+import { is } from '@blocklay/utils';
+
 import { CmdIcon, ShiftIcon, CtrlIcon, BackspaceIcon, EnterIcon } from './kbd-icons';
 
-const unifiedKeys = (keys) => {
-  return keys
+const unifiedKeys = (keys) =>
+  keys
     .replace(/\s+/g, '')
     .split('+')
     .map((key) =>
-      isMac
+      is.mac
         ? key === 'cmd'
           ? 'command'
           : key === 'enter'
@@ -25,7 +29,16 @@ const unifiedKeys = (keys) => {
               : key,
     )
     .join('+');
-};
+
+export const bindHotKeys = (keys, ...args) => hotkeys(keys, ...args);
+
+export const unbindHotKeys = (keys) => hotkeys.unbind(keys);
+
+export const useHotKeys = (keys, ...args) =>
+  useEffect(() => {
+    bindHotKeys(keys, ...args);
+    return () => unbindHotKeys(keys);
+  }, []);
 
 export const Kbd = ({ class: classNames, keys }) => (
   <kbd
@@ -43,7 +56,7 @@ export const Kbd = ({ class: classNames, keys }) => (
       .replace(/\s+/g, '')
       .split('+')
       .map((key, i) =>
-        isMac ? (
+        is.mac ? (
           key === 'command' ? (
             <CmdIcon />
           ) : key === 'shift' ? (
@@ -78,6 +91,7 @@ export const HotKeys = {
   TerminalPanel: unifiedKeys('ctrl+`'),
   PropertySheetPanel: unifiedKeys('cmd+p'),
   FileExplorerPanel: unifiedKeys('shift+cmd+f'),
+  DeviceInfoPanel: unifiedKeys('cmd+i'),
   // File menu
   New: unifiedKeys('cmd+n'),
   Open: unifiedKeys('cmd+o'),
@@ -94,4 +108,6 @@ export const HotKeys = {
   Stop: unifiedKeys('esc'),
   // User menu
   Settings: unifiedKeys('cmd+,'),
+  // Terminal
+  TerminalSearch: unifiedKeys('cmd+f'),
 };

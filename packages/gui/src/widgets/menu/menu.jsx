@@ -1,6 +1,8 @@
 import { cn } from 'tailwind-variants';
 
-import { surface } from '../../theme';
+import { surface } from '../../theme/surface';
+
+export { MenuItem, MenuLine } from './menu-item';
 
 export const Menu = ({ children, checkable, withIcon, compact }) => (
   <ul
@@ -8,7 +10,6 @@ export const Menu = ({ children, checkable, withIcon, compact }) => (
       border: 'xy',
       shadow: 'sm',
       class: cn(
-        'text-sm',
         'rounded-md overflow-hidden inline-flex flex-col',
         'inset-shadow-[var(--pattern-fg)_0_-2px_0_0]',
         '[--pattern-fg:var(--color-gray-200)]/40',

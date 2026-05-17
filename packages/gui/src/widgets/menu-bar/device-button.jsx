@@ -1,8 +1,8 @@
 import { useCallback } from 'preact/hooks';
 import { Text } from 'preact-i18n';
 
-import { button } from '../../theme';
-import { Portal } from '../../lib/portal';
+import { button } from '../../theme/button';
+import { Portal } from '../portal/portal';
 
 import { DeviceMenu } from './device-menu';
 import { CaretDownIcon, FlagSolidIcon } from './menu-icons';

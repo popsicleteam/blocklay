@@ -2,8 +2,8 @@ import { useCallback } from 'preact/hooks';
 import { useSignal, useSignalEffect } from '@preact/signals';
 import { Text } from 'preact-i18n';
 
-import { surface, button } from '../../theme';
-import { Portal } from '../../lib/portal';
+import { surface, button } from '../../theme/theme';
+import { Portal } from '../portal/portal';
 
 import { MenuLabel } from './menu-label';
 import { FileMenu } from './file-menu';
