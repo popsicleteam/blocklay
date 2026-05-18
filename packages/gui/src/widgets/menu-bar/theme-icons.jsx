@@ -1,4 +1,4 @@
-import { is } from '@blocklay/utils';
+import { is } from '../../lib/is';
 
 export const SystemIcon = () =>
   is.mac ? (

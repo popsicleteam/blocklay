@@ -1,7 +1,6 @@
 import { useCallback } from 'preact/hooks';
 
-import { useTheme } from '@blocklay/utils';
-import { bg, button } from '../../theme/theme';
+import { useTheme, bg, button } from '../../theme/theme';
 
 import { SystemIcon, LightIcon, DarkIcon } from './theme-icons';
 

@@ -6,7 +6,6 @@
   "dependencies": {
     "@blocklay/blocks": "workspace:*",
     "@blocklay/i18n": "workspace:*",
-    "@blocklay/utils": "workspace:*",
     "@preact/signals": "catalog:",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/addon-search": "^0.16.0",

@@ -9,9 +9,9 @@ import '@xterm/xterm/css/xterm.css';
 
 import { HotKeys, bindHotKeys, unbindHotKeys } from '../kbd/kbd';
 
-import { debounce, useThemeEffect, is } from '@blocklay/utils';
-
-import { bg } from '../../theme/bg';
+import { useThemeEffect, bg } from '../../theme/theme';
+import { debounce } from '../../lib/debounce';
+import { is } from '../../lib/is';
 import { SearchBox } from '../search-box/search-box';
 
 import { lightTheme, darkTheme } from './terminal-theme';

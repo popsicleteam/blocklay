@@ -3,7 +3,7 @@ import hotkeys from 'hotkeys-js';
 import { useEffect } from 'preact/hooks';
 import { cn } from 'tailwind-variants';
 
-import { is } from '@blocklay/utils';
+import { is } from '../../lib/is';
 
 import { CmdIcon, ShiftIcon, CtrlIcon, BackspaceIcon, EnterIcon } from './kbd-icons';
 
