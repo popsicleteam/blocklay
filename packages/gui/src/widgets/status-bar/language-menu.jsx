@@ -4,26 +4,21 @@ import { useLocale } from '@blocklay/i18n';
 
 import { Menu, MenuItem } from '../menu/menu';
 
-export function LanguageMenu({ onChange }) {
+export function LanguageMenu({ onClose }) {
   const { language, languages } = useLocale();
 
   return (
     <Menu
       compact
       checkable
+      placement="top-left"
+      onClose={onClose}
     >
       {Object.entries(languages).map(([code, name]) => (
         <MenuItem
           key={code}
           checked={language.value === code}
-          onClick={
-            language.value !== code &&
-            useCallback(() => {
-              const oldValue = language.value;
-              language.value = code;
-              onChange?.(code, oldValue);
-            }, [onChange])
-          }
+          onClick={language.value !== code && useCallback(() => (language.value = code), [])}
         >
           {name}
         </MenuItem>

@@ -7,12 +7,11 @@ import { FitAddon } from '@xterm/addon-fit';
 import { SearchAddon } from '@xterm/addon-search';
 import '@xterm/xterm/css/xterm.css';
 
-import { HotKeys, bindHotKeys, unbindHotKeys } from '../kbd/kbd';
-
 import { useThemeEffect, bg } from '../../theme/theme';
 import { debounce } from '../../lib/debounce';
 import { is } from '../../lib/is';
 import { SearchBox } from '../search-box/search-box';
+import { HotKeys, bindHotKeys, unbindHotKeys } from '../kbd/kbd';
 
 import { lightTheme, darkTheme } from './terminal-theme';
 

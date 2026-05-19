@@ -34,6 +34,12 @@ stop = "Stop"
 reset = "Reset"
 firmware = "Update Firmware on Board..."
 
+[dialog.button]
+ok = "OK"
+save = "Save"
+close = "Close"
+cancel = "Cancel"
+
 [tips]
 closeLeftDock = "Close Left Dock"
 closeRightDock = "Close Right Dock"

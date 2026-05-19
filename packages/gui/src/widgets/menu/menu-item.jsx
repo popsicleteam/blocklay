@@ -1,4 +1,3 @@
-import { useCallback } from 'preact/hooks';
 import { cn } from 'tailwind-variants';
 
 import { Kbd } from '../kbd/kbd';
@@ -24,7 +23,6 @@ export const MenuItem = ({ children, disabled, checked, icon, kbd, onClick }) =>
       disabled ? 'opacity-50' : 'hover:bg-gray-200 dark:hover:bg-gray-700',
     )}
     onClick={!disabled && onClick}
-    onPointerDown={useCallback((e) => e.stopPropagation(), [])}
   >
     <span class="mr-4 inline-flex items-center">
       <span

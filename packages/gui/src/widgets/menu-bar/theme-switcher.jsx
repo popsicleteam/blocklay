@@ -7,7 +7,6 @@ import { SystemIcon, LightIcon, DarkIcon } from './theme-icons';
 const ThemeButton = ({ icon, checked, onClick }) => (
   <label
     class={button({
-      size: 'md',
       shape: 'icon',
       grain: 'ghost',
       class: [

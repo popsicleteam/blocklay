@@ -13,7 +13,6 @@ export function DeviceButton({ actived, onPointerDown, onActiveMenu }) {
       <span class="inline-flex items-center">
         <span
           class={button({
-            size: 'md',
             grain: 'success',
             class: 'rounded-r-none border-r-0',
           })}
@@ -27,7 +26,6 @@ export function DeviceButton({ actived, onPointerDown, onActiveMenu }) {
 
         <span
           class={button({
-            size: 'md',
             shape: 'icon',
             grain: 'success',
             class: 'w-5 p-0.5 rounded-l-none',
@@ -37,11 +35,7 @@ export function DeviceButton({ actived, onPointerDown, onActiveMenu }) {
         >
           <CaretDownIcon />
 
-          {actived && (
-            <Portal placement="bottom-right">
-              <DeviceMenu />
-            </Portal>
-          )}
+          {actived && <DeviceMenu />}
         </span>
       </span>
     </>

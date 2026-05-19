@@ -3,7 +3,7 @@ import { Text } from 'preact-i18n';
 import { Menu, MenuItem, MenuLine } from '../menu/menu';
 import { HotKeys } from '../kbd/kbd';
 
-import { NewIcon, RemoteIcon, SaveIcon, ExportIcon } from './menu-icons';
+import { NewIcon, OpenIcon, RemoteIcon, SaveIcon, ExportIcon } from './menu-icons';
 
 export function FileMenu() {
   return (
@@ -17,7 +17,10 @@ export function FileMenu() {
 
       <MenuLine />
 
-      <MenuItem kbd={HotKeys.Open}>
+      <MenuItem
+        icon={<OpenIcon />}
+        kbd={HotKeys.Open}
+      >
         <Text id="menu.file.open">Open</Text>
       </MenuItem>
 

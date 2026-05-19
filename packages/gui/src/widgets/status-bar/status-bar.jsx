@@ -5,7 +5,6 @@ import { Text } from 'preact-i18n';
 import { surface, button } from '../../theme/theme';
 import { useDocks } from '../../lib/docks';
 import { useStatus } from '../../lib/status';
-import { Portal } from '../portal/portal';
 import { ToolTip } from '../tool-tip/tool-tip';
 import { Kbd, HotKeys, useHotKeys } from '../kbd/kbd';
 
@@ -325,11 +324,7 @@ export function StatusBar() {
         >
           <LanguageIcon />
 
-          {activedMenu.value && (
-            <Portal placement="top-left">
-              <LanguageMenu onChange={useCallback(() => (activedMenu.value = false), [])} />
-            </Portal>
-          )}
+          {activedMenu.value && <LanguageMenu onClose={useCallback(() => (activedMenu.value = false), [])} />}
         </BarButton>
 
         <a

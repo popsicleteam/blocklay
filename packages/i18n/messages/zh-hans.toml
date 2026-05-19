@@ -14,7 +14,7 @@ title = "编辑"
 undo = "撤销"
 redo = "重做"
 cut = "剪切"
-copy = "复制"
+copy = "拷贝"
 paste = "粘贴"
 delete = "删除"
 
@@ -33,6 +33,12 @@ run = "运行"
 stop = "停止"
 reset = "重启"
 firmware = "升级主板固件…"
+
+[dialog.button]
+ok = "好"
+save = "保存"
+close = "关闭"
+cancel = "取消"
 
 [tips]
 closeLeftDock = "关闭左侧面板"

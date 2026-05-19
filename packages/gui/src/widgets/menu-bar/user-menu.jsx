@@ -3,7 +3,7 @@ import { Text } from 'preact-i18n';
 import { Menu, MenuItem, MenuLine } from '../menu/menu';
 import { HotKeys } from '../kbd/kbd';
 
-export function UserMenu() {
+export function UserMenu({ onAbout }) {
   return (
     <Menu compact>
       <MenuItem kbd={HotKeys.Settings}>
@@ -12,7 +12,7 @@ export function UserMenu() {
 
       <MenuLine />
 
-      <MenuItem>
+      <MenuItem onClick={onAbout}>
         <Text id="menu.user.about">About...</Text>
       </MenuItem>
     </Menu>

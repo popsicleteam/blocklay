@@ -10,6 +10,7 @@ export function DeviceMenu() {
     <Menu
       compact
       withIcon
+      placement="bottom-right"
     >
       <MenuItem icon={<BleIcon />}>
         <Text id="menu.device.connectBLE">Connect via BLE</Text>

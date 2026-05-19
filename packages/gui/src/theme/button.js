@@ -2,16 +2,15 @@ import { tv } from 'tailwind-variants';
 
 export const button = tv({
   base: [
-    'select-none cursor-pointer inline-flex items-center flex-nowrap text-nowrap',
+    'select-none cursor-pointer inline-flex items-center justify-center flex-nowrap text-nowrap',
     'border border-transparent dark:border-transparent',
     'hover:shadow-none active:shadow-none] active:translate-y-px active:scale-99',
   ],
   variants: {
     size: {
       sm: 'text-xs h-6 px-2',
-      md: 'text-sm h-7 px-3',
-      default: 'text-base h-9 px-4',
-      lg: 'text-lg h-11 px-5',
+      default: 'text-sm h-7 px-3',
+      lg: 'text-base h-9 px-4',
     },
     shape: {
       icon: 'rounded-sm [&>svg]:flex-1',
@@ -73,19 +72,14 @@ export const button = tv({
       class: 'size-6 p-1',
     },
     {
-      size: 'md',
+      size: 'default',
       shape: 'icon',
       class: 'size-7 p-1.5',
     },
     {
-      size: 'default',
-      shape: 'icon',
-      class: 'size-9 p-2',
-    },
-    {
       size: 'lg',
       shape: 'icon',
-      class: 'size-11 p-2.5',
+      class: 'size-9 p-2',
     },
   ],
   defaultVariants: { size: 'default', shape: 'default', grain: 'default' },

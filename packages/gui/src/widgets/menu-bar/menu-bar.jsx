@@ -3,7 +3,7 @@ import { useSignal, useSignalEffect } from '@preact/signals';
 import { Text } from 'preact-i18n';
 
 import { surface, button } from '../../theme/theme';
-import { Portal } from '../portal/portal';
+import { AboutDialog } from '../about-dialog/about-dialog';
 
 import { MenuLabel } from './menu-label';
 import { FileMenu } from './file-menu';
@@ -18,23 +18,23 @@ const BarItemGroup = ({ children }) => <div class="items-center inline-grid grid
 const Vr = () => <span class="w-1 h-8 mr-1 border-r border-gray-200 dark:border-gray-700"></span>;
 
 export function MenuBar() {
-  const activedMenu = useSignal(false);
+  const activedItem = useSignal(false);
 
-  const isActived = useCallback((...items) => items.includes(activedMenu.value), []);
+  const isActived = useCallback((...items) => items.includes(activedItem.value), []);
 
-  const hoverActive = useCallback((item) => isActived('file', 'edit') && (activedMenu.value = item), []);
+  const hoverActive = useCallback((item) => isActived('file', 'edit') && (activedItem.value = item), []);
 
-  const toggleActive = useCallback((item) => (activedMenu.value = isActived(item) ? false : item), []);
+  const toggleActive = useCallback((item) => (activedItem.value = isActived(item) ? false : item), []);
 
-  const stopActive = useCallback((e) => activedMenu.value && e.stopPropagation(), []);
+  const stopActive = useCallback((e) => activedItem.value && e.stopPropagation(), []);
 
-  const deactiveMenu = useCallback(() => (activedMenu.value = false), []);
+  const deactiveItem = useCallback(() => (activedItem.value = false), []);
 
   useSignalEffect(() => {
-    if (activedMenu.value) {
-      window.addEventListener('pointerdown', deactiveMenu);
+    if (activedItem.value) {
+      window.addEventListener('pointerdown', deactiveItem);
     } else {
-      window.removeEventListener('pointerdown', deactiveMenu);
+      window.removeEventListener('pointerdown', deactiveItem);
     }
   });
 
@@ -53,11 +53,7 @@ export function MenuBar() {
           onPointerEnter={useCallback(() => hoverActive('file'), [])}
           onClick={useCallback(() => toggleActive('file'), [])}
         >
-          {isActived('file') && (
-            <Portal>
-              <FileMenu />
-            </Portal>
-          )}
+          {isActived('file') && <FileMenu />}
         </MenuLabel>
 
         <MenuLabel
@@ -67,11 +63,7 @@ export function MenuBar() {
           onPointerEnter={useCallback(() => hoverActive('edit'), [])}
           onClick={useCallback(() => toggleActive('edit'), [])}
         >
-          {isActived('edit') && (
-            <Portal>
-              <EditMenu />
-            </Portal>
-          )}
+          {isActived('edit') && <EditMenu />}
         </MenuLabel>
 
         <Vr />
@@ -86,7 +78,6 @@ export function MenuBar() {
       <BarItemGroup>
         <span
           class={button({
-            size: 'md',
             shape: 'icon',
             grain: 'ghost',
             class: 'p-1 rounded-full',
@@ -96,11 +87,9 @@ export function MenuBar() {
         >
           <SettingIcon />
 
-          {isActived('user') && (
-            <Portal placement="bottom-left">
-              <UserMenu />
-            </Portal>
-          )}
+          {isActived('user') && <UserMenu onAbout={useCallback(() => toggleActive('about'), [])} />}
+
+          {isActived('about') && <AboutDialog onClose={deactiveItem} />}
         </span>
 
         <ThemeSwitcher />

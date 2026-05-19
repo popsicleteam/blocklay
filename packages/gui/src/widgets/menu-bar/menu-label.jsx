@@ -7,7 +7,6 @@ import { ChevronDownIcon } from './menu-icons';
 export const MenuLabel = ({ children, text, actived, ...props }) => (
   <span
     class={button({
-      size: 'md',
       grain: 'ghost',
       class: 'group data-actived:bg-gray-200 dark:data-actived:bg-gray-700',
     })}

@@ -36,8 +36,17 @@ export const unbindHotKeys = (keys) => hotkeys.unbind(keys);
 
 export const useHotKeys = (keys, ...args) =>
   useEffect(() => {
+    // Set scope if provided, otherwise use the first arg as scope
+    const scope = args[0].scope ?? args[0];
+    const hasScope = typeof scope === 'string';
+
     bindHotKeys(keys, ...args);
-    return () => unbindHotKeys(keys);
+    if (hasScope) hotkeys.setScope(scope);
+
+    return () => {
+      unbindHotKeys(keys);
+      if (hasScope) hotkeys.deleteScope(scope);
+    };
   }, []);
 
 export const Kbd = ({ class: classNames, keys }) => (
@@ -80,6 +89,7 @@ export const Kbd = ({ class: classNames, keys }) => (
 );
 
 export const HotKeys = {
+  Escape: unifiedKeys('esc'),
   // Status bar
   LeftDock: unifiedKeys('cmd+b'),
   BottomDock: unifiedKeys('cmd+j'),
