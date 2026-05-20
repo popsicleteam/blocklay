@@ -66,81 +66,72 @@ export function StatusBar() {
 
   // Hotkeys
 
-  useHotKeys(
-    [
-      HotKeys.LeftDock,
-      HotKeys.BottomDock,
-      HotKeys.RightDock,
-      HotKeys.ToolboxPanel,
-      HotKeys.ExtensionsPanel,
-      HotKeys.AgentPanel,
-      HotKeys.DataGraphPanel,
-      HotKeys.TerminalPanel,
-      HotKeys.PropertySheetPanel,
-      HotKeys.FileExplorerPanel,
-      HotKeys.DeviceInfoPanel,
-    ].join(','),
-    (_, handler) => {
-      switch (handler.key) {
-        case HotKeys.LeftDock:
-          if (docks.leftDock.value) {
-            toggleDock('left', docks.leftDock.value);
-          } else {
-            toggleDock('left', localStorage['ui:closeLeftDock'] || 'toolbox');
-          }
-          break;
+  useHotKeys(HotKeys.LeftDock, () => {
+    if (docks.leftDock.value) {
+      toggleDock('left', docks.leftDock.value);
+    } else {
+      toggleDock('left', localStorage['ui:closeLeftDock'] || 'toolbox');
+    }
+    return false;
+  });
 
-        case HotKeys.BottomDock:
-          if (docks.bottomDock.value) {
-            toggleDock('bottom', docks.bottomDock.value);
-          } else {
-            toggleDock('bottom', localStorage['ui:closeBottomDock'] || 'terminal');
-          }
-          break;
+  useHotKeys(HotKeys.BottomDock, () => {
+    if (docks.bottomDock.value) {
+      toggleDock('bottom', docks.bottomDock.value);
+    } else {
+      toggleDock('bottom', localStorage['ui:closeBottomDock'] || 'terminal');
+    }
+    return false;
+  });
 
-        case HotKeys.RightDock:
-          if (docks.rightDock.value) {
-            toggleDock('right', docks.rightDock.value);
-          } else {
-            toggleDock('right', localStorage['ui:closeRightDock'] || 'propertySheet');
-          }
-          break;
+  useHotKeys(HotKeys.RightDock, () => {
+    if (docks.rightDock.value) {
+      toggleDock('right', docks.rightDock.value);
+    } else {
+      toggleDock('right', localStorage['ui:closeRightDock'] || 'propertySheet');
+    }
+    return false;
+  });
 
-        case HotKeys.ToolboxPanel:
-          toggleDock('left', 'toolbox');
-          break;
+  useHotKeys(HotKeys.ToolboxPanel, () => {
+    toggleDock('left', 'toolbox');
+    return false;
+  });
 
-        case HotKeys.ExtensionsPanel:
-          toggleDock('left', 'extensions');
-          break;
+  useHotKeys(HotKeys.ExtensionsPanel, () => {
+    toggleDock('left', 'extensions');
+    return false;
+  });
 
-        case HotKeys.AgentPanel:
-          toggleDock('left', 'agent');
-          break;
+  useHotKeys(HotKeys.AgentPanel, () => {
+    toggleDock('left', 'agent');
+    return false;
+  });
 
-        case HotKeys.DataGraphPanel:
-          toggleDock('bottom', 'dataGraph');
-          break;
+  useHotKeys(HotKeys.DataGraphPanel, () => {
+    toggleDock('bottom', 'dataGraph');
+    return false;
+  });
 
-        case HotKeys.TerminalPanel:
-          toggleDock('bottom', 'terminal');
-          break;
+  useHotKeys(HotKeys.TerminalPanel, () => {
+    toggleDock('bottom', 'terminal');
+    return false;
+  });
 
-        case HotKeys.PropertySheetPanel:
-          toggleDock('right', 'propertySheet');
-          break;
+  useHotKeys(HotKeys.PropertySheetPanel, () => {
+    toggleDock('right', 'propertySheet');
+    return false;
+  });
 
-        case HotKeys.FileExplorerPanel:
-          toggleDock('right', 'fileExplorer');
-          break;
+  useHotKeys(HotKeys.FileExplorerPanel, () => {
+    toggleDock('right', 'fileExplorer');
+    return false;
+  });
 
-        case HotKeys.DeviceInfoPanel:
-          toggleDock('right', 'deviceInfo');
-          break;
-      }
-      return false;
-    },
-  );
+  useHotKeys(HotKeys.DeviceInfoPanel, () => {
+    toggleDock('right', 'deviceInfo');
+    return false;
+  });
 
   return (
     <footer
@@ -152,7 +143,7 @@ export function StatusBar() {
       <BarItemGroup>
         <BarButton
           checked={docks.leftDock.value === 'agent'}
-          onClick={useCallback(() => hotkeys.trigger(HotKeys.AgentPanel), [])}
+          onClick={useCallback(() => HotKeys.AgentPanel.trigger(), [])}
         >
           <AgentIcon />
 
@@ -173,7 +164,7 @@ export function StatusBar() {
 
         <BarButton
           checked={docks.leftDock.value === 'toolbox'}
-          onClick={useCallback(() => hotkeys.trigger(HotKeys.ToolboxPanel), [])}
+          onClick={useCallback(() => HotKeys.ToolboxPanel.trigger(), [])}
         >
           <ToolBoxIcon />
 
@@ -192,7 +183,7 @@ export function StatusBar() {
 
         <BarButton
           checked={docks.leftDock.value === 'extensions'}
-          onClick={useCallback(() => hotkeys.trigger(HotKeys.ExtensionsPanel), [])}
+          onClick={useCallback(() => HotKeys.ExtensionsPanel.trigger(), [])}
         >
           <ExtensionsIcon />
 
@@ -221,7 +212,7 @@ export function StatusBar() {
 
         <BarButton
           checked={docks.bottomDock.value === 'terminal'}
-          onClick={useCallback(() => hotkeys.trigger(HotKeys.TerminalPanel), [])}
+          onClick={useCallback(() => HotKeys.TerminalPanel.trigger(), [])}
         >
           <TerminalIcon />
 
@@ -240,7 +231,7 @@ export function StatusBar() {
 
         <BarButton
           checked={docks.bottomDock.value === 'dataGraph'}
-          onClick={useCallback(() => hotkeys.trigger(HotKeys.DataGraphPanel), [])}
+          onClick={useCallback(() => HotKeys.DataGraphPanel.trigger(), [])}
         >
           <DataGraphIcon />
 
@@ -261,7 +252,7 @@ export function StatusBar() {
 
         <BarButton
           checked={docks.rightDock.value === 'propertySheet'}
-          onClick={useCallback(() => hotkeys.trigger(HotKeys.PropertySheetPanel), [])}
+          onClick={useCallback(() => HotKeys.PropertySheetPanel.trigger(), [])}
         >
           <PropertySheetIcon />
 
@@ -280,7 +271,7 @@ export function StatusBar() {
 
         <BarButton
           checked={docks.rightDock.value === 'fileExplorer'}
-          onClick={useCallback(() => hotkeys.trigger(HotKeys.FileExplorerPanel), [])}
+          onClick={useCallback(() => HotKeys.FileExplorerPanel.trigger(), [])}
         >
           <FileExplorerIcon />
 
@@ -299,7 +290,7 @@ export function StatusBar() {
 
         <BarButton
           checked={docks.rightDock.value === 'deviceInfo'}
-          onClick={useCallback(() => hotkeys.trigger(HotKeys.DeviceInfoPanel), [])}
+          onClick={useCallback(() => HotKeys.DeviceInfoPanel.trigger(), [])}
         >
           <ChipIcon />
 
