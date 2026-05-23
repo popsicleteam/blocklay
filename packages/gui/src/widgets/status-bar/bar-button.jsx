@@ -7,12 +7,12 @@ export const BarButton = ({ children, actived, checked, onClick, onPointerDown }
       shape: 'icon',
       grain: 'ghost',
       class: [
-        'data-actived:bg-gray-200 dark:data-actived:bg-gray-700',
-        'data-checked:text-blue-500 dark:data-checked:text-blue-400',
+        'aria-selected:bg-gray-200 dark:aria-selected:bg-gray-700',
+        'aria-checked:text-blue-500 dark:aria-checked:text-blue-400',
       ],
     })}
-    data-actived={actived ? true : undefined}
-    data-checked={checked ? true : undefined}
+    aria-selected={actived}
+    aria-checked={checked}
     onClick={onClick}
     onPointerDown={onPointerDown}
   >

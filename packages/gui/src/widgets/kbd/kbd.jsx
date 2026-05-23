@@ -7,25 +7,11 @@ import { is } from '../../lib/is';
 
 import { CmdIcon, ShiftIcon, CtrlIcon, BackspaceIcon, EnterIcon } from './kbd-icons';
 
-export const bindHotKeys = (keys, ...args) => hotkeys(keys, ...args);
-
-export const unbindHotKeys = (keys) => hotkeys.unbind(keys);
-
-export const useHotKeys = (keys, ...args) =>
+export const useHotKeysEffect = (keys, ...args) =>
   useEffect(() => {
-    // Set scope if provided, otherwise use the first arg as scope
-    const scope = args[0].scope ?? args[0];
-    const hasScope = typeof scope === 'string';
-
     const keysStr = keys.toString();
-
-    bindHotKeys(keysStr, ...args);
-    if (hasScope) hotkeys.setScope(scope);
-
-    return () => {
-      unbindHotKeys(keysStr);
-      if (hasScope) hotkeys.deleteScope(scope);
-    };
+    hotkeys(keysStr, ...args);
+    return () => hotkeys.unbind(keysStr);
   }, []);
 
 export const Kbd = ({ class: classNames, keys }) => (
@@ -69,30 +55,39 @@ export const Kbd = ({ class: classNames, keys }) => (
 
 export const HotKeys = (keys) => new HotKeyString(keys);
 
+HotKeys.addScope = (scope) => hotkeys.setScope(scope);
+HotKeys.removeScope = (scope) => hotkeys.deleteScope(scope);
+HotKeys.isScope = (scope) => hotkeys.getScope() === scope;
+
 class HotKeyString extends String {
   constructor(keys) {
     super(
       keys
         .replace(/\s+/g, '')
-        .split('+')
+        .split(',') // ctrl+a,ctrl+b
         .map((key) =>
-          is.mac
-            ? key === 'cmd'
-              ? 'command'
-              : key === 'enter'
-                ? 'return'
-                : key === 'back'
-                  ? 'backspace'
-                  : key
-            : key === 'cmd'
-              ? 'ctrl'
-              : key === 'return'
-                ? 'enter'
-                : key === 'back'
-                  ? 'backspace'
-                  : key,
+          key
+            .split('+') // ctrl+a
+            .map((key) =>
+              is.mac
+                ? key === 'cmd'
+                  ? 'command'
+                  : key === 'enter'
+                    ? 'return'
+                    : key === 'back'
+                      ? 'backspace'
+                      : key
+                : key === 'cmd'
+                  ? 'ctrl'
+                  : key === 'return'
+                    ? 'enter'
+                    : key === 'back'
+                      ? 'backspace'
+                      : key,
+            )
+            .join('+'),
         )
-        .join('+'),
+        .join(','),
     );
   }
   trigger() {
@@ -132,3 +127,10 @@ HotKeys.Stop = HotKeys('esc');
 HotKeys.Settings = HotKeys('cmd+,');
 // Terminal
 HotKeys.TerminalSearch = HotKeys('cmd+f');
+HotKeys.TerminalControl = HotKeys('ctrl+a, ctrl+b, ctrl+c, ctrl+d, ctrl+e, ctrl+f');
+HotKeys.TerminalRawRepl = HotKeys('ctrl+a');
+HotKeys.TerminalExitRawRepl = HotKeys('ctrl+b');
+HotKeys.TerminalStop = HotKeys('ctrl+c');
+HotKeys.TerminalReset = HotKeys('ctrl+d');
+HotKeys.TerminalPaste = HotKeys('ctrl+e');
+HotKeys.TerminalSafeBoot = HotKeys('ctrl+f');

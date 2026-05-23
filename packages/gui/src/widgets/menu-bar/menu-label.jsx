@@ -8,9 +8,9 @@ export const MenuLabel = ({ children, text, actived, ...props }) => (
   <span
     class={button({
       grain: 'ghost',
-      class: 'group data-actived:bg-gray-200 dark:data-actived:bg-gray-700',
+      class: 'group aria-actived:bg-gray-200 dark:aria-actived:bg-gray-700',
     })}
-    data-actived={actived ? true : undefined}
+    aria-actived={actived}
     {...props}
   >
     <span>{text}</span>
@@ -19,7 +19,7 @@ export const MenuLabel = ({ children, text, actived, ...props }) => (
       class={cn(
         'ml-1 w-5 p-1 opacity-30',
         'transition delay-50 duration-200 ease-in-out',
-        'group-data-actived:rotate-180 group-data-actived:opacity-100',
+        'group-aria-actived:rotate-180 group-aria-actived:opacity-100',
       )}
     >
       <ChevronDownIcon />

@@ -1,6 +1,6 @@
 import { createContext } from 'preact';
-import { useContext } from 'preact/hooks';
-import { signal, effect, useSignalEffect } from '@preact/signals';
+import { useContext, useEffect } from 'preact/hooks';
+import { signal, effect } from '@preact/signals';
 
 export { bg } from './bg';
 export { button } from './button';
@@ -12,7 +12,7 @@ const ThemeContext = createContext(theme);
 
 export const useTheme = () => useContext(ThemeContext);
 
-export const useThemeEffect = (callback) => useSignalEffect(() => callback(isDarkMode()));
+export const useThemeEffect = (callback) => useEffect(() => callback(isDarkMode()), [theme.value]);
 
 export const ThemeProvider = ({ children }) => <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
 

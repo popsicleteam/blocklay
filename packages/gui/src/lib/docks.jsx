@@ -19,3 +19,7 @@ const DocksContext = createContext(docks);
 export const useDocks = () => useContext(DocksContext);
 
 export const DocksProvider = ({ children }) => <DocksContext.Provider value={docks}>{children}</DocksContext.Provider>;
+
+localStorage['ui:closeLeftDock'] = leftDock.value;
+localStorage['ui:closeRightDock'] = rightDock.value;
+localStorage['ui:closeBottomDock'] = bottomDock.value;

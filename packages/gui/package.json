@@ -5,7 +5,9 @@
   "author": "Yeqin Gong",
   "dependencies": {
     "@blocklay/blocks": "workspace:*",
+    "@blocklay/board": "workspace:*",
     "@blocklay/i18n": "workspace:*",
+    "@blocklay/logger": "workspace:*",
     "@preact/signals": "catalog:",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/addon-search": "^0.16.0",

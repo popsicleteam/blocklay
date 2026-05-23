@@ -11,11 +11,11 @@ const ThemeButton = ({ icon, checked, onClick }) => (
       grain: 'ghost',
       class: [
         'p-1 rounded-full',
-        'data-checked:bg-white data-checked:border data-checked:border-gray-200',
-        'dark:data-checked:bg-gray-800 dark:data-checked:border-gray-700',
+        'aria-checked:bg-white aria-checked:border aria-checked:border-gray-200',
+        'dark:aria-checked:bg-gray-800 dark:aria-checked:border-gray-700',
       ],
     })}
-    data-checked={checked ? true : undefined}
+    aria-checked={checked}
     onClick={onClick}
   >
     {icon}
@@ -32,7 +32,7 @@ export function ThemeSwitcher() {
         class: [
           'p-0.5',
           'inline-grid gap-0.5 grid-flow-col',
-          // 'not-hover:*:not-data-checked:hidden',
+          // 'not-hover:*:not-aria-checked:hidden',
           'rounded-full',
         ],
       })}

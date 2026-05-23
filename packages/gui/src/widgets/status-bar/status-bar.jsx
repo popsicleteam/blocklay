@@ -6,7 +6,7 @@ import { surface, button } from '../../theme/theme';
 import { useDocks } from '../../lib/docks';
 import { useStatus } from '../../lib/status';
 import { ToolTip } from '../tool-tip/tool-tip';
-import { Kbd, HotKeys, useHotKeys } from '../kbd/kbd';
+import { Kbd, HotKeys, useHotKeysEffect } from '../kbd/kbd';
 
 import { BarButton } from './bar-button';
 import { LanguageMenu } from './language-menu';
@@ -48,6 +48,7 @@ export function StatusBar() {
       if (visableDock) {
         localStorage[`ui:${placement}Dock`] = visableDock;
       } else {
+        localStorage[`ui:${placement}Dock`] = '';
         localStorage[`ui:close${placement.replace(/^./, (c) => c.toUpperCase())}Dock`] = name;
       }
       dock.value = visableDock;
@@ -66,7 +67,7 @@ export function StatusBar() {
 
   // Hotkeys
 
-  useHotKeys(HotKeys.LeftDock, () => {
+  useHotKeysEffect(HotKeys.LeftDock, () => {
     if (docks.leftDock.value) {
       toggleDock('left', docks.leftDock.value);
     } else {
@@ -75,7 +76,7 @@ export function StatusBar() {
     return false;
   });
 
-  useHotKeys(HotKeys.BottomDock, () => {
+  useHotKeysEffect(HotKeys.BottomDock, () => {
     if (docks.bottomDock.value) {
       toggleDock('bottom', docks.bottomDock.value);
     } else {
@@ -84,7 +85,7 @@ export function StatusBar() {
     return false;
   });
 
-  useHotKeys(HotKeys.RightDock, () => {
+  useHotKeysEffect(HotKeys.RightDock, () => {
     if (docks.rightDock.value) {
       toggleDock('right', docks.rightDock.value);
     } else {
@@ -93,42 +94,42 @@ export function StatusBar() {
     return false;
   });
 
-  useHotKeys(HotKeys.ToolboxPanel, () => {
+  useHotKeysEffect(HotKeys.ToolboxPanel, () => {
     toggleDock('left', 'toolbox');
     return false;
   });
 
-  useHotKeys(HotKeys.ExtensionsPanel, () => {
+  useHotKeysEffect(HotKeys.ExtensionsPanel, () => {
     toggleDock('left', 'extensions');
     return false;
   });
 
-  useHotKeys(HotKeys.AgentPanel, () => {
+  useHotKeysEffect(HotKeys.AgentPanel, () => {
     toggleDock('left', 'agent');
     return false;
   });
 
-  useHotKeys(HotKeys.DataGraphPanel, () => {
+  useHotKeysEffect(HotKeys.DataGraphPanel, () => {
     toggleDock('bottom', 'dataGraph');
     return false;
   });
 
-  useHotKeys(HotKeys.TerminalPanel, () => {
+  useHotKeysEffect(HotKeys.TerminalPanel, () => {
     toggleDock('bottom', 'terminal');
     return false;
   });
 
-  useHotKeys(HotKeys.PropertySheetPanel, () => {
+  useHotKeysEffect(HotKeys.PropertySheetPanel, () => {
     toggleDock('right', 'propertySheet');
     return false;
   });
 
-  useHotKeys(HotKeys.FileExplorerPanel, () => {
+  useHotKeysEffect(HotKeys.FileExplorerPanel, () => {
     toggleDock('right', 'fileExplorer');
     return false;
   });
 
-  useHotKeys(HotKeys.DeviceInfoPanel, () => {
+  useHotKeysEffect(HotKeys.DeviceInfoPanel, () => {
     toggleDock('right', 'deviceInfo');
     return false;
   });
@@ -211,25 +212,6 @@ export function StatusBar() {
         <Vr />
 
         <BarButton
-          checked={docks.bottomDock.value === 'terminal'}
-          onClick={useCallback(() => HotKeys.TerminalPanel.trigger(), [])}
-        >
-          <TerminalIcon />
-
-          <ToolTip placement="top-left">
-            {docks.bottomDock.value === 'terminal' ? (
-              <Tip kbd={HotKeys.BottomDock}>
-                <Text id="tips.closeBottomDock">Close Bottom Dock</Text>
-              </Tip>
-            ) : (
-              <Tip kbd={HotKeys.TerminalPanel}>
-                <Text id="tips.terminal">Terminal Panel</Text>
-              </Tip>
-            )}
-          </ToolTip>
-        </BarButton>
-
-        <BarButton
           checked={docks.bottomDock.value === 'dataGraph'}
           onClick={useCallback(() => HotKeys.DataGraphPanel.trigger(), [])}
         >
@@ -243,6 +225,25 @@ export function StatusBar() {
             ) : (
               <Tip kbd={HotKeys.DataGraphPanel}>
                 <Text id="tips.dataGraph">Data Graph Panel</Text>
+              </Tip>
+            )}
+          </ToolTip>
+        </BarButton>
+
+        <BarButton
+          checked={docks.bottomDock.value === 'terminal'}
+          onClick={useCallback(() => HotKeys.TerminalPanel.trigger(), [])}
+        >
+          <TerminalIcon />
+
+          <ToolTip placement="top-left">
+            {docks.bottomDock.value === 'terminal' ? (
+              <Tip kbd={HotKeys.BottomDock}>
+                <Text id="tips.closeBottomDock">Close Bottom Dock</Text>
+              </Tip>
+            ) : (
+              <Tip kbd={HotKeys.TerminalPanel}>
+                <Text id="tips.terminal">Terminal Panel</Text>
               </Tip>
             )}
           </ToolTip>

@@ -22,6 +22,7 @@ export const MenuItem = ({ children, disabled, checked, icon, kbd, onClick }) =>
       'inline-flex items-center justify-between',
       disabled ? 'opacity-50' : 'hover:bg-gray-200 dark:hover:bg-gray-700',
     )}
+    aria-disabled={disabled}
     onClick={!disabled && onClick}
   >
     <span class="mr-4 inline-flex items-center">
