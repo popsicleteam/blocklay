@@ -7,7 +7,7 @@ open = "打开…"
 openRemote = "打开远程项目…"
 save = "保存"
 saveAs = "保存为…"
-export = "导出积木为..."
+export = "导出积木为…"
 
 [menu.edit]
 title = "编辑"
@@ -25,7 +25,7 @@ signOut = "退出"
 about = "关于…"
 settings = "设置"
 
-[menu.device]
+[menu.board]
 connectBLE = "连接 BLE 设备"
 connectUSB = "连接 USB 设备"
 disconnect = "断开连接"
@@ -39,6 +39,9 @@ ok = "好"
 save = "保存"
 close = "关闭"
 cancel = "取消"
+
+[board.terminal]
+waitforConnect = "正在等待连接设备…"
 
 [tips]
 closeLeftDock = "关闭左侧面板"

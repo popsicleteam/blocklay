@@ -1,0 +1,66 @@
+import { useCallback } from 'preact/hooks';
+import { useSignal } from '@preact/signals';
+import { Text } from 'preact-i18n';
+
+import { useBoard } from '../../lib/board';
+import { button } from '../../theme/button';
+
+import { BoardMenu } from './board-menu';
+import { CaretDownIcon, FlagSolidIcon } from '../menu-bar/menu-icons';
+
+export function BoardButton({ actived, onActiveMenu, onCloseMenu }) {
+  const onlyConnect = useSignal(false);
+
+  const { board } = useBoard();
+
+  const doActions = useCallback(() => {
+    if (!board.value) {
+      onlyConnect.value = true;
+      onActiveMenu();
+      return;
+    }
+  }, [onActiveMenu]);
+
+  const activeFullMenu = useCallback(() => {
+    onlyConnect.value = false;
+    onActiveMenu();
+  }, [onActiveMenu]);
+
+  return (
+    <>
+      <span class="inline-flex items-center">
+        <span
+          disabled
+          class={button({
+            grain: 'success',
+            class: 'rounded-r-none border-r-0',
+          })}
+          onClick={doActions}
+        >
+          <span class="w-4 mr-1">
+            <FlagSolidIcon />
+          </span>
+          <Text id="menu.board.run">Run</Text>
+        </span>
+
+        <span
+          class={button({
+            shape: 'icon',
+            grain: 'success',
+            class: 'w-5 p-0.5 rounded-l-none',
+          })}
+          onClick={activeFullMenu}
+        >
+          <CaretDownIcon />
+
+          {actived && (
+            <BoardMenu
+              onlyConnect={onlyConnect.value}
+              onCloseMenu={onCloseMenu}
+            />
+          )}
+        </span>
+      </span>
+    </>
+  );
+}

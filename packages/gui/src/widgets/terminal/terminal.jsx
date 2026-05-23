@@ -1,19 +1,33 @@
 import { useRef, useEffect, useCallback } from 'preact/hooks';
 import { useSignal } from '@preact/signals';
 import { cn } from 'tailwind-variants';
+import { useText, Text } from 'preact-i18n';
 import { Terminal as XTerm } from '@xterm/xterm';
 import { WebglAddon } from '@xterm/addon-webgl';
 import { FitAddon } from '@xterm/addon-fit';
 import { SearchAddon } from '@xterm/addon-search';
 import '@xterm/xterm/css/xterm.css';
 
+import { useLocaleEffect } from '@blocklay/i18n';
+import { createLogger } from '@blocklay/logger';
+
 import { useThemeEffect, bg } from '../../theme/theme';
+import { useBoard, useBoardEffect } from '../../lib/board';
 import { debounce } from '../../lib/debounce';
 import { is } from '../../lib/is';
 import { SearchBox } from '../search-box/search-box';
-import { HotKeys, bindHotKeys, unbindHotKeys } from '../kbd/kbd';
+import { HotKeys, useHotKeysEffect } from '../kbd/kbd';
 
 import { lightTheme, darkTheme } from './terminal-theme';
+
+const logger = createLogger('Terminal');
+
+const CTRL_A = '\x01'; // raw repl
+const CTRL_B = '\x02'; // exit raw repl
+const CTRL_C = '\x03'; // ctrl-c
+const CTRL_D = '\x04'; // reset (ctrl-d)
+const CTRL_E = '\x05'; // paste mode (ctrl-e)
+const CTRL_F = '\x06'; // safe boot (ctrl-f)
 
 export function Terminal({ class: className, onChangeSize }) {
   const xtermRef = useRef(null);
@@ -22,14 +36,93 @@ export function Terminal({ class: className, onChangeSize }) {
 
   const searchValue = useSignal('');
 
+  const { board, repl } = useBoard();
+
+  const { waitforConnect } = useText({
+    waitforConnect: <Text id="board.terminal.waitforConnect">Waiting for board connection...</Text>,
+  });
+
   const closeSearchBox = useCallback(() => {
     searchBoxVisible.value = false;
     xtermRef.terminal?.focus();
   }, []);
 
+  const refreshTerminal = useCallback(() => {
+    if (!xtermRef.terminal) return;
+    xtermRef.terminal.clear();
+    xtermRef.terminal.write('\x1b[2K\r');
+    xtermRef.terminal.write(repl.value);
+    if (!board.value) {
+      xtermRef.terminal.write(waitforConnect);
+    }
+  }, [waitforConnect]);
+
+  useLocaleEffect(() => {
+    if (!board.peek()) refreshTerminal();
+  });
+
+  // 查询快捷键
+  useHotKeysEffect(HotKeys.TerminalSearch, () => {
+    // 快捷键与系统浏览器冲突，必须全局设置
+    if (HotKeys.isScope('terminal')) {
+      xtermRef.terminal.blur();
+      searchBoxVisible.value = true;
+    }
+    return false;
+  });
+
+  // CTRL+? 快捷键
+  useHotKeysEffect(HotKeys.TerminalControl, 'terminal', (_, handler) => {
+    if (!board.value) return false; // 只有连接设备后才能用
+    switch (handler.key) {
+      case HotKeys.TerminalRawRepl.toString():
+        return board.value.write(CTRL_A);
+      case HotKeys.TerminalExitRawRepl.toString():
+        return board.value.write(CTRL_B);
+      case HotKeys.TerminalStop.toString():
+        return board.value.write(CTRL_C);
+      case HotKeys.TerminalReset.toString():
+        return board.value.write(CTRL_D);
+      case HotKeys.TerminalPaste.toString():
+        return board.value.write(CTRL_E);
+      case HotKeys.TerminalSafeBoot.toString():
+        return board.value.write(CTRL_F);
+    }
+    return false;
+  });
+
   useThemeEffect((darkMode) => {
     if (!xtermRef.terminal) return;
     xtermRef.terminal.options.theme = darkMode ? darkTheme : lightTheme;
+  });
+
+  useBoardEffect(() => {
+    if (!xtermRef.terminal) return;
+
+    xtermRef.terminal.options.cursorBlink = !!board.value;
+    xtermRef.terminal.options.disableStdin = !board.value;
+
+    if (board.value) {
+      const readData = ({ detail: data }) => xtermRef.terminal.write(data);
+      const dataWriter = xtermRef.terminal.onData((data) => board.value.write(data));
+
+      board.value.addEventListener('data', readData);
+      board.value.addEventListener('disconnect', () => {
+        board.value.removeEventListener('data', readData);
+        dataWriter.dispose(); // 取消监听
+      });
+
+      xtermRef.terminal.write('\x1b[2K\r');
+    } else {
+      if (repl.peek().length > 0) {
+        xtermRef.terminal.write('\r\n');
+        const cache = new Uint8Array(repl.value.length + 2);
+        cache.set(repl.value);
+        cache.set([13, 10], repl.value.length); // 加入 \r\n
+        repl.value = cache;
+      }
+      xtermRef.terminal.write(waitforConnect);
+    }
   });
 
   useEffect(() => {
@@ -59,8 +152,8 @@ export function Terminal({ class: className, onChangeSize }) {
         const webglAddon = new WebglAddon();
         webglAddon.onContextLoss(() => webglAddon.dispose());
         xterm.loadAddon(webglAddon);
-      } catch (err) {
-        // [TODO] 错误信息记录
+      } catch (e) {
+        logger.error(e);
       }
 
       const fitAddon = new FitAddon();
@@ -70,6 +163,7 @@ export function Terminal({ class: className, onChangeSize }) {
       const resizer = new ResizeObserver(
         debounce(() => {
           fitAddon.fit();
+          refreshTerminal();
           onChangeSize?.({ cols: xterm.cols, rows: xterm.rows });
         }),
       );
@@ -78,23 +172,17 @@ export function Terminal({ class: className, onChangeSize }) {
       const searchAddon = new SearchAddon();
       xterm.loadAddon(searchAddon);
 
-      // 查询快捷键
-      bindHotKeys(HotKeys.TerminalSearch, () => {
-        // 只有在终端聚焦时才显示搜索框
-        if (xterm._core._renderService._coreBrowserService._isFocused) {
-          xterm.blur();
-          searchBoxVisible.value = true;
-        }
-        return false;
-      });
+      // 只有聚焦后才能使用快捷键
+      xterm.textarea.addEventListener('focus', () => HotKeys.addScope('terminal'));
+      xterm.textarea.addEventListener('blur', () => HotKeys.removeScope('terminal'));
 
-      xterm.write(`>>> help()\n\n>>> 1 + 1\n2\n>>> `);
+      xterm.write(repl.value);
+      if (!board.value) xterm.write(waitforConnect);
 
       return () => {
         xterm.clear();
         xterm.dispose();
         resizer.disconnect();
-        unbindHotKeys(HotKeys.TerminalSearch);
       };
     }
   }, []);

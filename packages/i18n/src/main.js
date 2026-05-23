@@ -1,1 +1,1 @@
-export { LocaleProvider, useLocale } from './locale';
+export { LocaleProvider, useLocale, useLocaleEffect } from './locale';

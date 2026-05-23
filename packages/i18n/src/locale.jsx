@@ -1,5 +1,5 @@
 import { createContext } from 'preact';
-import { useContext } from 'preact/hooks';
+import { useContext, useEffect } from 'preact/hooks';
 import { signal, effect } from '@preact/signals';
 import { IntlProvider } from 'preact-i18n';
 
@@ -23,6 +23,8 @@ const locale = {
 const LocaleContext = createContext(locale);
 
 export const useLocale = () => useContext(LocaleContext);
+
+export const useLocaleEffect = (callback) => useEffect(callback, [language.value]);
 
 export const LocaleProvider = ({ children }) => (
   <LocaleContext.Provider value={locale}>

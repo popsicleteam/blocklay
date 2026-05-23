@@ -25,7 +25,7 @@ signOut = "Sign Out"
 about = "About..."
 settings = "Settings"
 
-[menu.device]
+[menu.board]
 connectBLE = "Connect via BLE"
 connectUSB = "Connect via USB"
 disconnect = "Disconnect"
@@ -39,6 +39,9 @@ ok = "OK"
 save = "Save"
 close = "Close"
 cancel = "Cancel"
+
+[board.terminal]
+waitforConnect = "Waiting for board connection..."
 
 [tips]
 closeLeftDock = "Close Left Dock"

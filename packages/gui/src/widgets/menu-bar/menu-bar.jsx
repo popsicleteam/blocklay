@@ -4,12 +4,12 @@ import { Text } from 'preact-i18n';
 
 import { surface, button } from '../../theme/theme';
 import { AboutDialog } from '../about-dialog/about-dialog';
+import { BoardButton } from '../board-button/board-button';
 
 import { MenuLabel } from './menu-label';
 import { FileMenu } from './file-menu';
 import { EditMenu } from './edit-menu';
 import { UserMenu } from './user-menu';
-import { DeviceButton } from './device-button';
 import { ThemeSwitcher } from './theme-switcher';
 import { SettingIcon } from './menu-icons';
 
@@ -68,10 +68,10 @@ export function MenuBar() {
 
         <Vr />
 
-        <DeviceButton
-          actived={isActived('device')}
-          onPointerDown={stopActive}
-          onActiveMenu={useCallback(() => toggleActive('device'), [])}
+        <BoardButton
+          actived={isActived('board')}
+          onActiveMenu={useCallback(() => toggleActive('board'), [])}
+          onCloseMenu={deactiveItem}
         />
       </BarItemGroup>
 
@@ -82,7 +82,6 @@ export function MenuBar() {
             grain: 'ghost',
             class: 'p-1 rounded-full',
           })}
-          onPointerDown={stopActive}
           onClick={useCallback(() => toggleActive('user'), [])}
         >
           <SettingIcon />

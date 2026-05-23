@@ -1,5 +1,6 @@
 import { useDocks } from '../../lib/docks';
 import { StatusProvider } from '../../lib/status';
+import { BoardProvider } from '../../lib/board';
 import { LeftDock } from '../left-dock/left-dock';
 import { RightDock } from '../right-dock/right-dock';
 import { BottomDock } from '../bottom-dock/bottom-dock';
@@ -10,17 +11,19 @@ export function Workspace() {
 
   return (
     <StatusProvider>
-      <div class="flex flex-1">
-        {leftDock.value && <LeftDock />}
+      <BoardProvider>
+        <div class="flex flex-1">
+          {leftDock.value && <LeftDock />}
 
-        <div class="flex flex-col flex-1">
-          <BlocksEditor />
+          <div class="flex flex-col flex-1">
+            <BlocksEditor />
 
-          {bottomDock.value && <BottomDock />}
+            {bottomDock.value && <BottomDock />}
+          </div>
+
+          {rightDock.value && <RightDock />}
         </div>
-
-        {rightDock.value && <RightDock />}
-      </div>
+      </BoardProvider>
     </StatusProvider>
   );
 }
