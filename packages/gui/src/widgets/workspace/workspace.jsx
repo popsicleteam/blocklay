@@ -17,7 +17,9 @@ export function Workspace() {
           {leftDock.value && <LeftDock />}
 
           <div class="flex-1 flex flex-col">
-            <BlocksEditor />
+            <BlocksEditor hidden />
+
+            <CodeEditor />
 
             {bottomDock.value && <BottomDock />}
           </div>
