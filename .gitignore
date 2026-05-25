@@ -183,3 +183,7 @@ bun.lock*
 # Zed
 
 .zed/
+
+# electrobun build output folder
+
+build/

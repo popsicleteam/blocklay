@@ -12,6 +12,9 @@ export default {
   build: {
     bun: {
       entrypoint: 'packages/app/bun/main.js',
+      naming: {
+        entry: '[dir]/index.[ext]', // 必须是 index.js
+      },
       minify: Bun.env.NODE_ENV === 'production',
     },
     copy: {
