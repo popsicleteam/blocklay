@@ -5,9 +5,8 @@ import { USBBoard, BLEBoard } from '@blocklay/board';
 import { createLogger } from '@blocklay/logger';
 
 import { useBoard } from '../../lib/board';
+import { HotKeys } from '../../lib/hotkeys';
 import { Menu, MenuItem, MenuLine } from '../menu/menu';
-import { HotKeys } from '../kbd/kbd';
-
 import { UsbIcon, BleIcon, FlagIcon, StopIcon, ResetIcon, DisconnectIcon } from '../menu-bar/menu-icons';
 
 const logger = createLogger('BoardMenu');

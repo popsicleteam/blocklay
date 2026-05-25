@@ -4,7 +4,7 @@ import { start } from '@blocklay/blocks';
 
 import { bg } from '../../theme/bg';
 
-export function BlocksEditor({ class: classNames }) {
+export function BlocksEditor({ hidden }) {
   const blocksRef = useRef(null);
 
   useEffect(() => {
@@ -15,8 +15,9 @@ export function BlocksEditor({ class: classNames }) {
     <div
       class={bg({
         grain: 'grid',
-        class: ['z-0 flex-1', classNames],
+        class: 'z-0 flex-1 flex flex-col aria-hidden:hidden',
       })}
+      aria-hidden={hidden}
       ref={blocksRef}
     ></div>
   );

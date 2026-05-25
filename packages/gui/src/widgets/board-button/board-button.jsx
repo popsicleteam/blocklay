@@ -4,9 +4,9 @@ import { Text } from 'preact-i18n';
 
 import { useBoard } from '../../lib/board';
 import { button } from '../../theme/button';
+import { CaretDownIcon, FlagSolidIcon } from '../menu-bar/menu-icons';
 
 import { BoardMenu } from './board-menu';
-import { CaretDownIcon, FlagSolidIcon } from '../menu-bar/menu-icons';
 
 export function BoardButton({ actived, onActiveMenu, onCloseMenu }) {
   const onlyConnect = useSignal(false);

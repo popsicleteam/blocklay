@@ -5,11 +5,13 @@ import { Text } from 'preact-i18n';
 import { surface, button } from '../../theme/theme';
 import { useDocks } from '../../lib/docks';
 import { useStatus } from '../../lib/status';
+import { HotKeys, useHotKeysEffect } from '../../lib/hotkeys';
 import { ToolTip } from '../tool-tip/tool-tip';
-import { Kbd, HotKeys, useHotKeysEffect } from '../kbd/kbd';
+import { Kbd } from '../kbd/kbd';
 
 import { BarButton } from './bar-button';
 import { LanguageMenu } from './language-menu';
+
 import {
   ToolBoxIcon,
   ExtensionsIcon,
@@ -65,8 +67,6 @@ export function StatusBar() {
     }
   });
 
-  // Hotkeys
-
   useHotKeysEffect(HotKeys.LeftDock, () => {
     if (docks.leftDock.value) {
       toggleDock('left', docks.leftDock.value);
@@ -94,57 +94,18 @@ export function StatusBar() {
     return false;
   });
 
-  useHotKeysEffect(HotKeys.ToolboxPanel, () => {
-    toggleDock('left', 'toolbox');
-    return false;
-  });
-
-  useHotKeysEffect(HotKeys.ExtensionsPanel, () => {
-    toggleDock('left', 'extensions');
-    return false;
-  });
-
-  useHotKeysEffect(HotKeys.AgentPanel, () => {
-    toggleDock('left', 'agent');
-    return false;
-  });
-
-  useHotKeysEffect(HotKeys.DataGraphPanel, () => {
-    toggleDock('bottom', 'dataGraph');
-    return false;
-  });
-
-  useHotKeysEffect(HotKeys.TerminalPanel, () => {
-    toggleDock('bottom', 'terminal');
-    return false;
-  });
-
-  useHotKeysEffect(HotKeys.PropertySheetPanel, () => {
-    toggleDock('right', 'propertySheet');
-    return false;
-  });
-
-  useHotKeysEffect(HotKeys.FileExplorerPanel, () => {
-    toggleDock('right', 'fileExplorer');
-    return false;
-  });
-
-  useHotKeysEffect(HotKeys.DeviceInfoPanel, () => {
-    toggleDock('right', 'deviceInfo');
-    return false;
-  });
-
   return (
     <footer
       class={surface({
         border: 't',
-        class: ['h-7 z-20 flex justify-between items-center text-xs'],
+        class: 'h-7 z-20 flex justify-between items-center text-xs',
       })}
     >
       <BarItemGroup>
         <BarButton
+          kbd={HotKeys.AgentPanel}
           checked={docks.leftDock.value === 'agent'}
-          onClick={useCallback(() => HotKeys.AgentPanel.trigger(), [])}
+          onKbd={useCallback(() => toggleDock('left', 'agent'), [])}
         >
           <AgentIcon />
 
@@ -164,8 +125,9 @@ export function StatusBar() {
         <Vr />
 
         <BarButton
+          kbd={HotKeys.ToolboxPanel}
           checked={docks.leftDock.value === 'toolbox'}
-          onClick={useCallback(() => HotKeys.ToolboxPanel.trigger(), [])}
+          onKbd={useCallback(() => toggleDock('left', 'toolbox'), [])}
         >
           <ToolBoxIcon />
 
@@ -183,8 +145,9 @@ export function StatusBar() {
         </BarButton>
 
         <BarButton
+          kbd={HotKeys.ExtensionsPanel}
           checked={docks.leftDock.value === 'extensions'}
-          onClick={useCallback(() => HotKeys.ExtensionsPanel.trigger(), [])}
+          onKbd={useCallback(() => toggleDock('left', 'extensions'), [])}
         >
           <ExtensionsIcon />
 
@@ -212,8 +175,9 @@ export function StatusBar() {
         <Vr />
 
         <BarButton
+          kbd={HotKeys.DataGraphPanel}
           checked={docks.bottomDock.value === 'dataGraph'}
-          onClick={useCallback(() => HotKeys.DataGraphPanel.trigger(), [])}
+          onKbd={useCallback(() => toggleDock('bottom', 'dataGraph'), [])}
         >
           <DataGraphIcon />
 
@@ -231,8 +195,9 @@ export function StatusBar() {
         </BarButton>
 
         <BarButton
+          kbd={HotKeys.TerminalPanel}
           checked={docks.bottomDock.value === 'terminal'}
-          onClick={useCallback(() => HotKeys.TerminalPanel.trigger(), [])}
+          onKbd={useCallback(() => toggleDock('bottom', 'terminal'), [])}
         >
           <TerminalIcon />
 
@@ -252,8 +217,9 @@ export function StatusBar() {
         <Vr />
 
         <BarButton
+          kbd={HotKeys.PropertySheetPanel}
           checked={docks.rightDock.value === 'propertySheet'}
-          onClick={useCallback(() => HotKeys.PropertySheetPanel.trigger(), [])}
+          onKbd={useCallback(() => toggleDock('right', 'propertySheet'), [])}
         >
           <PropertySheetIcon />
 
@@ -271,8 +237,9 @@ export function StatusBar() {
         </BarButton>
 
         <BarButton
+          kbd={HotKeys.FileExplorerPanel}
           checked={docks.rightDock.value === 'fileExplorer'}
-          onClick={useCallback(() => HotKeys.FileExplorerPanel.trigger(), [])}
+          onKbd={useCallback(() => toggleDock('right', 'fileExplorer'), [])}
         >
           <FileExplorerIcon />
 
@@ -290,8 +257,9 @@ export function StatusBar() {
         </BarButton>
 
         <BarButton
+          kbd={HotKeys.DeviceInfoPanel}
           checked={docks.rightDock.value === 'deviceInfo'}
-          onClick={useCallback(() => HotKeys.DeviceInfoPanel.trigger(), [])}
+          onKbd={useCallback(() => toggleDock('right', 'deviceInfo'), [])}
         >
           <ChipIcon />
 

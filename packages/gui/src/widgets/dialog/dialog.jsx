@@ -13,7 +13,7 @@ export function Dialog({ children, footer, onClose, onFinish, onSubmit }) {
         class={surface({
           border: 'xy',
           shadow: 'lg',
-          class: ['min-w-90 min-h-60 px-4 py-3', 'rounded-lg overflow-hidden flex flex-col'],
+          class: 'min-w-90 min-h-60 px-4 py-3 rounded-lg overflow-hidden flex flex-col',
         })}
       >
         <div class="flex-1">{children}</div>

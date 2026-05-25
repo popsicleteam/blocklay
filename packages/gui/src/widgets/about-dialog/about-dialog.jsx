@@ -1,8 +1,8 @@
-import { HotKeys, useHotKeysEffect } from '../kbd/kbd';
+import { HotKeys, useHotKeysEffect } from '../../lib/hotkeys';
 import { Dialog } from '../dialog/dialog';
 
 export function AboutDialog({ onClose }) {
-  useHotKeysEffect(HotKeys.Escape, () => {
+  useHotKeysEffect(HotKeys.Escape, 'aboutDialog', () => {
     onClose?.();
     return false;
   });
