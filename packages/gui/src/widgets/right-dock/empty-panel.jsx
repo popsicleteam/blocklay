@@ -1,0 +1,83 @@
+import { useCallback } from 'preact/hooks';
+import { useSignal, useSignalEffect } from '@preact/signals';
+import { Text } from 'preact-i18n';
+
+import { button } from '../../theme/button';
+import { HotKeys } from '../../lib/hotkeys';
+import { BoardMenu } from '../board-button/board-menu';
+import { Kbd } from '../kbd/kbd';
+import { ConnectIcon } from '../board-button/board-icons';
+import { OpenIcon } from '../menu-bar/menu-icons';
+
+const Button = ({ children, icon, onClick }) => (
+  <div
+    class={button({
+      grain: 'ghost',
+      size: 'xs',
+      class: 'px-4 flex items-center',
+    })}
+    onClick={onClick}
+  >
+    {icon && <span class="w-4 mr-1">{icon}</span>}
+
+    {children}
+  </div>
+);
+
+export function EmptyPanel() {
+  const selectedMenu = useSignal(false);
+
+  const unselectMenu = useCallback(() => (selectedMenu.value = false), []);
+
+  useSignalEffect(() => {
+    if (selectedMenu.value) {
+      window.addEventListener('pointerdown', unselectMenu);
+    } else {
+      window.removeEventListener('pointerdown', unselectMenu);
+    }
+  });
+
+  return (
+    <div class="flex-1 flex items-center justify-center px-2">
+      <div class="flex flex-col flex-stretch text-center gap-3">
+        <div class="max-w-45 mb-6 text-xs text-gray-400 dark:text-gray-500">
+          <Text id="panel.empty.label">Open a project or connect a board to get started"</Text>
+        </div>
+
+        <Button
+          icon={<OpenIcon />}
+          onClick={useCallback(() => HotKeys.Open.trigger(), [])}
+        >
+          <span class="mr-3">
+            <Text id="panel.empty.open">Open Project</Text>
+          </span>
+
+          <Kbd keys={HotKeys.Open} />
+        </Button>
+
+        <div class="flex items-center">
+          <div class="flex-1 h-px border-b border-gray-200 dark:border-gray-700"></div>
+          <div class="mx-3 text-xs text-gray-400 dark:text-gray-500">
+            <Text id="panel.empty.or">or</Text>
+          </div>
+          <div class="flex-1 h-px border-b border-gray-200 dark:border-gray-700"></div>
+        </div>
+
+        <Button
+          icon={<ConnectIcon />}
+          onClick={useCallback(() => (selectedMenu.value = true), [])}
+        >
+          <Text id="panel.empty.connect">Connect Board</Text>
+
+          {selectedMenu.value && (
+            <BoardMenu
+              onlyConnect
+              placement="bottom"
+              onCloseMenu={useCallback(() => (selectedMenu.value = false), [])}
+            />
+          )}
+        </Button>
+      </div>
+    </div>
+  );
+}

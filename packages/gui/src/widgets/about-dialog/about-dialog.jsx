@@ -17,7 +17,7 @@ export function AboutDialog({ onClose }) {
       onClose={false}
       onFinish={onClose}
     >
-      aaaaa
+      <div class="w-full text-3xl font-extrabold text-center">Blocklay</div>
     </Dialog>
   );
 }

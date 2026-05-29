@@ -27,8 +27,8 @@ settings = "设置"
 
 [menu.board]
 connect = "连接"
-connectBLE = "连接 BLE 设备"
-connectUSB = "连接 USB 设备"
+connectBLE = "连接 BLE 主板"
+connectUSB = "连接 USB 主板"
 disconnect = "断开连接"
 run = "运行"
 stop = "停止"
@@ -41,8 +41,14 @@ save = "保存"
 close = "关闭"
 cancel = "取消"
 
-[board.terminal]
-waitforConnect = "正在等待连接设备…"
+[panel.empty]
+label = "在开始之前，请打开一个项目或者连接一个主板"
+or = "或者"
+open = "打开项目"
+connect = "连接主板"
+
+[board]
+waitforConnect = "正在等待连接主板…"
 
 [tips]
 closeLeftDock = "关闭左侧面板"
@@ -55,4 +61,4 @@ dataGraph = "数据图面板"
 terminal = "终端面板"
 propertySheet = "属性面板"
 fileExplorer = "资源管理器面板"
-deviceInfo = "设备信息面板"
+deviceInfo = "主板信息面板"

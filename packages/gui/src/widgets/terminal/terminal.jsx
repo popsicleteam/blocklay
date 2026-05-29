@@ -24,7 +24,7 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
   const { board, repl } = useBoard();
 
   const { waitforConnect } = useText({
-    waitforConnect: <Text id="board.terminal.waitforConnect">Waiting for board connection...</Text>,
+    waitforConnect: <Text id="board.waitforConnect">Waiting for board connection...</Text>,
   });
 
   const refreshTerminal = useCallback(() => {

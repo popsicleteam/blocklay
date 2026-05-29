@@ -57,13 +57,13 @@ export function StatusBar() {
     }
   }, []);
 
-  const deactiveMenu = useCallback(() => (selectedMenu.value = false), []);
+  const unselectMenu = useCallback(() => (selectedMenu.value = false), []);
 
   useSignalEffect(() => {
     if (selectedMenu.value) {
-      window.addEventListener('pointerdown', deactiveMenu);
+      window.addEventListener('pointerdown', unselectMenu);
     } else {
-      window.removeEventListener('pointerdown', deactiveMenu);
+      window.removeEventListener('pointerdown', unselectMenu);
     }
   });
 

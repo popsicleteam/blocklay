@@ -69,7 +69,7 @@ export function MenuBar() {
         <Vr />
 
         <BoardButton
-          selected={isSelected('board')}
+          selectedMenu={isSelected('board')}
           onActiveMenu={useCallback(() => toggleSelected('board'), [])}
           onCloseMenu={unselectItem}
         />

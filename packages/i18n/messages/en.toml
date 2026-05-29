@@ -41,7 +41,13 @@ save = "Save"
 close = "Close"
 cancel = "Cancel"
 
-[board.terminal]
+[panel.empty]
+label = "Open a project or connect a board to get started"
+or = "or"
+open = "Open Project"
+connect = "Connect Board"
+
+[board]
 waitforConnect = "Waiting for board connection..."
 
 [tips]

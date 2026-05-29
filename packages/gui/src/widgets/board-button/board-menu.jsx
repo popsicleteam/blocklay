@@ -13,7 +13,7 @@ import { UsbIcon, BleIcon, FlagIcon, StopIcon, ResetIcon, DisconnectIcon } from 
 
 const logger = createLogger('BoardMenu');
 
-export function BoardMenu({ onlyConnect, onCloseMenu }) {
+export function BoardMenu({ placement, onlyConnect, onCloseMenu }) {
   const { board, utils, repl } = useBoard();
 
   // 缓存设备的所有发回数据
@@ -105,7 +105,7 @@ export function BoardMenu({ onlyConnect, onCloseMenu }) {
     <Menu
       compact
       withIcon
-      placement="bottom-right"
+      placement={placement ?? 'bottom-right'}
     >
       {!board.value && (
         <>

@@ -136,13 +136,8 @@ export function FileExplorer() {
         '*:hover:bg-gray-200/60 *:dark:hover:bg-gray-700/60': board.value,
       })}
     >
-      {board.value ? (
-        <FileItem icon={<ChipIcon />}>{boardUtils.value.info.machine}</FileItem>
-      ) : (
-        <FileItem>
-          <Text id="board.terminal.waitforConnect">Waiting for board connection...</Text>
-        </FileItem>
-      )}
+      <FileItem icon={<ChipIcon />}>{boardUtils.value.info.machine}</FileItem>
+
       {mapFiles(files.value)}
     </ul>
   );
