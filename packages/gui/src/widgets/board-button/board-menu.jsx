@@ -6,9 +6,10 @@ import { USBBoard, BLEBoard, getBoardUtils } from '@blocklay/board';
 import { createLogger } from '@blocklay/logger';
 
 import { useBoard } from '../../lib/board';
-import { HotKeys } from '../../lib/hotkeys';
+import { HotKeys, useHotKeysEffect } from '../../lib/hotkeys';
 import { Menu, MenuItem, MenuLine } from '../menu/menu';
-import { UsbIcon, BleIcon, FlagIcon, StopIcon, ResetIcon, DisconnectIcon } from '../menu-bar/menu-icons';
+
+import { UsbIcon, BleIcon, FlagIcon, StopIcon, ResetIcon, DisconnectIcon } from './board-icons';
 
 const logger = createLogger('BoardMenu');
 
@@ -52,12 +53,12 @@ export function BoardMenu({ onlyConnect, onCloseMenu }) {
       logger.info(`Connected Board via ${type}:`, boardUtils?.info);
     } catch (e) {
       if (e.name === 'NetworkError') {
-        logger.warn(e.message);
+        logger.warn('Serial Port Busy:', e.message);
         // [TODO] 连接设备忙的提示
         return;
       }
       if (e.name === 'NotFoundError') {
-        logger.warn(e.message);
+        logger.warn('Not Found:', e.message);
       } else {
         logger.error(e);
       }
@@ -86,6 +87,19 @@ export function BoardMenu({ onlyConnect, onCloseMenu }) {
     onCloseMenu();
     board.value?.close();
   }, [onCloseMenu]);
+
+  useHotKeysEffect(HotKeys.Run, () => {
+    onCloseMenu();
+    if (!board.value) return;
+    logger.info('Run Program on Board');
+  });
+
+  useHotKeysEffect(HotKeys.Stop, () => {
+    onCloseMenu();
+    if (!board.value) return;
+    board.value?.stop();
+    logger.info('Stop Program on Board');
+  });
 
   return (
     <Menu
@@ -119,6 +133,7 @@ export function BoardMenu({ onlyConnect, onCloseMenu }) {
             disabled={!board.value}
             icon={<FlagIcon />}
             kbd={HotKeys.Run}
+            onClick={useCallback(() => HotKeys.Run.trigger())}
           >
             <Text id="menu.board.run">Run</Text>
           </MenuItem>
@@ -127,6 +142,7 @@ export function BoardMenu({ onlyConnect, onCloseMenu }) {
             disabled={!board.value}
             icon={<StopIcon />}
             kbd={HotKeys.Stop}
+            onClick={useCallback(() => HotKeys.Stop.trigger())}
           >
             <Text id="menu.board.stop">Stop</Text>
           </MenuItem>

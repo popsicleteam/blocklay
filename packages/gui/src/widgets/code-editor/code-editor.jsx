@@ -81,7 +81,7 @@ export function CodeEditor({ hidden }) {
       }
     });
 
-    logger.warn('Close file:', file.path);
+    logger.info('Close file:', file.path);
   }, []);
 
   // 打开新文件

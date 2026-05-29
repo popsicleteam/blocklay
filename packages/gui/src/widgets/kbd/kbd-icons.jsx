@@ -68,3 +68,20 @@ export const EnterIcon = () => (
     <path d="M18 6v6a3 3 0 0 1 -3 3h-10l4 -4m0 8l-4 -4" />
   </svg>
 );
+
+export const EscapeIcon = () => (
+  <svg
+    class="w-3.5 rotate-315"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M7 6a7.75 7.75 0 1 0 10 0" />
+    <path d="M12 2l2.5 2.5" />
+    <path d="M12 2l0 9" />
+    <path d="M12 2l-2.5 2.5" />
+  </svg>
+);

@@ -4,9 +4,9 @@ import { Text } from 'preact-i18n';
 
 import { useBoard } from '../../lib/board';
 import { button } from '../../theme/button';
-import { CaretDownIcon, FlagSolidIcon } from '../menu-bar/menu-icons';
 
 import { BoardMenu } from './board-menu';
+import { CaretDownIcon, ConnectIcon, FlagSolidIcon } from './board-icons';
 
 export function BoardButton({ selected, onActiveMenu, onCloseMenu }) {
   const onlyConnect = useSignal(false);
@@ -27,40 +27,37 @@ export function BoardButton({ selected, onActiveMenu, onCloseMenu }) {
   }, [onActiveMenu]);
 
   return (
-    <>
-      <span class="inline-flex items-center">
-        <span
-          disabled
-          class={button({
-            grain: 'success',
-            class: 'rounded-r-none border-r-0',
-          })}
-          onClick={doActions}
-        >
-          <span class="w-4 mr-1">
-            <FlagSolidIcon />
-          </span>
-          <Text id="menu.board.run">Run</Text>
-        </span>
+    <span class="inline-flex items-center">
+      <span
+        disabled
+        class={button({
+          grain: 'success',
+          class: 'rounded-r-none border-r-0',
+        })}
+        onClick={doActions}
+      >
+        <span class="w-4 mr-1">{board.value ? <FlagSolidIcon /> : <ConnectIcon />}</span>
 
-        <span
-          class={button({
-            shape: 'icon',
-            grain: 'success',
-            class: 'w-5 p-0.5 rounded-l-none',
-          })}
-          onClick={activeFullMenu}
-        >
-          <CaretDownIcon />
-
-          {selected && (
-            <BoardMenu
-              onlyConnect={onlyConnect.value}
-              onCloseMenu={onCloseMenu}
-            />
-          )}
-        </span>
+        {board.value ? <Text id="menu.board.run">Run</Text> : <Text id="menu.board.connect">Connect</Text>}
       </span>
-    </>
+
+      <span
+        class={button({
+          shape: 'icon',
+          grain: 'success',
+          class: 'w-5 p-0.5 rounded-l-none',
+        })}
+        onClick={activeFullMenu}
+      >
+        <CaretDownIcon />
+
+        {selected && (
+          <BoardMenu
+            onlyConnect={onlyConnect.value}
+            onCloseMenu={onCloseMenu}
+          />
+        )}
+      </span>
+    </span>
   );
 }

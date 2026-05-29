@@ -2,7 +2,7 @@ import { cn } from 'tailwind-variants';
 
 import { is } from '../../lib/is';
 
-import { CmdIcon, ShiftIcon, CtrlIcon, BackspaceIcon, EnterIcon } from './kbd-icons';
+import { CmdIcon, ShiftIcon, CtrlIcon, BackspaceIcon, EnterIcon, EscapeIcon } from './kbd-icons';
 
 export const Kbd = ({ class: classNames, keys }) => (
   <kbd
@@ -31,13 +31,14 @@ export const Kbd = ({ class: classNames, keys }) => (
             <BackspaceIcon />
           ) : key === 'return' ? (
             <EnterIcon />
+          ) : key === 'escape' ? (
+            <EscapeIcon />
           ) : (
             key.replace(/\b\w/g, (c) => c.toUpperCase())
           )
-        ) : key === 'command' ? (
-          `${i === 0 ? '' : '+'}Ctrl`
         ) : (
-          `${i === 0 ? '' : '+'}${key.replace(/\b\w/g, (c) => c.toUpperCase())}`
+          (i === 0 ? '' : '+') +
+          `${key === 'escape' ? 'esc' : key === 'command' ? 'ctrl' : key}`.replace(/\b\w/g, (c) => c.toUpperCase())
         ),
       )}
   </kbd>

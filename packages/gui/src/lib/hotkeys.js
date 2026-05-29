@@ -4,16 +4,16 @@ import { useEffect } from 'preact/hooks';
 
 import { is } from './is';
 
-export const useHotKeysEffect = (keys, scope, callback) =>
+export const useHotKeysEffect = (keys, scope, callback, autoUnbind) =>
   useEffect(() => {
     if (!keys) return;
 
     const options = { capture: true };
     if (typeof scope === 'function') {
+      autoUnbind = callback;
       callback = scope;
     } else if (typeof scope === 'string') {
       options.scope = scope;
-      hotkeys.setScope(scope);
     } else {
       options.element = scope;
     }
@@ -21,12 +21,18 @@ export const useHotKeysEffect = (keys, scope, callback) =>
     const keysStr = keys.toString();
     hotkeys(keysStr, options, callback);
 
-    return () => {
-      hotkeys.unbind(keysStr, options.scope);
+    if (autoUnbind === true) {
       if (options.scope) {
-        hotkeys.deleteScope(options.scope);
+        hotkeys.setScope(options.scope);
       }
-    };
+
+      return () => {
+        hotkeys.unbind(keysStr, options.scope);
+        if (options.scope) {
+          hotkeys.deleteScope(options.scope);
+        }
+      };
+    }
   }, []);
 
 export const HotKeys = (keys) => new HotKeyString(keys);
@@ -75,6 +81,10 @@ class HotKeyString extends String {
   }
 }
 
+HotKeys.addScope = (scope) => hotkeys.setScope(scope);
+HotKeys.removeScope = (scope) => hotkeys.deleteScope(scope);
+HotKeys.currentScope = () => hotkeys.getScope();
+
 // Global
 HotKeys.Escape = HotKeys('esc');
 HotKeys.Search = HotKeys('cmd+f');
@@ -101,9 +111,9 @@ HotKeys.Cut = HotKeys('cmd+x');
 HotKeys.Copy = HotKeys('cmd+c');
 HotKeys.Paste = HotKeys('cmd+v');
 HotKeys.Delete = HotKeys('back');
-// Device menu
+// Board menu
 HotKeys.Run = HotKeys('cmd+return');
-HotKeys.Stop = HotKeys('esc');
+HotKeys.Stop = HotKeys('ctrl+esc');
 // User menu
 HotKeys.Settings = HotKeys('cmd+,');
 // Terminal

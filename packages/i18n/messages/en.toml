@@ -26,6 +26,7 @@ about = "About..."
 settings = "Settings"
 
 [menu.board]
+connect = "Connect"
 connectBLE = "Connect via BLE"
 connectUSB = "Connect via USB"
 disconnect = "Disconnect"
