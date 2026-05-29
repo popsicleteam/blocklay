@@ -8,7 +8,7 @@ import { CaretDownIcon, FlagSolidIcon } from '../menu-bar/menu-icons';
 
 import { BoardMenu } from './board-menu';
 
-export function BoardButton({ actived, onActiveMenu, onCloseMenu }) {
+export function BoardButton({ selected, onActiveMenu, onCloseMenu }) {
   const onlyConnect = useSignal(false);
 
   const { board } = useBoard();
@@ -53,7 +53,7 @@ export function BoardButton({ actived, onActiveMenu, onCloseMenu }) {
         >
           <CaretDownIcon />
 
-          {actived && (
+          {selected && (
             <BoardMenu
               onlyConnect={onlyConnect.value}
               onCloseMenu={onCloseMenu}

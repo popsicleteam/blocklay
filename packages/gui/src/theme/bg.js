@@ -4,6 +4,7 @@ export const bg = tv({
   base: 'relative bg-white dark:bg-gray-800',
   variants: {
     grain: {
+      surface: 'bg-gray-100 dark:bg-gray-900',
       sink: 'bg-gray-200/40 dark:bg-gray-700/40',
       dots: [
         'bg-[image:radial-gradient(circle_at_2px_2px,var(--pattern-fg)_1px,transparent_1px)] bg-[length:24px_24px] bg-fixed',

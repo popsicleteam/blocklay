@@ -1,7 +1,8 @@
 import { useCallback } from 'preact/hooks';
+import { batch } from '@preact/signals';
 import { Text } from 'preact-i18n';
 
-import { USBBoard, BLEBoard } from '@blocklay/board';
+import { USBBoard, BLEBoard, getBoardUtils } from '@blocklay/board';
 import { createLogger } from '@blocklay/logger';
 
 import { useBoard } from '../../lib/board';
@@ -12,7 +13,7 @@ import { UsbIcon, BleIcon, FlagIcon, StopIcon, ResetIcon, DisconnectIcon } from 
 const logger = createLogger('BoardMenu');
 
 export function BoardMenu({ onlyConnect, onCloseMenu }) {
-  const { board, repl } = useBoard();
+  const { board, utils, repl } = useBoard();
 
   // 缓存设备的所有发回数据
   const cacheData = useCallback(({ detail: data }) => {
@@ -34,67 +35,56 @@ export function BoardMenu({ onlyConnect, onCloseMenu }) {
     setTimeout(() => (board.value = null));
   }, []);
 
-  const connectUSBBoard = useCallback(async () => {
-    onCloseMenu();
+  const connectBoard = useCallback(async (newBoard, type) => {
+    try {
+      const port = await newBoard.requestPort();
+      await newBoard.open(port);
 
+      const boardUtils = await getBoardUtils(newBoard);
+
+      newBoard.addEventListener('data', cacheData);
+      newBoard.addEventListener('disconnect', disconnected);
+
+      batch(() => {
+        board.value = newBoard;
+        utils.value = boardUtils;
+      });
+      logger.info(`Connected Board via ${type}:`, boardUtils?.info);
+    } catch (e) {
+      if (e.name === 'NetworkError') {
+        logger.warn(e.message);
+        // [TODO] 连接设备忙的提示
+        return;
+      }
+      if (e.name === 'NotFoundError') {
+        logger.warn(e.message);
+      } else {
+        logger.error(e);
+      }
+    }
+  }, []);
+
+  const connectUSBBoard = useCallback(() => {
+    onCloseMenu();
     const newBoard = new USBBoard();
-    try {
-      const port = await newBoard.requestPort();
-      await newBoard.open(port);
-      board.value = newBoard;
-      board.value.addEventListener('data', cacheData);
-      board.value.addEventListener('disconnect', disconnected);
-      logger.info('Connected Board via USB', port);
-    } catch (e) {
-      if (e.name === 'NetworkError') {
-        logger.warn(e.message);
-        // [TODO] 连接设备忙的提示
-        return;
-      }
-      if (e.name === 'NotFoundError') {
-        logger.warn(e.message);
-      } else {
-        logger.error(e);
-      }
-    }
+    connectBoard(newBoard, 'USB');
   }, []);
 
-  const connectBLEBoard = useCallback(async () => {
+  const connectBLEBoard = useCallback(() => {
     onCloseMenu();
-
     const newBoard = new BLEBoard();
-    try {
-      const port = await newBoard.requestPort();
-      await newBoard.open(port);
-      board.value = newBoard;
-      board.value.addEventListener('data', cacheData);
-      board.value.addEventListener('disconnect', disconnected);
-      logger.info('Connected Board via BLE', port);
-    } catch (e) {
-      console.log(e);
-      if (e.name === 'NetworkError') {
-        logger.warn(e.message);
-        // [TODO] 连接设备忙的提示
-        return;
-      }
-      if (e.name === 'NotFoundError') {
-        logger.warn(e.message);
-      } else {
-        logger.error(e);
-      }
-    }
+    connectBoard(newBoard, 'BLE');
   }, []);
 
-  const resetBoard = useCallback(async () => {
+  const resetBoard = useCallback(() => {
     onCloseMenu();
-    await board.value?.reset();
+    board.value?.reset();
     logger.info('Reset Board');
   }, []);
 
-  const disconnectBoard = useCallback(async () => {
+  const disconnectBoard = useCallback(() => {
     onCloseMenu();
-    if (!board.value) return;
-    await board.value.close();
+    board.value?.close();
   }, [onCloseMenu]);
 
   return (

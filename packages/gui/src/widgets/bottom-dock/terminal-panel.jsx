@@ -1,16 +1,19 @@
 import { useRef, useCallback } from 'preact/hooks';
 import { useSignal, useComputed } from '@preact/signals';
 
+import { useBoard } from '../../lib/board';
 import { HotKeys } from '../../lib/hotkeys';
 import { Tabs, TabItem } from '../tabs/tabs';
 import { Terminal } from '../terminal/terminal';
 
 export function TerminalPanel() {
+  const { utils } = useBoard();
+
   const termRef = useRef(null);
 
   const termSize = useSignal('');
 
-  const tabLabel = useComputed(() => [termSize.value].join(' - '));
+  const tabLabel = useComputed(() => [utils.value?.info.machine, termSize.value].filter(Boolean).join(' - '));
 
   const changeSize = useCallback((size) => (termSize.value = `${size.cols}×${size.rows}`), []);
 

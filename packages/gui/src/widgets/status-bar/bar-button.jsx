@@ -1,7 +1,7 @@
 import { button } from '../../theme/button';
 import { useHotKeysEffect } from '../../lib/hotkeys';
 
-export const BarButton = ({ children, actived, checked, kbd, onKbd, onPointerDown }) => {
+export const BarButton = ({ children, selected, checked, kbd, onKbd, onPointerDown }) => {
   useHotKeysEffect(kbd, () => {
     onKbd();
     return false;
@@ -19,7 +19,7 @@ export const BarButton = ({ children, actived, checked, kbd, onKbd, onPointerDow
         ],
       })}
       aria-checked={checked}
-      aria-selected={actived}
+      aria-selected={selected}
       onPointerDown={onPointerDown}
       onClick={onKbd}
     >

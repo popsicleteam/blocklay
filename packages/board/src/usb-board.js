@@ -1,3 +1,4 @@
+import { sleep } from './lib/sleep.js';
 import { Serial } from './lib/serial.js';
 import { MicroPythonBoard } from './lib/micropython.js';
 
@@ -32,11 +33,10 @@ export class USBBoard extends MicroPythonBoard {
     for (let i = 0; i < cmd.length; i += chunkSize) {
       const data = cmd.slice(i, i + chunkSize);
       await this.serial.write(data);
-      await sleep(10);
     }
     let out;
     if (expect) {
-      out = await this.readUntil(expect, dataConsumer, timeout);
+      out = await this.readUntil(expect, dataConsumer);
     }
     await sleep(10);
     return out;

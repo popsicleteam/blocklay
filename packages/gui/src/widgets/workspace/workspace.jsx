@@ -1,11 +1,12 @@
 import { useDocks } from '../../lib/docks';
 import { StatusProvider } from '../../lib/status';
 import { BoardProvider } from '../../lib/board';
+import { FileProvider } from '../../lib/file';
 import { LeftDock } from '../left-dock/left-dock';
 import { RightDock } from '../right-dock/right-dock';
 import { BottomDock } from '../bottom-dock/bottom-dock';
-import { BlocksEditor } from '../blocks-editor/blocks-editor';
-import { CodeEditor } from '../code-editor/code-editor';
+
+import { EditorDock } from './editor-dock';
 
 export function Workspace() {
   const { leftDock, rightDock, bottomDock } = useDocks();
@@ -13,19 +14,19 @@ export function Workspace() {
   return (
     <StatusProvider>
       <BoardProvider>
-        <div class="flex-1 flex">
-          {leftDock.value && <LeftDock />}
+        <FileProvider>
+          <div class="flex-1 flex">
+            {leftDock.value && <LeftDock />}
 
-          <div class="flex-1 flex flex-col">
-            <BlocksEditor hidden />
+            <div class="flex-1 flex flex-col">
+              <EditorDock />
 
-            <CodeEditor />
+              {bottomDock.value && <BottomDock />}
+            </div>
 
-            {bottomDock.value && <BottomDock />}
+            {rightDock.value && <RightDock />}
           </div>
-
-          {rightDock.value && <RightDock />}
-        </div>
+        </FileProvider>
       </BoardProvider>
     </StatusProvider>
   );

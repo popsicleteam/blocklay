@@ -1,7 +1,7 @@
 import { tv } from 'tailwind-variants';
 
 export const surface = tv({
-  base: 'select-none relative text-sm bg-gray-50 dark:bg-gray-900',
+  base: 'select-none relative text-sm bg-gray-100 dark:bg-gray-900',
   variants: {
     border: {
       t: 'border-t border-gray-200 dark:border-gray-700',
@@ -13,6 +13,7 @@ export const surface = tv({
       xy: 'border border-gray-200 dark:border-gray-700',
     },
     grain: {
+      white: 'bg-white dark:bg-gray-800',
       lines45: [
         'bg-[image:repeating-linear-gradient(45deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,_transparent_0,_transparent_50%)] bg-[size:10px_10px]',
         '[--pattern-fg:var(--color-gray-950)]/5',

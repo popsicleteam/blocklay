@@ -18,23 +18,23 @@ const BarItemGroup = ({ children }) => <div class="items-center inline-grid grid
 const Vr = () => <span class="w-1 h-8 mr-1 border-r border-gray-200 dark:border-gray-700"></span>;
 
 export function MenuBar() {
-  const activedItem = useSignal(false);
+  const selectedItem = useSignal(false);
 
-  const isActived = useCallback((...items) => items.includes(activedItem.value), []);
+  const isSelected = useCallback((...items) => items.includes(selectedItem.value), []);
 
-  const hoverActive = useCallback((item) => isActived('file', 'edit') && (activedItem.value = item), []);
+  const hoverSelected = useCallback((item) => isSelected('file', 'edit') && (selectedItem.value = item), []);
 
-  const toggleActive = useCallback((item) => (activedItem.value = isActived(item) ? false : item), []);
+  const toggleSelected = useCallback((item) => (selectedItem.value = isSelected(item) ? false : item), []);
 
-  const stopActive = useCallback((e) => activedItem.value && e.stopPropagation(), []);
+  const stopSelected = useCallback((e) => selectedItem.value && e.stopPropagation(), []);
 
-  const deactiveItem = useCallback(() => (activedItem.value = false), []);
+  const unselectItem = useCallback(() => (selectedItem.value = false), []);
 
   useSignalEffect(() => {
-    if (activedItem.value) {
-      window.addEventListener('pointerdown', deactiveItem);
+    if (selectedItem.value) {
+      window.addEventListener('pointerdown', unselectItem);
     } else {
-      window.removeEventListener('pointerdown', deactiveItem);
+      window.removeEventListener('pointerdown', unselectItem);
     }
   });
 
@@ -48,30 +48,30 @@ export function MenuBar() {
       <BarItemGroup>
         <MenuLabel
           text={<Text id="menu.file.title">File</Text>}
-          actived={isActived('file')}
-          onPointerDown={stopActive}
-          onPointerEnter={useCallback(() => hoverActive('file'), [])}
-          onClick={useCallback(() => toggleActive('file'), [])}
+          selected={isSelected('file')}
+          onPointerDown={stopSelected}
+          onPointerEnter={useCallback(() => hoverSelected('file'), [])}
+          onClick={useCallback(() => toggleSelected('file'), [])}
         >
-          {isActived('file') && <FileMenu />}
+          {isSelected('file') && <FileMenu />}
         </MenuLabel>
 
         <MenuLabel
           text={<Text id="menu.edit.title">Edit</Text>}
-          actived={isActived('edit')}
-          onPointerDown={stopActive}
-          onPointerEnter={useCallback(() => hoverActive('edit'), [])}
-          onClick={useCallback(() => toggleActive('edit'), [])}
+          selected={isSelected('edit')}
+          onPointerDown={stopSelected}
+          onPointerEnter={useCallback(() => hoverSelected('edit'), [])}
+          onClick={useCallback(() => toggleSelected('edit'), [])}
         >
-          {isActived('edit') && <EditMenu />}
+          {isSelected('edit') && <EditMenu />}
         </MenuLabel>
 
         <Vr />
 
         <BoardButton
-          actived={isActived('board')}
-          onActiveMenu={useCallback(() => toggleActive('board'), [])}
-          onCloseMenu={deactiveItem}
+          selected={isSelected('board')}
+          onActiveMenu={useCallback(() => toggleSelected('board'), [])}
+          onCloseMenu={unselectItem}
         />
       </BarItemGroup>
 
@@ -82,13 +82,13 @@ export function MenuBar() {
             grain: 'ghost',
             class: 'p-1 rounded-full',
           })}
-          onClick={useCallback(() => toggleActive('user'), [])}
+          onClick={useCallback(() => toggleSelected('user'), [])}
         >
           <SettingIcon />
 
-          {isActived('user') && <UserMenu onAbout={useCallback(() => toggleActive('about'), [])} />}
+          {isSelected('user') && <UserMenu onAbout={useCallback(() => toggleSelected('about'), [])} />}
 
-          {isActived('about') && <AboutDialog onClose={deactiveItem} />}
+          {isSelected('about') && <AboutDialog onClose={unselectItem} />}
         </span>
 
         <ThemeSwitcher />

@@ -1,3 +1,4 @@
+import { sleep } from './lib/sleep.js';
 import { BLESerial } from './lib/ble-serial.js';
 import { MicroPythonBoard } from './lib/micropython.js';
 
@@ -33,11 +34,10 @@ export class BLEBoard extends MicroPythonBoard {
     for (let i = 0; i < cmd.length; i += chunkSize) {
       const data = cmd.slice(i, i + chunkSize);
       await this.serial.write(data);
-      await sleep(10);
     }
     let out;
     if (expect) {
-      out = await this.readUntil(expect, dataConsumer, timeout);
+      out = await this.readUntil(expect, dataConsumer);
     }
     await sleep(10);
     return out;

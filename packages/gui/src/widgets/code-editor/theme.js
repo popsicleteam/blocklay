@@ -1,6 +1,9 @@
 import { EditorView } from '@codemirror/view';
 import { Compartment } from '@codemirror/state';
 
+export { lightTheme } from './light-theme';
+export { darkTheme } from './dark-theme';
+
 // 主题切换
 export const themeCompartment = new Compartment();
 
@@ -16,7 +19,7 @@ const baseTheme = EditorView.theme({
   },
   '.cm-content': {
     padding: '0',
-    lineHeight: '1.6',
+    lineHeight: '1.75',
   },
   '.cm-scroller': {
     overscrollBehavior: 'none',
@@ -27,6 +30,7 @@ const baseTheme = EditorView.theme({
   },
   '.cm-gutterElement': {
     padding: '0 0.5rem',
+    lineHeight: '1.75',
   },
   '.cm-lineNumbers': {
     minWidth: '4rem',
@@ -38,7 +42,6 @@ const selectionClassExtension = EditorView.updateListener.of((update) => {
   if (update.selectionSet) {
     const hasNonEmptySelection = update.state.selection.ranges.some((range) => !range.empty);
     const editorRoot = update.view.dom;
-    console.log(editorRoot);
     if (hasNonEmptySelection) {
       editorRoot.classList.add('has-selection');
     } else {

@@ -1,12 +1,12 @@
+import { EditorState } from '@codemirror/state';
 import * as view from '@codemirror/view';
-import * as state from '@codemirror/state';
 import * as commands from '@codemirror/commands';
 import * as search from '@codemirror/search';
 import * as language from '@codemirror/language';
 import * as autocomplete from '@codemirror/autocomplete';
 
 export const baseConfig = [
-  state.EditorState.allowMultipleSelections.of(true),
+  EditorState.allowMultipleSelections.of(true),
   view.lineNumbers(),
   view.highlightActiveLineGutter(),
   view.highlightSpecialChars(),
@@ -15,7 +15,6 @@ export const baseConfig = [
   view.rectangularSelection(),
   view.crosshairCursor(),
   view.highlightActiveLine(),
-  commands.history(),
   search.highlightSelectionMatches(),
   language.foldGutter(),
   language.indentOnInput(),

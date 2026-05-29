@@ -3,7 +3,7 @@ import { useCallback } from 'preact/hooks';
 import { surface, button } from '../../theme/theme';
 import { CloseIcon } from '../input/input-icons';
 
-export const TabItem = ({ children, actived, onClick, onClose }) => (
+export const TabItem = ({ children, selected, dot, onClick, onClose }) => (
   <li
     class={surface({
       border: 'r',
@@ -11,17 +11,19 @@ export const TabItem = ({ children, actived, onClick, onClose }) => (
         'px-6 flex items-center group border-b',
         '[&:first-child:nth-last-child(2)]:border-b-0',
         '[&:first-child:nth-last-child(2)]:bg-white dark:[&:first-child:nth-last-child(2)]:bg-gray-800',
-        'aria-actived:border-b-0 aria-actived:bg-white dark:aria-actived:bg-gray-800',
+        'aria-selected:border-b-0 aria-selected:bg-white dark:aria-selected:bg-gray-800',
         'cursor-pointer',
       ],
     })}
-    aria-actived={actived}
+    aria-selected={selected}
     onClick={onClick}
   >
+    {dot && <div class="absolute left-2 size-1.5 rounded-full bg-blue-500 dark:bg-blue-400"></div>}
+
     {children}
 
     {onClose && (
-      <span
+      <div
         class={button({
           size: 'sm',
           shape: 'icon',
@@ -37,7 +39,7 @@ export const TabItem = ({ children, actived, onClick, onClose }) => (
         )}
       >
         <CloseIcon />
-      </span>
+      </div>
     )}
   </li>
 );

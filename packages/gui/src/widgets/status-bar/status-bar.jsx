@@ -37,7 +37,7 @@ const Tip = ({ children, kbd }) => (
 );
 
 export function StatusBar() {
-  const activedMenu = useSignal(false);
+  const selectedMenu = useSignal(false);
 
   const docks = useDocks();
 
@@ -57,10 +57,10 @@ export function StatusBar() {
     }
   }, []);
 
-  const deactiveMenu = useCallback(() => (activedMenu.value = false), []);
+  const deactiveMenu = useCallback(() => (selectedMenu.value = false), []);
 
   useSignalEffect(() => {
-    if (activedMenu.value) {
+    if (selectedMenu.value) {
       window.addEventListener('pointerdown', deactiveMenu);
     } else {
       window.removeEventListener('pointerdown', deactiveMenu);
@@ -279,12 +279,12 @@ export function StatusBar() {
         <Vr />
 
         <BarButton
-          actived={activedMenu.value}
-          onPointerDown={useCallback(() => (activedMenu.value = !activedMenu.value), [])}
+          selected={selectedMenu.value}
+          onPointerDown={useCallback(() => (selectedMenu.value = !selectedMenu.value), [])}
         >
           <LanguageIcon />
 
-          {activedMenu.value && <LanguageMenu onClose={useCallback(() => (activedMenu.value = false), [])} />}
+          {selectedMenu.value && <LanguageMenu onClose={useCallback(() => (selectedMenu.value = false), [])} />}
         </BarButton>
 
         <a

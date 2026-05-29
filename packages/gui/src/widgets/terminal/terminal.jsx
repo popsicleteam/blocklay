@@ -1,11 +1,9 @@
 import { useRef, useEffect, useCallback, useImperativeHandle } from 'preact/hooks';
-import { useSignal } from '@preact/signals';
 import { cn } from 'tailwind-variants';
 import { useText, Text } from 'preact-i18n';
 import { Terminal as XTerm } from '@xterm/xterm';
 import { WebglAddon } from '@xterm/addon-webgl';
 import { FitAddon } from '@xterm/addon-fit';
-import { SearchAddon } from '@xterm/addon-search';
 import '@xterm/xterm/css/xterm.css';
 
 import { useLocaleEffect } from '@blocklay/i18n';
@@ -15,37 +13,19 @@ import { useThemeEffect, bg } from '../../theme/theme';
 import { useBoard, useBoardEffect } from '../../lib/board';
 import { debounce } from '../../lib/debounce';
 import { is } from '../../lib/is';
-import { HotKeys, useHotKeysEffect } from '../../lib/hotkeys';
-import { SearchBox } from '../search-box/search-box';
 
 import { lightTheme, darkTheme } from './terminal-theme';
 
 const logger = createLogger('Terminal');
 
-const CTRL_A = '\x01'; // raw repl
-const CTRL_B = '\x02'; // exit raw repl
-const CTRL_C = '\x03'; // ctrl-c
-const CTRL_D = '\x04'; // reset (ctrl-d)
-const CTRL_E = '\x05'; // paste mode (ctrl-e)
-const CTRL_F = '\x06'; // safe boot (ctrl-f)
-
 export function Terminal({ class: className, terminalRef, onChangeSize }) {
   const xtermRef = useRef(null);
-
-  const searchVisible = useSignal(false);
-
-  const searchValue = useSignal('');
 
   const { board, repl } = useBoard();
 
   const { waitforConnect } = useText({
     waitforConnect: <Text id="board.terminal.waitforConnect">Waiting for board connection...</Text>,
   });
-
-  const closeSearch = useCallback(() => {
-    searchVisible.value = false;
-    xtermRef.view?.focus();
-  }, []);
 
   const refreshTerminal = useCallback(() => {
     if (!xtermRef.view) return;
@@ -59,33 +39,6 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
 
   useLocaleEffect(() => {
     if (!board.peek()) refreshTerminal();
-  });
-
-  // 查询快捷键
-  useHotKeysEffect([HotKeys.Search, HotKeys.Escape], this.__P, (_, handler) => {
-    searchVisible.value = HotKeys.Search.test(handler.key);
-    if (HotKeys.Escape.test(handler.key)) xtermRef.view?.focus();
-    return false;
-  });
-
-  // CTRL+? 快捷键
-  useHotKeysEffect(HotKeys.TerminalControl, this.__P, (_, handler) => {
-    if (!board.value) return false; // 只有连接设备后才能用
-    switch (handler.key) {
-      case HotKeys.TerminalRawRepl.toString():
-        return board.value.write(CTRL_A);
-      case HotKeys.TerminalExitRawRepl.toString():
-        return board.value.write(CTRL_B);
-      case HotKeys.TerminalStop.toString():
-        return board.value.write(CTRL_C);
-      case HotKeys.TerminalReset.toString():
-        return board.value.write(CTRL_D);
-      case HotKeys.TerminalPaste.toString():
-        return board.value.write(CTRL_E);
-      case HotKeys.TerminalSafeBoot.toString():
-        return board.value.write(CTRL_F);
-    }
-    return false;
   });
 
   useThemeEffect((darkMode) => {
@@ -174,9 +127,6 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
       );
       resizer.observe(xtermRef.current);
 
-      const searchAddon = new SearchAddon();
-      xterm.loadAddon(searchAddon);
-
       xterm.write(repl.value);
       if (!board.value) xterm.write(waitforConnect);
 
@@ -189,17 +139,13 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
   }, []);
 
   return (
-    <>
-      {searchVisible.value && <SearchBox onClose={closeSearch} />}
-
-      <div class="relative flex-1">
-        <div
-          class={bg({
-            class: cn('absolute w-full h-full px-1.5 py-0.5', className),
-          })}
-          ref={xtermRef}
-        ></div>
-      </div>
-    </>
+    <div class="relative flex-1">
+      <div
+        class={bg({
+          class: cn('absolute w-full h-full px-1.5 py-0.5', className),
+        })}
+        ref={xtermRef}
+      ></div>
+    </div>
   );
 }

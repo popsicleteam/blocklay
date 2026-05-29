@@ -4,13 +4,13 @@ import { button } from '../../theme/button';
 
 import { ChevronDownIcon } from './menu-icons';
 
-export const MenuLabel = ({ children, text, actived, ...props }) => (
+export const MenuLabel = ({ children, text, selected, ...props }) => (
   <span
     class={button({
       grain: 'ghost',
-      class: 'group aria-actived:bg-gray-200 dark:aria-actived:bg-gray-700',
+      class: 'group aria-selected:bg-gray-200 dark:aria-selected:bg-gray-700',
     })}
-    aria-actived={actived}
+    aria-selected={selected}
     {...props}
   >
     <span>{text}</span>
@@ -19,7 +19,7 @@ export const MenuLabel = ({ children, text, actived, ...props }) => (
       class={cn(
         'ml-1 w-5 p-1 opacity-30',
         'transition delay-50 duration-200 ease-in-out',
-        'group-aria-actived:rotate-180 group-aria-actived:opacity-100',
+        'group-aria-selected:rotate-180 group-aria-selected:opacity-100',
       )}
     >
       <ChevronDownIcon />
