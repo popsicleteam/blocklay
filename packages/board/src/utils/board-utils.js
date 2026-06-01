@@ -1,8 +1,13 @@
+import { createLogger } from '@blocklay/logger';
+
 import { extract } from '../lib/extract';
+
+const logger = createLogger('BoardUtils');
 
 export class BoardUtils {
   #board;
   #info;
+  #memory;
 
   constructor(board, info) {
     this.#board = board;
@@ -17,7 +22,18 @@ export class BoardUtils {
     return this.#info;
   }
 
+  get memory() {
+    return this.#memory ?? this.#info.memory;
+  }
+
+  get features() {
+    return {
+      wifi: this.#info.mac,
+    };
+  }
+
   async runCommand(command) {
+    await this.#board.stop();
     await this.#board.enterRawRepl();
     let out = await this.#board.execRaw(command);
     await this.#board.exitRawRepl();
@@ -48,11 +64,28 @@ export class BoardUtils {
       const json = JSON.parse(out);
       return json;
     } catch (e) {
+      logger.error('Failed to list files from board:', e);
       return [];
     }
   }
 
-  readFile(path) {
+  getFile(path) {
     return this.#board.cat(path);
+  }
+
+  async readMemory() {
+    let command = '';
+    command += `import os\n`;
+    command += `s=os.statvfs("/")\n`;
+    command += `print('{"total":%s,"free":%s}'%(s[0]*s[2],s[0]*s[3]))\n`;
+    command += `del s\n`;
+
+    try {
+      const out = await this.runCommand(command);
+      const json = JSON.parse(out);
+      this.#memory = json;
+    } catch (e) {
+      logger.error('Failed to read memory of board:', e);
+    }
   }
 }

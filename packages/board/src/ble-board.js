@@ -13,7 +13,7 @@ export class BLEBoard extends MicroPythonBoard {
 
   async open(port) {
     if (!port) {
-      throw new Error(`No device specified`);
+      throw new Error(`No board specified`);
     }
     if (this.serial?.connected) {
       await this.serial.close();

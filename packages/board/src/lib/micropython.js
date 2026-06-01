@@ -46,8 +46,8 @@ export class MicroPythonBoard {
     return this.#encoder.encode(text);
   }
 
-  decodeText(buffer) {
-    return this.#decoder.decode(buffer);
+  decodeText(buffer, stream = false) {
+    return this.#decoder.decode(buffer, { stream });
   }
 
   async requestPort() {}
@@ -75,7 +75,7 @@ export class MicroPythonBoard {
       let buff = '';
       const fn = ({ detail: data }) => {
         if (data) {
-          buff += this.decodeText(data);
+          buff += this.decodeText(data, true);
           dataConsumer?.(data);
         }
         if (buff.indexOf(ending) !== -1) {

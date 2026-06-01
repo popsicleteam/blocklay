@@ -9,7 +9,7 @@ export class USBBoard extends MicroPythonBoard {
 
   async open(port, options = {}) {
     if (!port) {
-      throw new Error(`No device specified`);
+      throw new Error(`No board specified`);
     }
     if (this.serial?.connected) {
       await this.serial.close();

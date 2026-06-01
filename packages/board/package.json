@@ -6,5 +6,7 @@
   "exports": {
     ".": "./src/main.js"
   },
-  "dependencies": {}
+  "dependencies": {
+    "@blocklay/logger": "workspace:"
+  }
 }
