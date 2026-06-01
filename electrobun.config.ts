@@ -2,9 +2,9 @@ import { name, version } from './package.json';
 
 export default {
   app: {
-    name,
     version,
     identifier: `${name}.popsicle.team`,
+    name: name.replace(/^\w/, (c) => c.toUpperCase()),
   },
   runtime: {
     exitOnLastWindowClosed: true,

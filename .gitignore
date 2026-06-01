@@ -187,3 +187,4 @@ bun.lock*
 # electrobun build output folder
 
 build/
+artifacts/
