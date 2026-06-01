@@ -41,14 +41,23 @@ save = "保存"
 close = "关闭"
 cancel = "取消"
 
+[board]
+waitforConnect = "正在等待连接主板…"
+
 [panel.empty]
-label = "在开始之前，请打开一个项目或者连接一个主板"
+label = "使用{{panel}}之前，请先打开项目或者连接主板"
 or = "或者"
 open = "打开项目"
 connect = "连接主板"
 
-[board]
-waitforConnect = "正在等待连接主板…"
+[panel.board]
+core = "核芯"
+features = "特性"
+capabilities = "{{count}} 项功能"
+frequency = "CPU 频率：{{freq}} MHz"
+used = "已用：{{mem}} MB"
+free = "剩余：{{mem}} MB"
+total = "Flash 容量：{{mem}} MB"
 
 [tips]
 closeLeftDock = "关闭左侧面板"
@@ -60,5 +69,5 @@ agent = "AI 代理面板"
 dataGraph = "数据图面板"
 terminal = "终端面板"
 propertySheet = "属性面板"
-fileExplorer = "资源管理器面板"
-deviceInfo = "主板信息面板"
+fileExplorer = "文件面板"
+boardInfo = "主板面板"

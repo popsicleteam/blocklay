@@ -8,6 +8,7 @@ import { useStatus } from '../../lib/status';
 import { HotKeys, useHotKeysEffect } from '../../lib/hotkeys';
 import { ToolTip } from '../tool-tip/tool-tip';
 import { Kbd } from '../kbd/kbd';
+import { ChipIcon } from '../board-info/board-icons';
 
 import { BarButton } from './bar-button';
 import { LanguageMenu } from './language-menu';
@@ -20,7 +21,6 @@ import {
   TerminalIcon,
   PropertySheetIcon,
   FileExplorerIcon,
-  ChipIcon,
   LanguageIcon,
   GitHubIcon,
 } from './dock-icons';
@@ -257,20 +257,20 @@ export function StatusBar() {
         </BarButton>
 
         <BarButton
-          kbd={HotKeys.DeviceInfoPanel}
-          checked={docks.rightDock.value === 'deviceInfo'}
-          onKbd={useCallback(() => toggleDock('right', 'deviceInfo'), [])}
+          kbd={HotKeys.BoardInfoPanel}
+          checked={docks.rightDock.value === 'boardInfo'}
+          onKbd={useCallback(() => toggleDock('right', 'boardInfo'), [])}
         >
           <ChipIcon />
 
           <ToolTip placement="top-left">
-            {docks.rightDock.value === 'deviceInfo' ? (
+            {docks.rightDock.value === 'boardInfo' ? (
               <Tip kbd={HotKeys.RightDock}>
                 <Text id="tips.closeRightDock">Close Right Dock</Text>
               </Tip>
             ) : (
-              <Tip kbd={HotKeys.DeviceInfoPanel}>
-                <Text id="tips.deviceInfo">Information Panel</Text>
+              <Tip kbd={HotKeys.BoardInfoPanel}>
+                <Text id="tips.boardInfo">Information Panel</Text>
               </Tip>
             )}
           </ToolTip>

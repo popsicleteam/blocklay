@@ -41,14 +41,23 @@ save = "Save"
 close = "Close"
 cancel = "Cancel"
 
+[board]
+waitforConnect = "Waiting for board connection..."
+
 [panel.empty]
-label = "Open a project or connect a board to get started"
+label = "Open a project or connect a board to use {{panel}}"
 or = "or"
 open = "Open Project"
 connect = "Connect Board"
 
-[board]
-waitforConnect = "Waiting for board connection..."
+[panel.board]
+core = "Core"
+features = "Features"
+capabilities = ["{{count}} capabilities", "{{count}} capability"]
+frequency = "CPU: {{freq}} MHz"
+used = "Used: {{mem}} MB"
+free = "Free: {{mem}} MB"
+total = "Flash: {{mem}} MB"
 
 [tips]
 closeLeftDock = "Close Left Dock"
@@ -61,4 +70,4 @@ dataGraph = "Data Graph Panel"
 terminal = "Terminal Panel"
 propertySheet = "Properties Panel"
 fileExplorer = "File Explorer Panel"
-deviceInfo = "Information Panel"
+boardInfo = "Board Panel"

@@ -99,7 +99,7 @@ HotKeys.DataGraphPanel = HotKeys('cmd+g');
 HotKeys.TerminalPanel = HotKeys('ctrl+`');
 HotKeys.PropertySheetPanel = HotKeys('cmd+p');
 HotKeys.FileExplorerPanel = HotKeys('shift+cmd+f');
-HotKeys.DeviceInfoPanel = HotKeys('cmd+i');
+HotKeys.BoardInfoPanel = HotKeys('cmd+i');
 // File menu
 HotKeys.New = HotKeys('cmd+n');
 HotKeys.Open = HotKeys('cmd+o');

@@ -23,7 +23,7 @@ export const TabItem = ({ children, selected, dot, onClick, onClose }) => (
     {children}
 
     {onClose && (
-      <div
+      <span
         class={button({
           size: 'sm',
           shape: 'icon',
@@ -39,7 +39,7 @@ export const TabItem = ({ children, selected, dot, onClick, onClose }) => (
         )}
       >
         <CloseIcon />
-      </div>
+      </span>
     )}
   </li>
 );

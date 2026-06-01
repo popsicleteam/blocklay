@@ -19,8 +19,8 @@ export const Menu = ({ children, placement, checkable, withIcon, compact, onClos
           'dark:[--pattern-fg:var(--color-gray-700)]/40',
           compact ? 'min-w-32' : 'min-w-48',
           {
-            '[&_[data-checkable]]:hidden': !checkable,
-            '[&_[data-icon]]:hidden': !withIcon,
+            '**:data-checkable:hidden': !checkable,
+            '**:data-icon:hidden': !withIcon,
           },
         ),
       })}

@@ -1,3 +1,5 @@
+export { ChipIcon } from '../board-info/board-icons';
+
 export const LoadingIcon = () => (
   <svg
     class="animate-spin"

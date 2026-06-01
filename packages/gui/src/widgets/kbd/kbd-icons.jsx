@@ -12,6 +12,20 @@ export const CmdIcon = () => (
   </svg>
 );
 
+export const OptionIcon = () => (
+  <svg
+    class="w-3"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M14 6h5m0 12h-5l-5 -12h-4" />
+  </svg>
+);
+
 export const ShiftIcon = () => (
   <svg
     class="w-3"
@@ -42,7 +56,7 @@ export const CtrlIcon = () => (
 
 export const BackspaceIcon = () => (
   <svg
-    className="w-4"
+    class="w-4"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"

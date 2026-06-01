@@ -2,7 +2,14 @@ import { cn } from 'tailwind-variants';
 
 import { is } from '../../lib/is';
 
-import { CmdIcon, ShiftIcon, CtrlIcon, BackspaceIcon, EnterIcon, EscapeIcon } from './kbd-icons';
+import { CmdIcon, OptionIcon, ShiftIcon, CtrlIcon, BackspaceIcon, EnterIcon, EscapeIcon } from './kbd-icons';
+
+const WinKeyMap = {
+  escape: 'esc',
+  command: 'ctrl',
+  option: 'alt',
+  return: 'enter',
+};
 
 export const Kbd = ({ class: classNames, keys }) => (
   <kbd
@@ -23,6 +30,8 @@ export const Kbd = ({ class: classNames, keys }) => (
         is.mac ? (
           key === 'command' ? (
             <CmdIcon />
+          ) : key === 'option' ? (
+            <OptionIcon />
           ) : key === 'shift' ? (
             <ShiftIcon />
           ) : key === 'ctrl' ? (
@@ -37,8 +46,7 @@ export const Kbd = ({ class: classNames, keys }) => (
             key.replace(/\b\w/g, (c) => c.toUpperCase())
           )
         ) : (
-          (i === 0 ? '' : '+') +
-          `${key === 'escape' ? 'esc' : key === 'command' ? 'ctrl' : key}`.replace(/\b\w/g, (c) => c.toUpperCase())
+          (i === 0 ? '' : '+') + `${WinKeyMap[key] ?? key}`.replace(/\b\w/g, (c) => c.toUpperCase())
         ),
       )}
   </kbd>

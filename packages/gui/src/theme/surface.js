@@ -1,7 +1,10 @@
 import { tv } from 'tailwind-variants';
 
 export const surface = tv({
-  base: 'select-none relative text-sm bg-gray-100 dark:bg-gray-900',
+  base: [
+    'select-none relative text-sm bg-gray-100 dark:bg-gray-900',
+    'shadow-none shadow-gray-200 dark:shadow-gray-700',
+  ],
   variants: {
     border: {
       t: 'border-t border-gray-200 dark:border-gray-700',
@@ -26,8 +29,8 @@ export const surface = tv({
       ],
     },
     shadow: {
-      xs: 'shadow-xs',
-      sm: 'shadow-sm',
+      xs: 'shadow-sm',
+      sm: 'shadow',
       md: 'shadow-md',
       lg: 'shadow-lg',
     },

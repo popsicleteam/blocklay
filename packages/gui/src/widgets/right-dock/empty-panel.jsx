@@ -3,6 +3,7 @@ import { useSignal, useSignalEffect } from '@preact/signals';
 import { Text } from 'preact-i18n';
 
 import { button } from '../../theme/button';
+import { useDocks } from '../../lib/docks';
 import { HotKeys } from '../../lib/hotkeys';
 import { BoardMenu } from '../board-button/board-menu';
 import { Kbd } from '../kbd/kbd';
@@ -10,7 +11,7 @@ import { ConnectIcon } from '../board-button/board-icons';
 import { OpenIcon } from '../menu-bar/menu-icons';
 
 const Button = ({ children, icon, onClick }) => (
-  <div
+  <span
     class={button({
       grain: 'ghost',
       size: 'xs',
@@ -21,10 +22,12 @@ const Button = ({ children, icon, onClick }) => (
     {icon && <span class="w-4 mr-1">{icon}</span>}
 
     {children}
-  </div>
+  </span>
 );
 
 export function EmptyPanel() {
+  const { rightDock } = useDocks();
+
   const selectedMenu = useSignal(false);
 
   const unselectMenu = useCallback(() => (selectedMenu.value = false), []);
@@ -41,7 +44,12 @@ export function EmptyPanel() {
     <div class="flex-1 flex items-center justify-center px-2">
       <div class="flex flex-col flex-stretch text-center gap-3">
         <div class="max-w-45 mb-6 text-xs text-gray-400 dark:text-gray-500">
-          <Text id="panel.empty.label">Open a project or connect a board to get started"</Text>
+          <Text
+            id="panel.empty.label"
+            fields={{ panel: <Text id={`tips.${rightDock.value}`} /> }}
+          >
+            Open a project or connect a board to get started
+          </Text>
         </div>
 
         <Button

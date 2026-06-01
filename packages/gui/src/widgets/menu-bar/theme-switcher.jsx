@@ -5,7 +5,7 @@ import { useTheme, bg, button } from '../../theme/theme';
 import { SystemIcon, LightIcon, DarkIcon } from './theme-icons';
 
 const ThemeButton = ({ icon, checked, onClick }) => (
-  <label
+  <span
     class={button({
       shape: 'icon',
       grain: 'ghost',
@@ -19,7 +19,7 @@ const ThemeButton = ({ icon, checked, onClick }) => (
     onClick={onClick}
   >
     {icon}
-  </label>
+  </span>
 );
 
 export function ThemeSwitcher() {

@@ -58,7 +58,7 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
 
       board.value.addEventListener('data', readData);
       board.value.addEventListener('disconnect', () => {
-        board.value.removeEventListener('data', readData);
+        board.value?.removeEventListener('data', readData);
         dataWriter.dispose(); // 取消监听
       });
 
@@ -121,9 +121,8 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
       const resizer = new ResizeObserver(
         debounce(() => {
           fitAddon.fit();
-          refreshTerminal();
           onChangeSize?.({ cols: xterm.cols, rows: xterm.rows });
-        }),
+        }, 10),
       );
       resizer.observe(xtermRef.current);
 
@@ -142,7 +141,7 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
     <div class="relative flex-1">
       <div
         class={bg({
-          class: cn('absolute w-full h-full px-1.5 py-0.5', className),
+          class: cn('absolute w-full h-full px-1.5 py-0.5', 'flex flex-col-reverse overflow-clip', className),
         })}
         ref={xtermRef}
       ></div>

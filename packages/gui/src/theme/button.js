@@ -4,7 +4,7 @@ export const button = tv({
   base: [
     'select-none cursor-pointer inline-flex items-center justify-center flex-nowrap text-nowrap',
     'border border-transparent dark:border-transparent',
-    'hover:shadow-none active:shadow-none] active:translate-y-px active:scale-99',
+    'hover:shadow-none active:shadow-none active:translate-y-px active:scale-99',
   ],
   variants: {
     size: {

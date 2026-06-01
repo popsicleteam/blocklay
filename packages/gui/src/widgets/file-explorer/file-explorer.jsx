@@ -1,15 +1,14 @@
 import { useCallback } from 'preact/hooks';
 import { useSignalEffect, batch } from '@preact/signals';
 import { cn } from 'tailwind-variants';
-import { Text } from 'preact-i18n';
 
 import { createLogger } from '@blocklay/logger';
 
 import { useBoard } from '../../lib/board';
 import { useFile } from '../../lib/file';
-import { ChipIcon } from '../status-bar/dock-icons';
 
 import { FileItem } from './file-item';
+import { ChipIcon } from './file-icons';
 
 const logger = createLogger('FileExplorer');
 
@@ -69,7 +68,7 @@ export function FileExplorer() {
       const li = findLI(e.target);
       li?.setAttribute('aria-busy', 'true'); // 显示载入中图标
       try {
-        newFile = await boardUtils.value?.readFile(file.path);
+        newFile = await boardUtils.value?.getFile(file.path);
         logger.info('Loaded file:', file.path);
       } catch (error) {
         logger.error('Failed to load file:', file.path, error);
@@ -136,7 +135,7 @@ export function FileExplorer() {
         '*:hover:bg-gray-200/60 *:dark:hover:bg-gray-700/60': board.value,
       })}
     >
-      <FileItem icon={<ChipIcon />}>{boardUtils.value.info.machine}</FileItem>
+      <FileItem icon={<ChipIcon />}>{boardUtils.value?.info.machine.split('with')[0].trim()}</FileItem>
 
       {mapFiles(files.value)}
     </ul>

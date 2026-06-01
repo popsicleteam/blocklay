@@ -8,7 +8,7 @@ import { defaultWidth as defaultLeftDockWidth } from '../left-dock/left-dock';
 
 import { PropertySheetPanel } from './property-sheet-panel';
 import { FileExplorerPanel } from './file-explorer-panel';
-import { DeviceInfoPanel } from './device-info-panel';
+import { BoardInfoPanel } from './board-info-panel';
 import { EmptyPanel } from './empty-panel';
 
 export const defaultWidth = 340;
@@ -67,7 +67,7 @@ export function RightDock() {
 
           {rightDock.value === 'fileExplorer' && <FileExplorerPanel />}
 
-          {rightDock.value === 'deviceInfo' && <DeviceInfoPanel />}
+          {rightDock.value === 'boardInfo' && <BoardInfoPanel />}
         </>
       ) : (
         <EmptyPanel />

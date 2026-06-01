@@ -14,7 +14,7 @@ import { UsbIcon, BleIcon, FlagIcon, StopIcon, ResetIcon, DisconnectIcon } from 
 const logger = createLogger('BoardMenu');
 
 export function BoardMenu({ placement, onlyConnect, onCloseMenu }) {
-  const { board, utils, repl } = useBoard();
+  const { board, repl, utils: boardUtils } = useBoard();
 
   // 缓存设备的所有发回数据
   const cacheData = useCallback(({ detail: data }) => {
@@ -41,16 +41,16 @@ export function BoardMenu({ placement, onlyConnect, onCloseMenu }) {
       const port = await newBoard.requestPort();
       await newBoard.open(port);
 
-      const boardUtils = await getBoardUtils(newBoard);
+      const newUtils = await getBoardUtils(newBoard);
 
       newBoard.addEventListener('data', cacheData);
       newBoard.addEventListener('disconnect', disconnected);
 
       batch(() => {
         board.value = newBoard;
-        utils.value = boardUtils;
+        boardUtils.value = newUtils;
       });
-      logger.info(`Connected Board via ${type}:`, boardUtils?.info);
+      logger.info(`Connected Board via ${type}:`, newUtils?.info);
     } catch (e) {
       if (e.name === 'NetworkError') {
         logger.warn('Serial Port Busy:', e.message);
