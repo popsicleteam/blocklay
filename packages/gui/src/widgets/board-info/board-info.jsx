@@ -3,10 +3,10 @@ import { useComputed, useSignal } from '@preact/signals';
 import { Text } from 'preact-i18n';
 import { cn } from 'tailwind-variants';
 
-import { button } from '../../theme/button';
 import { useBoard } from '../../lib/board';
-import { ProgressBar } from '../progress-bar/progress-bar';
-import { Tag } from '../tag/tag';
+import { Button } from '../../components/button/button';
+import { ProgressBar } from '../../components/progress-bar/progress-bar';
+import { Tag } from '../../components/tag/tag';
 
 import {
   ChipIcon,
@@ -133,16 +133,14 @@ export function BoardInfo() {
                 }
               />
 
-              <span
-                class={button({
-                  shape: 'icon',
-                  grain: 'ghost',
-                  class: ' hover:bg-transparent',
-                })}
+              <Button
+                icon
+                ghost
+                class="hover:bg-transparent"
                 onClick={refreshMemory}
               >
                 <RefreshIcon />
-              </span>
+              </Button>
             </div>
 
             <div class="flex items-center gap-1">

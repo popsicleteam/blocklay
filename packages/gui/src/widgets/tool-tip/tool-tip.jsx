@@ -2,7 +2,7 @@ import { useEffect } from 'preact/hooks';
 import { useSignal } from '@preact/signals';
 
 import { surface } from '../../theme/surface';
-import { Portal } from '../portal/portal';
+import { Portal } from '../../components/portal/portal';
 
 export function ToolTip({ children, target, placement }) {
   const visible = useSignal(false);

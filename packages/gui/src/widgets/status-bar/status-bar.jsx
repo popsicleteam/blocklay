@@ -6,8 +6,8 @@ import { surface, button } from '../../theme/theme';
 import { useDocks } from '../../lib/docks';
 import { useStatus } from '../../lib/status';
 import { HotKeys, useHotKeysEffect } from '../../lib/hotkeys';
+import { Kbd } from '../../components/kbd/kbd';
 import { ToolTip } from '../tool-tip/tool-tip';
-import { Kbd } from '../kbd/kbd';
 import { ChipIcon } from '../board-info/board-icons';
 
 import { BarButton } from './bar-button';

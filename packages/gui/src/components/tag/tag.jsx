@@ -1,6 +1,6 @@
 import { cn } from 'tailwind-variants';
 
-export const Tag = ({ children, class: className, dot }) => (
+export const Tag = ({ class: className, children, dot }) => (
   <span
     class={cn(
       'px-3 py-1 rounded-full inline-flex items-center gap-1',

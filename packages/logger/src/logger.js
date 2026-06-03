@@ -23,7 +23,7 @@ export class Logger {
   }
 
   #consoleLog(level, messages) {
-    const method = console[level] ?? console.log;
+    const method = console[level !== 'debug' ? level : 'log'] ?? console.log;
     const prefix = level === 'log' ? `${this.#target}:` : `[${level.toUpperCase()}] ${this.#target}:`;
     method(prefix, ...messages);
   }

@@ -2,7 +2,7 @@ import { useCallback } from 'preact/hooks';
 
 import { useLocale } from '@blocklay/i18n';
 
-import { Menu, MenuItem } from '../menu/menu';
+import { Menu, MenuItem } from '../../components/menu/menu';
 
 export function LanguageMenu({ onClose }) {
   const { language, languages } = useLocale();

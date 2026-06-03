@@ -1,9 +1,21 @@
 import { Text } from 'preact-i18n';
 
 import { surface, button } from '../../theme/theme';
+import { HotKeys, useHotKeysEffect } from '../../lib/hotkeys';
 import { Portal } from '../portal/portal';
 
-export function Dialog({ children, footer, onClose, onFinish, onSubmit }) {
+export const Dialog = ({ children, footer, onClose, onFinish, onSubmit }) => {
+  useHotKeysEffect(
+    HotKeys.Escape,
+    'dialog',
+    () => {
+      const close = onClose || onFinish;
+      close?.();
+      return false;
+    },
+    true,
+  );
+
   return (
     <Portal
       modal
@@ -29,7 +41,7 @@ export function Dialog({ children, footer, onClose, onFinish, onSubmit }) {
           ) : (
             <>
               {onSubmit || onFinish ? (
-                onClose !== false && (
+                onClose && (
                   <span
                     class={button()}
                     onClick={onClose}
@@ -73,4 +85,4 @@ export function Dialog({ children, footer, onClose, onFinish, onSubmit }) {
       </div>
     </Portal>
   );
-}
+};

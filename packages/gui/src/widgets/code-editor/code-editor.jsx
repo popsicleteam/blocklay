@@ -11,7 +11,7 @@ import { useThemeEffect, surface, bg } from '../../theme/theme';
 import { useFile } from '../../lib/file';
 import { is } from '../../lib/is';
 import { HotKeys } from '../../lib/hotkeys';
-import { Tabs, TabItem } from '../tabs/tabs';
+import { Tabs, TabItem } from '../../components/tabs/tabs';
 import { SearchBox } from '../search-box/search-box';
 
 import { baseConfig } from './code-mirror-config';

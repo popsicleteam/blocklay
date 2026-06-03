@@ -1,7 +1,7 @@
 import { Text } from 'preact-i18n';
 
 import { HotKeys } from '../../lib/hotkeys';
-import { Menu, MenuItem, MenuLine } from '../menu/menu';
+import { Menu, MenuItem, MenuLine } from '../../components/menu/menu';
 
 import { UndoIcon, RedoIcon, CutIcon, CopyIcon, PasteIcon, DeleteIcon } from './menu-icons';
 

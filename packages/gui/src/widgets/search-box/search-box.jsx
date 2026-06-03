@@ -1,5 +1,6 @@
-import { surface, button } from '../../theme/theme';
-import { CloseIcon } from '../input/input-icons';
+import { surface } from '../../theme/theme';
+import { Button } from '../../components/button/button';
+import { CloseIcon } from '../../components/input/input-icons';
 
 export function SearchBox({ onChange, onClose }) {
   return (
@@ -11,17 +12,15 @@ export function SearchBox({ onChange, onClose }) {
     >
       <div></div>
 
-      <span
-        class={button({
-          size: 'sm',
-          shape: 'icon',
-          grain: 'ghost',
-          class: 'mr-2',
-        })}
+      <Button
+        small
+        icon
+        ghost
+        class="mr-2"
         onClick={onClose}
       >
         <CloseIcon />
-      </span>
+      </Button>
     </header>
   );
 }

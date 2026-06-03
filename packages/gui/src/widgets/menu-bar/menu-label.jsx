@@ -1,15 +1,14 @@
 import { cn } from 'tailwind-variants';
 
 import { button } from '../../theme/button';
+import { Button } from '../../components/button/button';
 
 import { ChevronDownIcon } from './menu-icons';
 
 export const MenuLabel = ({ children, text, selected, ...props }) => (
-  <span
-    class={button({
-      grain: 'ghost',
-      class: 'group aria-selected:bg-gray-200 dark:aria-selected:bg-gray-700',
-    })}
+  <Button
+    ghost
+    class="group aria-selected:bg-gray-200 dark:aria-selected:bg-gray-700"
     aria-selected={selected}
     {...props}
   >
@@ -26,5 +25,5 @@ export const MenuLabel = ({ children, text, selected, ...props }) => (
     </span>
 
     {children}
-  </span>
+  </Button>
 );

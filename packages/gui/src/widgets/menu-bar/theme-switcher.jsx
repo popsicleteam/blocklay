@@ -1,25 +1,24 @@
 import { useCallback } from 'preact/hooks';
 
-import { useTheme, bg, button } from '../../theme/theme';
+import { useTheme, bg } from '../../theme/theme';
+import { Button } from '../../components/button/button';
 
 import { SystemIcon, LightIcon, DarkIcon } from './theme-icons';
 
 const ThemeButton = ({ icon, checked, onClick }) => (
-  <span
-    class={button({
-      shape: 'icon',
-      grain: 'ghost',
-      class: [
-        'p-1 rounded-full',
-        'aria-checked:bg-white aria-checked:border aria-checked:border-gray-200',
-        'dark:aria-checked:bg-gray-800 dark:aria-checked:border-gray-700',
-      ],
-    })}
+  <Button
+    icon
+    ghost
+    class={[
+      'p-1 rounded-full',
+      'aria-checked:bg-white aria-checked:border aria-checked:border-gray-200',
+      'dark:aria-checked:bg-gray-800 dark:aria-checked:border-gray-700',
+    ]}
     aria-checked={checked}
     onClick={onClick}
   >
     {icon}
-  </span>
+  </Button>
 );
 
 export function ThemeSwitcher() {

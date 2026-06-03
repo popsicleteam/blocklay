@@ -2,7 +2,8 @@ import { useCallback } from 'preact/hooks';
 import { useSignal, useSignalEffect } from '@preact/signals';
 import { Text } from 'preact-i18n';
 
-import { surface, button } from '../../theme/theme';
+import { surface } from '../../theme/theme';
+import { Button } from '../../components/button/button';
 import { AboutDialog } from '../about-dialog/about-dialog';
 import { BoardButton } from '../board-button/board-button';
 
@@ -76,12 +77,10 @@ export function MenuBar() {
       </BarItemGroup>
 
       <BarItemGroup>
-        <span
-          class={button({
-            shape: 'icon',
-            grain: 'ghost',
-            class: 'p-1 rounded-full',
-          })}
+        <Button
+          icon
+          ghost
+          class="p-1 rounded-full"
           onClick={useCallback(() => toggleSelected('user'), [])}
         >
           <SettingIcon />
@@ -89,7 +88,7 @@ export function MenuBar() {
           {isSelected('user') && <UserMenu onAbout={useCallback(() => toggleSelected('about'), [])} />}
 
           {isSelected('about') && <AboutDialog onClose={unselectItem} />}
-        </span>
+        </Button>
 
         <ThemeSwitcher />
       </BarItemGroup>

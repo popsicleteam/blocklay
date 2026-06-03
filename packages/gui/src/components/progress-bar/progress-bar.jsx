@@ -1,6 +1,6 @@
 import { cn } from 'tailwind-variants';
 
-import { ToolTip } from '../tool-tip/tool-tip';
+import { ToolTip } from '../../widgets/tool-tip/tool-tip';
 
 export const ProgressBar = ({ class: className, barTip, progressTip, value }) => (
   <div class={cn('flex flex-stretch w-full bg-gray-200/40 dark:bg-gray-700/40 rounded-full overflow-clip', className)}>

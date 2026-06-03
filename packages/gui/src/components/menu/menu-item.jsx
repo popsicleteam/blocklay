@@ -27,13 +27,13 @@ export const MenuItem = ({ children, disabled, checked, icon, kbd, onClick }) =>
   >
     <span class="mr-4 inline-flex items-center">
       <span
-        class="-ml-1 mr-1 w-4 inline-block"
+        class="-ml-1 mr-1 w-4 block"
         data-checkable
       >
         {checked && <CheckIcon />}
       </span>
       <span
-        class="-ml-1 mr-1 w-4 inline-block"
+        class="-ml-1 mr-1 w-4 block"
         data-icon
       >
         {icon}

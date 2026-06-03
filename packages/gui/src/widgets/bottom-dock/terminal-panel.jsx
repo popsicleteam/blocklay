@@ -3,7 +3,7 @@ import { useSignal, useComputed } from '@preact/signals';
 
 import { useBoard } from '../../lib/board';
 import { HotKeys } from '../../lib/hotkeys';
-import { Tabs, TabItem } from '../tabs/tabs';
+import { Tabs, TabItem } from '../../components/tabs/tabs';
 import { Terminal } from '../terminal/terminal';
 
 const TerminalIcon = () => (

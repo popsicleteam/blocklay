@@ -7,7 +7,7 @@ import { createLogger } from '@blocklay/logger';
 
 import { useBoard } from '../../lib/board';
 import { HotKeys, useHotKeysEffect } from '../../lib/hotkeys';
-import { Menu, MenuItem, MenuLine } from '../menu/menu';
+import { Menu, MenuItem, MenuLine } from '../../components/menu/menu';
 
 import { UsbIcon, BleIcon, FlagIcon, StopIcon, ResetIcon, DisconnectIcon } from './board-icons';
 

@@ -23,33 +23,34 @@ const Icon = ({ file }) => {
   return file.size === 0 ? <EmptyFileIcon /> : <FileIcon />;
 };
 
-export const FileItem = ({ children, selected, icon, file, indexed, onClick }) => (
+export const FileItem = ({ children, selected, busy, icon, file, indexed, onClick }) => (
   <li
     class="px-2 group flex items-stretch gap-0.5 aria-selected:bg-gray-200 dark:aria-selected:bg-gray-700"
     aria-selected={selected}
-    data-path={file?.path}
+    aria-busy={busy}
     onClick={onClick}
   >
     {indexed &&
       [...Array(indexed.length + 1).keys()].map((i) => (
         <div
-          class="w-2 mr-2 shrink-0 inline-block border-r border-gray-300 dark:border-gray-600"
+          class="w-2 mr-2 shrink-0 block border-r border-gray-300 dark:border-gray-600"
           key={i}
         ></div>
       ))}
+
     <div class="flex-1 flex items-center gap-0.5">
-      {icon && <div class="size-4 inline-block">{icon}</div>}
+      {icon && <div class="size-4 block">{icon}</div>}
       {file && (
         <>
-          <div class="size-4 inline-block group-aria-busy:hidden">
+          <div class="size-4 block group-aria-busy:hidden">
             <Icon file={file} />
           </div>
-          <div class="size-4 hidden group-aria-busy:inline-block">
+          <div class="size-4 hidden group-aria-busy:block">
             <LoadingIcon />
           </div>
         </>
       )}
-      <div class="p-0.5 inline-block">{file ? file.name : children}</div>
+      <div class="p-0.5 block">{file ? file.name : children}</div>
     </div>
   </li>
 );

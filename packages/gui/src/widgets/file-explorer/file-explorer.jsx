@@ -1,5 +1,5 @@
 import { useCallback } from 'preact/hooks';
-import { useSignalEffect, batch } from '@preact/signals';
+import { useSignalEffect, batch, useSignal } from '@preact/signals';
 import { cn } from 'tailwind-variants';
 
 import { createLogger } from '@blocklay/logger';
@@ -11,11 +11,6 @@ import { FileItem } from './file-item';
 import { ChipIcon } from './file-icons';
 
 const logger = createLogger('FileExplorer');
-
-const findLI = (e) => {
-  if (!e || e.tagName.toLowerCase() === 'ul') return null;
-  return e.parentElement.tagName.toLowerCase() === 'li' ? e.parentElement : findLI(e.parentElement);
-};
 
 const lookupSupported = (filename) => /\.(txt|py|json|csv|md)$/i.test(filename);
 
@@ -38,12 +33,13 @@ export function FileExplorer() {
 
   const { info, snapshot, original, content, recent } = useFile();
 
+  const loading = useSignal(false);
+
   const toogleFolder = useCallback(async (e, folder, indexed) => {
     if (folder.items) {
       folder.dir = folder.dir === 1 ? folder.items : 1;
     } else {
-      const li = findLI(e.target);
-      li?.setAttribute('aria-busy', 'true'); // 显示载入中图标
+      loading.value = folder.path;
       try {
         const unsortFiles = await boardUtils.value?.getFiles(folder.path);
         folder.items = unsortFiles?.sort((a, b) => !a.dir - !b.dir);
@@ -52,28 +48,29 @@ export function FileExplorer() {
       } catch (error) {
         logger.error('Failed to load folder:', folder.path, error);
       } finally {
-        li?.removeAttribute('aria-busy');
+        loading.value = false;
       }
     }
     files.value = updateFiles(files.value, indexed, folder);
   }, []);
 
   const openFile = useCallback(async (e, file) => {
+    if (loading.value) return;
+
     if (file.dir) return;
     if (!lookupSupported(file.name)) return;
 
     // 打开新文件
     let newFile;
     if (!recent.value[file.path]) {
-      const li = findLI(e.target);
-      li?.setAttribute('aria-busy', 'true'); // 显示载入中图标
+      loading.value = file.path;
       try {
         newFile = await boardUtils.value?.getFile(file.path);
         logger.info('Loaded file:', file.path);
       } catch (error) {
         logger.error('Failed to load file:', file.path, error);
       } finally {
-        li?.removeAttribute('aria-busy');
+        loading.value = false;
       }
     }
 
@@ -100,7 +97,7 @@ export function FileExplorer() {
         return;
       }
 
-      if (newFile) {
+      if (typeof newFile === 'string') {
         info.value = file;
         content.value = '';
         original.value = newFile;
@@ -115,6 +112,7 @@ export function FileExplorer() {
           file={file}
           key={file.path}
           selected={info.value?.path === file.path}
+          busy={loading.value === file.path}
           indexed={indexed}
           onClick={(e) => (file.dir ? toogleFolder(e, file, [...indexed, index]) : openFile(e, file))}
         />
