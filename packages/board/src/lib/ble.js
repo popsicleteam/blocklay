@@ -86,11 +86,11 @@ export class BLE extends EventTarget {
       const characteristic = await service.getCharacteristic(characteristicId);
       if (withResponse && characteristic.writeValueWithResponse) {
         await characteristic.writeValueWithResponse(encodedData);
-      }
-      if (withResponse === false && characteristic.writeValueWithoutResponse) {
+      } else if (characteristic.writeValueWithoutResponse) {
         await characteristic.writeValueWithoutResponse(encodedData);
+      } else {
+        await characteristic.writeValue(encodedData);
       }
-      await characteristic.writeValue(encodedData);
     } catch (e) {
       this.#emit('error', e);
     }

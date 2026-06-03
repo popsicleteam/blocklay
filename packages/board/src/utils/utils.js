@@ -1,7 +1,11 @@
+import { createLogger } from '@blocklay/logger';
+
 import { extract } from '../lib/extract';
 
 import { Esp32Utils } from './esp32-utils';
 import { Rp2Utils } from './rp2-utils';
+
+const logger = createLogger('BoardUtils');
 
 const getBoardInfo = async (board) => {
   if (board) {
