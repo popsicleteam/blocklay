@@ -32,7 +32,7 @@ export class USBBoard extends MicroPythonBoard {
     const chunkSize = 256;
     for (let i = 0; i < cmd.length; i += chunkSize) {
       const data = cmd.slice(i, i + chunkSize);
-      await this.serial.write(data);
+      await this.write(data);
     }
     let out;
     if (expect) {

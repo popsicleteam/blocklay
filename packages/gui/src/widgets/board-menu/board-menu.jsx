@@ -28,8 +28,8 @@ export function BoardMenu({ placement, onlyConnect, onCloseMenu }) {
     board.value.removeEventListener('data', cacheData);
     board.value.removeEventListener('disconnect', disconnected);
     if (e) {
-      logger.error('Unexpected Disconnected Board');
       // [TODO] 连接意外断开的提示
+      logger.error('Unexpected Disconnected Board:', e);
     } else {
       logger.warn('Disconnected Board');
     }
@@ -53,12 +53,12 @@ export function BoardMenu({ placement, onlyConnect, onCloseMenu }) {
       logger.info(`Connected Board via ${type}:`, newUtils?.info);
     } catch (e) {
       if (e.name === 'NetworkError') {
-        logger.warn('Serial Port Busy:', e.message);
         // [TODO] 连接设备忙的提示
+        logger.warn('Serial Port Busy:', e);
         return;
       }
       if (e.name === 'NotFoundError') {
-        logger.warn('Not Found:', e.message);
+        logger.warn('Not Found:', e);
       } else {
         logger.error(e);
       }

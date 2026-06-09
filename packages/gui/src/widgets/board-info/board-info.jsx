@@ -1,5 +1,5 @@
 import { useCallback } from 'preact/hooks';
-import { useComputed, useSignal } from '@preact/signals';
+import { useComputed, useSignal, batch } from '@preact/signals';
 import { Text } from 'preact-i18n';
 import { cn } from 'tailwind-variants';
 
@@ -25,13 +25,17 @@ const fixMem = (size) => (size / 1024 / 1024).toFixed(2);
 export function BoardInfo() {
   const { utils: boardUtils } = useBoard();
 
-  const memory = useSignal(boardUtils.value?.memory);
+  const boardInfo = useSignal(boardUtils.value?.info);
+
+  const memory = useSignal(boardInfo.value?.memory);
 
   const features = useSignal(boardUtils.value?.features);
 
-  const boardName = useComputed(() => boardUtils.value?.info.machine.split('with'));
+  const loading = useComputed(() => !boardInfo.value?.platform);
 
-  const freq = useComputed(() => boardUtils.value?.info.freq / 1000000);
+  const boardNames = useComputed(() => boardInfo.value?.machine?.split('with'));
+
+  const freq = useComputed(() => boardInfo.value?.freq / 1000000);
 
   const total = useComputed(() => fixMem(memory.value?.total));
 
@@ -46,20 +50,19 @@ export function BoardInfo() {
   const refreshMemory = useCallback(async () => {
     if (!boardUtils.value) return;
     await boardUtils.value.readMemory();
-    memory.value = boardUtils.value.memory;
+    memory.value = boardUtils.value.info.memory;
   }, []);
 
   useEffect(async () => {
     if (!boardUtils.value) return;
-
-    if (!memory.value) {
-      await boardUtils.value.readMemory();
-      memory.value = boardUtils.value.memory;
-    }
-
-    if (!features.value) {
+    if (!boardInfo.value.platform) {
+      await boardUtils.value.readBoardInfo();
       await boardUtils.value.readFeatures();
-      features.value = boardUtils.value.features;
+      batch(() => {
+        boardInfo.value = boardUtils.value.info;
+        memory.value = boardUtils.value.info.memory;
+        features.value = boardUtils.value.features;
+      });
     }
   }, [boardUtils.value]);
 
@@ -75,23 +78,23 @@ export function BoardInfo() {
       )}
     >
       <div class="pb-2! bg-violet-800 dark:bg-violet-700">
-        <div class="text-xl font-bold text-white">{boardName.value[0]}</div>
-        <div class="text-xs">{boardName.value.slice(1)}</div>
+        <div class="text-xl font-bold text-white">{boardNames.value?.[0]}</div>
+        <div class="text-xs">{boardNames.value?.slice(1)}</div>
 
         <div class="pt-3 flex items-center text-xs gap-3 text-white">
           <span class="inline-flex items-center gap-1">
             <span class="size-3">
               <HistoryIcon />
             </span>
-            v{boardUtils.value?.info.release}
+            v{boardInfo.value?.release ?? '1.0.0'}
           </span>
 
-          {boardUtils.value?.info.mac && (
+          {boardInfo.value?.mac && (
             <span class="inline-flex items-center gap-1">
               <span class="size-4">
                 <WiFiIcon />
               </span>
-              {boardUtils.value.info.mac}
+              {boardInfo.value.mac}
             </span>
           )}
         </div>
@@ -100,7 +103,7 @@ export function BoardInfo() {
       <div class="relative">
         <div
           class={cn('flex flex-col @sm:flex-row gap-4', {
-            'blur-[2px]': !features.value,
+            'blur-[2px]': loading.value,
           })}
         >
           <div class="flex-1">
@@ -108,7 +111,7 @@ export function BoardInfo() {
               <span class="size-6">
                 <ChipIcon strokeWidth="2.5" />
               </span>
-              {boardUtils.value?.info.platform.toUpperCase()}
+              {boardInfo.value?.platform?.toUpperCase()}
             </div>
 
             <div class="my-2 flex items-center text-white">
@@ -184,7 +187,7 @@ export function BoardInfo() {
                 plural={capabilities.value}
                 fields={{ count: capabilities.value }}
               >
-                {capabilities > 1 ? `${capabilities} capabilities` : `${capabilities} capability`}
+                {capabilities.value > 1 ? `${capabilities} capabilities` : `${capabilities} capability`}
               </Text>
             </div>
 
@@ -209,7 +212,7 @@ export function BoardInfo() {
           </div>
         </div>
 
-        {!features.value && (
+        {loading.value && (
           <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center">
             <div class="size-8">
               <LoadingIcon />

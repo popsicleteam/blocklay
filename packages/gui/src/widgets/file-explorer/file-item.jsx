@@ -50,7 +50,7 @@ export const FileItem = ({ children, selected, busy, icon, file, indexed, onClic
           </div>
         </>
       )}
-      <div class="p-0.5 block">{file ? file.name : children}</div>
+      <div class="p-0.5 block text-nowrap">{file ? file.name : children}</div>
     </div>
   </li>
 );

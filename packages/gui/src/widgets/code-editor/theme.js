@@ -26,7 +26,6 @@ const baseTheme = EditorView.theme({
   },
   '.cm-gutters': {
     border: 'none',
-    background: 'none',
   },
   '.cm-gutterElement': {
     padding: '0 0.5rem',

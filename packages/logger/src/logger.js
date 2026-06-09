@@ -66,8 +66,8 @@ export class Logger {
         req.onerror = () => reject(req.error);
         tx.onerror = () => reject(tx.error);
       });
-    } catch (err) {
-      console.error('[IndexedDB] Failed to write log:', err);
+    } catch (e) {
+      console.error('[IndexedDB] Failed to write log:', e);
     }
   }
 

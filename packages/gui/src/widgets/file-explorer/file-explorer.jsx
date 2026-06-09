@@ -41,7 +41,7 @@ export function FileExplorer() {
     } else {
       loading.value = folder.path;
       try {
-        const unsortFiles = await boardUtils.value?.getFiles(folder.path);
+        const unsortFiles = await boardUtils.value?.getFolder(folder.path);
         folder.items = unsortFiles?.sort((a, b) => !a.dir - !b.dir);
         folder.dir = folder.items;
         logger.info('Loaded folder:', folder.path);
@@ -123,7 +123,7 @@ export function FileExplorer() {
 
   useSignalEffect(async () => {
     if (files.value) return;
-    const unsortFiles = await boardUtils.value?.getFiles();
+    const unsortFiles = await boardUtils.value?.getFolder();
     files.value = unsortFiles?.sort((a, b) => !a.dir - !b.dir);
   });
 

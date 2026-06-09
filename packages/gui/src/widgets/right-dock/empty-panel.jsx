@@ -6,8 +6,8 @@ import { useDocks } from '../../lib/docks';
 import { HotKeys } from '../../lib/hotkeys';
 import { Kbd } from '../../components/kbd/kbd';
 import { Button as BaseButton } from '../../components/button/button';
-import { BoardMenu } from '../board-button/board-menu';
-import { ConnectIcon } from '../board-button/board-icons';
+import { BoardMenu } from '../board-menu/board-menu';
+import { ConnectIcon } from '../board-menu/board-icons';
 import { OpenIcon } from '../menu-bar/menu-icons';
 
 const Button = ({ children, icon, onClick }) => (

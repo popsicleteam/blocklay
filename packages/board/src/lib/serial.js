@@ -1,3 +1,7 @@
+import { createLogger } from '@blocklay/logger';
+
+const logger = createLogger('Serial');
+
 export class Serial extends EventTarget {
   #port;
   #reader;
@@ -69,6 +73,7 @@ export class Serial extends EventTarget {
       await writer.releaseLock();
     } catch (e) {
       this.#emit('error', e);
+      logger.error('Write failed:', e);
     }
   }
 }

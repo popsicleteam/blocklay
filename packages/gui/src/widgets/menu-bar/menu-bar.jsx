@@ -5,7 +5,7 @@ import { Text } from 'preact-i18n';
 import { surface } from '../../theme/theme';
 import { Button } from '../../components/button/button';
 import { AboutDialog } from '../about-dialog/about-dialog';
-import { BoardButton } from '../board-button/board-button';
+import { BoardButton } from '../board-menu/board-button';
 
 import { MenuLabel } from './menu-label';
 import { FileMenu } from './file-menu';

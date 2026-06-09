@@ -30,16 +30,17 @@ export class BLEBoard extends MicroPythonBoard {
   }
 
   async writeAndReadUntil(cmd, expect, dataConsumer) {
-    const chunkSize = 256;
+    const chunkSize = 64;
     for (let i = 0; i < cmd.length; i += chunkSize) {
       const data = cmd.slice(i, i + chunkSize);
-      await this.serial.write(data);
+      await sleep(5);
+      await this.write(data);
     }
     let out;
     if (expect) {
       out = await this.readUntil(expect, dataConsumer);
     }
-    await sleep(10);
+    await sleep(20);
     return out;
   }
 

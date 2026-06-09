@@ -3,12 +3,12 @@ import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { tags } from '@lezer/highlight';
 
 // ----- UI 颜色 (来自 Zed One Dark) -----
-const background = '#282c33'; // editor.background
+const background = '#1e2939'; // editor.background
 const foreground = '#acb2be'; // editor.foreground
 const currentLine = '#2f343ebf'; // editor.active_line.background (#2f343ebf)
 const selection = '#74ade84d'; // players[0].selection (半透明)
 const cursor = '#74ade8'; // players[0].cursor
-const gutterBackground = '#282c33'; // editor.gutter.background
+const gutterBackground = '#1e2939'; // editor.gutter.background
 const gutterForeground = '#4e5a5f'; // editor.line_number
 const activeLineGutterForeground = '#d0d4da'; // editor.active_line_number
 const tooltipBackground = '#2f343e'; // 近似 elevated_surface.background / panel.background
@@ -67,7 +67,7 @@ const theme = EditorView.theme(
   {
     '&': {
       color: foreground,
-      // backgroundColor: background,
+      backgroundColor: background,
     },
     '.cm-content': { caretColor: cursor },
     '.cm-cursor, .cm-dropCursor': {
@@ -94,7 +94,6 @@ const theme = EditorView.theme(
     '.cm-gutters': {
       backgroundColor: gutterBackground,
       color: gutterForeground,
-      border: 'none',
     },
     '.cm-activeLineGutter': {
       backgroundColor: currentLine,

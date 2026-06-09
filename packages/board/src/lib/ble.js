@@ -1,6 +1,11 @@
+import { createLogger } from '@blocklay/logger';
+
+const logger = createLogger('BLE');
+
 export class BLE extends EventTarget {
   #server;
   #device;
+  #manualDisconnect = false;
   #encoder = new TextEncoder();
 
   constructor(server) {
@@ -30,10 +35,16 @@ export class BLE extends EventTarget {
 
   async open() {
     await this.#server.connect();
+    this.#manualDisconnect = false;
 
     const disconnectedServer = (e) => {
       this.#device.removeEventListener('gattserverdisconnected', disconnectedServer);
-      this.#emit('disconnect', e);
+      if (this.#manualDisconnect) {
+        this.#emit('disconnect');
+      } else {
+        this.#emit('disconnect', e);
+      }
+      this.#manualDisconnect = false;
     };
     this.#device.addEventListener('gattserverdisconnected', disconnectedServer);
 
@@ -41,6 +52,7 @@ export class BLE extends EventTarget {
   }
 
   close() {
+    this.#manualDisconnect = true;
     this.#server.disconnect();
   }
 
@@ -63,6 +75,7 @@ export class BLE extends EventTarget {
       await characteristic.startNotifications();
     } catch (e) {
       this.#emit('error', e);
+      logger.error('Notifications not started:', e);
     }
   }
 
@@ -76,6 +89,7 @@ export class BLE extends EventTarget {
       return message;
     } catch (e) {
       this.#emit('error', e);
+      logger.error('Read failed:', e);
     }
   }
 
@@ -93,6 +107,7 @@ export class BLE extends EventTarget {
       }
     } catch (e) {
       this.#emit('error', e);
+      logger.error('Write failed:', e);
     }
   }
 }
