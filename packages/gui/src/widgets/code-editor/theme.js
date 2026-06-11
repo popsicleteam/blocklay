@@ -1,8 +1,8 @@
 import { EditorView } from '@codemirror/view';
 import { Compartment } from '@codemirror/state';
 
-export { lightTheme } from './light-theme';
-export { darkTheme } from './dark-theme';
+export { lightTheme } from './theme-light';
+export { darkTheme } from './theme-dark';
 
 // 主题切换
 export const themeCompartment = new Compartment();
@@ -30,6 +30,15 @@ const baseTheme = EditorView.theme({
   '.cm-gutterElement': {
     padding: '0 0.5rem',
     lineHeight: '1.75',
+  },
+  '.cm-foldGutter .cm-gutterElement div': {
+    visibility: 'hidden',
+  },
+  '.cm-foldGutter:hover .cm-gutterElement div': {
+    visibility: 'visible',
+  },
+  '.cm-activeLineGutter.cm-gutterElement div': {
+    visibility: 'visible',
   },
   '.cm-lineNumbers': {
     minWidth: '4rem',

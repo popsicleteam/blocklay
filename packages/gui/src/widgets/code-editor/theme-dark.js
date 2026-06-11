@@ -5,14 +5,15 @@ import { tags } from '@lezer/highlight';
 // ----- UI 颜色 (来自 Zed One Dark) -----
 const background = '#1e2939'; // editor.background
 const foreground = '#acb2be'; // editor.foreground
-const currentLine = '#2f343ebf'; // editor.active_line.background (#2f343ebf)
+const currentLine = '#2f343e8f'; // editor.active_line.background (#2f343ebf)
 const selection = '#74ade84d'; // players[0].selection (半透明)
 const cursor = '#74ade8'; // players[0].cursor
 const gutterBackground = '#1e2939'; // editor.gutter.background
 const gutterForeground = '#4e5a5f'; // editor.line_number
 const activeLineGutterForeground = '#d0d4da'; // editor.active_line_number
-const tooltipBackground = '#2f343e'; // 近似 elevated_surface.background / panel.background
-const tooltipBorder = '#464b57'; // border
+const tooltipBackground = 'var(--color-gray-900)';
+const tooltipBorder = 'var(--color-gray-700)';
+const buttonBackground = 'var(--color-gray-700)';
 
 // ----- 语法颜色 (来自 Zed One Dark syntax) -----
 const syntax = {
@@ -104,6 +105,12 @@ const theme = EditorView.theme(
       border: 'none',
       color: syntax.comment,
     },
+    '.cm-foldGutter .cm-gutterElement:hover div': {
+      backgroundColor: buttonBackground,
+    },
+    '.cm-foldGutter:hover .cm-gutterElement div': {
+      color: activeLineGutterForeground,
+    },
     '.cm-tooltip': {
       border: `1px solid ${tooltipBorder}`,
       backgroundColor: tooltipBackground,
@@ -118,7 +125,7 @@ const theme = EditorView.theme(
     },
     '.cm-tooltip-autocomplete': {
       '& > ul > li[aria-selected]': {
-        backgroundColor: currentLine,
+        backgroundColor: selection,
         color: syntax.primary,
       },
     },

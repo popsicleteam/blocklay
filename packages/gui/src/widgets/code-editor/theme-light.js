@@ -3,16 +3,17 @@ import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { tags } from '@lezer/highlight';
 
 // ----- UI 颜色 (来自 Zed One Light) -----
-const background = '#fff'; // editor.background
+const background = 'var(--color-white)';
 const foreground = '#242529'; // editor.foreground
-const currentLine = '#ebebecbf'; // editor.active_line.background (#ebebecbf)
+const currentLine = '#ebebec8f'; // editor.active_line.background (#ebebecbf)
 const selection = '#5c78e24d'; // players[0].selection (半透明)
 const cursor = '#5c78e2'; // players[0].cursor
-const gutterBackground = '#fff'; // editor.gutter.background
+const gutterBackground = 'var(--color-white)';
 const gutterForeground = '#b4b4bb'; // editor.line_number
 const activeLineGutterForeground = '#44454b'; // editor.active_line_number
-const tooltipBackground = '#ebebec'; // elevated_surface.background / panel.background
-const tooltipBorder = '#c9c9ca'; // border
+const tooltipBackground = 'var(--color-gray-100)';
+const tooltipBorder = 'var(--color-gray-200)';
+const buttonBackground = 'var(--color-gray-200)';
 
 // ----- 语法颜色 (来自 Zed One Light syntax) -----
 const syntax = {
@@ -105,10 +106,18 @@ const theme = EditorView.theme(
       border: 'none',
       color: syntax.comment,
     },
+    '.cm-foldGutter .cm-gutterElement:hover div': {
+      backgroundColor: buttonBackground,
+    },
+    '.cm-foldGutter:hover .cm-gutterElement div': {
+      color: activeLineGutterForeground,
+    },
     '.cm-tooltip': {
       border: `1px solid ${tooltipBorder}`,
       backgroundColor: tooltipBackground,
       boxShadow: '0 2px 5px rgba(0,0,0,0.05)',
+      borderRadius: '6px',
+      overflow: 'clip',
     },
     '.cm-tooltip .cm-tooltip-arrow:before': {
       borderTopColor: 'transparent',
@@ -119,8 +128,11 @@ const theme = EditorView.theme(
       borderBottomColor: tooltipBackground,
     },
     '.cm-tooltip-autocomplete': {
+      '& > ul > li': {
+        lineHeight: '1.5 !important',
+      },
       '& > ul > li[aria-selected]': {
-        backgroundColor: currentLine,
+        backgroundColor: selection,
         color: syntax.primary,
       },
     },

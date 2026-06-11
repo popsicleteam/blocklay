@@ -16,8 +16,12 @@ export const codeLanguage = (name) =>
   !name ? [] : name.endsWith('.json') ? languageJSON : name.endsWith('.py') ? languagePython : [];
 
 // CodeMirror 内容改变事件监听
+let timer; // 防抖
 export const changeListener = (callback) =>
   EditorView.updateListener.of((update) => {
     if (!update.docChanged) return;
-    callback(update.state.doc.toString());
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      callback(update.state.doc.toString());
+    }, 100);
   });
