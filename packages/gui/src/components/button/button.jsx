@@ -1,3 +1,5 @@
+import { cn } from 'tailwind-variants';
+
 import { button } from '../../theme/button';
 
 export const Button = ({
@@ -30,7 +32,7 @@ export const Button = ({
                 : ghost
                   ? 'ghost'
                   : undefined,
-        class: className,
+        class: cn({ 'rounded-full': icon && rounded }, className),
       })}
       {...props}
     >

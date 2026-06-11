@@ -7,8 +7,8 @@ import { HotKeys } from '../../lib/hotkeys';
 import { Kbd } from '../../components/kbd/kbd';
 import { Button as BaseButton } from '../../components/button/button';
 import { BoardMenu } from '../board-menu/board-menu';
-import { ConnectIcon } from '../board-menu/board-icons';
-import { OpenIcon } from '../menu-bar/menu-icons';
+import { OpenIcon } from '../file-menu/file-icons';
+import { ConnectIcon } from '../menu-bar/menu-icons';
 
 const Button = ({ children, icon, onClick }) => (
   <BaseButton

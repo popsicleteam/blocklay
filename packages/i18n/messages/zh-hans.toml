@@ -1,5 +1,9 @@
 language = "简体中文"
 
+[menubar]
+nameInput = "输入项目名称"
+connect = "连接"
+
 [menu.file]
 title = "项目"
 new = "新建"
@@ -18,6 +22,9 @@ copy = "拷贝"
 paste = "粘贴"
 delete = "删除"
 
+[menu.help]
+title = "帮助"
+
 [menu.user]
 signUp = "注册"
 signIn = "登陆"
@@ -26,7 +33,6 @@ about = "关于…"
 settings = "设置"
 
 [menu.board]
-connect = "连接"
 connectBLE = "连接 BLE 主板"
 connectUSB = "连接 USB 主板"
 disconnect = "断开连接"

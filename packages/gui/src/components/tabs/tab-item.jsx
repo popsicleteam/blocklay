@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'preact/hooks';
 
 import { surface, button } from '../../theme/theme';
-import { CloseIcon } from '../../components/input/input-icons';
+import { CloseIcon } from '../../components/input/input';
 
 export const TabItem = ({ children, selected, dot, onClick, onClose }) => {
   const itemRef = useRef(null);

@@ -3,7 +3,7 @@ import { Text } from 'preact-i18n';
 import { HotKeys } from '../../lib/hotkeys';
 import { Menu, MenuItem, MenuLine } from '../../components/menu/menu';
 
-import { NewIcon, OpenIcon, RemoteIcon, SaveIcon, ExportIcon } from './menu-icons';
+import { NewIcon, OpenIcon, RemoteIcon, SaveIcon, ExportIcon } from '../file-menu/file-icons';
 
 export function FileMenu() {
   return (

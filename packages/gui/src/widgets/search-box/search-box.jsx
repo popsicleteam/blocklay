@@ -1,6 +1,6 @@
 import { surface } from '../../theme/theme';
 import { Button } from '../../components/button/button';
-import { CloseIcon } from '../../components/input/input-icons';
+import { CloseIcon } from '../../components/input/input';
 
 export function SearchBox({ onChange, onClose }) {
   return (

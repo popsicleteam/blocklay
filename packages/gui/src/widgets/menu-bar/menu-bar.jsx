@@ -5,13 +5,14 @@ import { Text } from 'preact-i18n';
 import { surface } from '../../theme/theme';
 import { Button } from '../../components/button/button';
 import { AboutDialog } from '../about-dialog/about-dialog';
-import { BoardButton } from '../board-menu/board-button';
+import { FileMenu } from '../file-menu/file-menu';
+import { EditMenu } from '../edit-menu/edit-menu';
+import { UserMenu } from '../user-menu/user-menu';
+import { ThemeSwitcher } from '../theme-switcher/theme-switcher';
 
 import { MenuLabel } from './menu-label';
-import { FileMenu } from './file-menu';
-import { EditMenu } from './edit-menu';
-import { UserMenu } from './user-menu';
-import { ThemeSwitcher } from './theme-switcher';
+import { NameInput } from './name-input';
+import { BoardButton } from './board-button';
 import { SettingIcon } from './menu-icons';
 
 const BarItemGroup = ({ children }) => <div class="items-center inline-grid grid-flow-col gap-2 mx-2">{children}</div>;
@@ -68,6 +69,8 @@ export function MenuBar() {
         </MenuLabel>
 
         <Vr />
+
+        <NameInput />
 
         <BoardButton
           selectedMenu={isSelected('board')}
