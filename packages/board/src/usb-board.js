@@ -17,7 +17,7 @@ export class USBBoard extends MicroPythonBoard {
 
     this.serial = new Serial(port);
     await this.serial.open({
-      baudRate: 115200,
+      baudRate: 115200 * 4,
       ...options,
     });
   }
@@ -29,9 +29,10 @@ export class USBBoard extends MicroPythonBoard {
   }
 
   async writeAndReadUntil(cmd, expect, dataConsumer) {
-    const chunkSize = 256;
+    const chunkSize = 512;
     for (let i = 0; i < cmd.length; i += chunkSize) {
       const data = cmd.slice(i, i + chunkSize);
+      await sleep(5);
       await this.write(data);
     }
     let out;
@@ -59,9 +60,9 @@ export class USBBoard extends MicroPythonBoard {
       out += await this.enterRawRepl();
       out += await this.execRaw(`f=open('${dest}','wb')\nw=f.write`);
 
-      const chunkSize = 60;
+      const chunkSize = 120;
       for (let i = 0; i < contentUint8.length; i += chunkSize) {
-        const slice = Uint8Array.from(contentBuffer.subarray(i, i + chunkSize));
+        const slice = Uint8Array.from(contentUint8.subarray(i, i + chunkSize));
         out += await this.execRaw(`w(bytes([${slice}]))`);
         dataConsumer?.(parseInt((i / contentUint8.length) * 100) + '%');
       }

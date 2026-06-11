@@ -33,7 +33,7 @@ export class BLEBoard extends MicroPythonBoard {
     const chunkSize = 64;
     for (let i = 0; i < cmd.length; i += chunkSize) {
       const data = cmd.slice(i, i + chunkSize);
-      await sleep(5);
+      await sleep(10);
       await this.write(data);
     }
     let out;
@@ -63,7 +63,7 @@ export class BLEBoard extends MicroPythonBoard {
 
       const chunkSize = 60;
       for (let i = 0; i < contentUint8.length; i += chunkSize) {
-        const slice = Uint8Array.from(contentBuffer.subarray(i, i + chunkSize));
+        const slice = Uint8Array.from(contentUint8.subarray(i, i + chunkSize));
         out += await this.execRaw(`w(bytes([${slice}]))`);
         dataConsumer?.(parseInt((i / contentUint8.length) * 100) + '%');
       }
