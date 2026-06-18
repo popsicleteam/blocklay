@@ -1,7 +1,8 @@
 import { Text } from 'preact-i18n';
 
+import { HotKeys, useHotKeysEffect } from '../../hooks/hotkeys';
 import { surface, button } from '../../theme/theme';
-import { HotKeys, useHotKeysEffect } from '../../lib/hotkeys';
+
 import { Portal } from '../portal/portal';
 
 export const Dialog = ({ children, footer, onClose, onFinish, onSubmit }) => {

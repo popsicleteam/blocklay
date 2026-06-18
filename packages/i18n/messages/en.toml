@@ -49,6 +49,13 @@ cancel = "Cancel"
 
 [board]
 waitforConnect = "Waiting for board connection..."
+diffWarn = "Local project differs from board project"
+syncLocal = "Sync local project to the board"
+syncBoard = "Sync project from board to local"
+syncing = "Syncing..."
+syncSuccess = "Sync successful"
+syncFailed = "Sync failed"
+syncRetry = "Retry"
 
 [panel.empty]
 label = "Open a project or connect a board to use {{panel}}"

@@ -1,6 +1,6 @@
 import { cn } from 'tailwind-variants';
 
-import { is } from '../../lib/is';
+import { is } from '../../utils/is';
 
 import { CmdIcon, OptionIcon, ShiftIcon, CtrlIcon, BackspaceIcon, EnterIcon, EscapeIcon } from './kbd-icons';
 

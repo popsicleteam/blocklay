@@ -1,6 +1,6 @@
 import { cn } from 'tailwind-variants';
 
-import { button } from '../../theme/button';
+import { button } from '../../theme/theme';
 
 export const Button = ({
   class: className,

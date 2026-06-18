@@ -2,6 +2,7 @@ import { useRef, useCallback } from 'preact/hooks';
 import { useSignal } from '@preact/signals';
 
 import { bg } from '../../theme/theme';
+
 import { Button } from '../button/button';
 
 export const CloseIcon = () => (
@@ -22,6 +23,7 @@ export function Input({
   class: className,
   value: initialValue = '',
   type,
+  disabled,
   placeholder,
   icon,
   onBlur,
@@ -91,6 +93,7 @@ export function Input({
           'h-7 px-1 inline-flex items-center flex-nowrap rounded-sm',
           'border border-gray-300 dark:border-gray-600',
           'aria-selected:outline outline-violet-600 dark:outline-violet-500',
+          disabled ? 'opacity-50 pointer-events-none' : '',
           className,
         ],
       })}
@@ -110,9 +113,10 @@ export function Input({
       <input
         ref={inputRef}
         class="w-0 px-1 flex-1 outline-0 text-ellipsis placeholder-gray-300 dark:placeholder-gray-600"
-        value={buffer.value}
         type={type}
+        disabled={disabled}
         placeholder={placeholder}
+        value={buffer.value}
         onBlur={blur}
         onFocus={focus}
         onKeyUp={update}

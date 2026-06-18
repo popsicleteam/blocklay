@@ -1,4 +1,4 @@
-import { surface } from '../../theme/surface';
+import { surface } from '../../theme/theme';
 
 export { TabItem } from './tab-item';
 

@@ -1,7 +1,8 @@
 import { useCallback } from 'preact/hooks';
 import { cn } from 'tailwind-variants';
 
-import { surface } from '../../theme/surface';
+import { surface } from '../../theme/theme';
+
 import { Portal } from '../portal/portal';
 
 export { MenuItem, MenuLine } from './menu-item';

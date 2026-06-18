@@ -3,8 +3,8 @@ import { useEffect } from 'preact/hooks';
 
 import { LocaleProvider } from '@blocklay/i18n';
 
-import { playErrorSound } from '../../lib/sound';
-import { sleep } from '../../lib/sleep';
+import { sleep } from '../../utils/sleep';
+import { playErrorSound } from '../../utils/sound';
 
 const PortalContent = ({ children, x, y, z, offset }) => (
   <LocaleProvider>

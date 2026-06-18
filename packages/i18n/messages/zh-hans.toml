@@ -49,6 +49,13 @@ cancel = "取消"
 
 [board]
 waitforConnect = "正在等待连接主板…"
+diffWarn = "本地项目与主板项目不同"
+syncLocal = "将本地项目同步到主板"
+syncBoard = "从主板同步项目到本地"
+syncing = "正在同步…"
+syncSuccess = "同步成功"
+syncFailed = "同步失败"
+syncRetry = "重试"
 
 [panel.empty]
 label = "使用{{panel}}之前，请先打开项目或者连接主板"
