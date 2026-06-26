@@ -13,7 +13,7 @@ export function NameInput() {
 
   return (
     <Input
-      class="w-40 mr-2"
+      class="w-48 mr-2"
       type="text"
       disabled={!metadata.value}
       placeholder={nameInput}

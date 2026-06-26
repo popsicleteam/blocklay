@@ -193,7 +193,11 @@ export function CodeEditor({ hidden }) {
             <TabItem
               key={tab.info.path}
               selected={tab.info.path === info.value?.path}
-              dot={tab.info.path === info.value?.path ? content.value !== original.value : tab.content !== tab.original}
+              dot={
+                tab.info.path === info.value?.path
+                  ? content.value && content.value !== original.value
+                  : tab.content && tab.content !== tab.original
+              }
               onClick={() => openFile(tab.info)}
               onClose={() => closeFile(tab.info)}
             >
