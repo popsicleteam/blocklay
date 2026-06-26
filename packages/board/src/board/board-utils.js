@@ -2,6 +2,7 @@ import { createLogger } from '@blocklay/logger';
 
 import { extract } from '../utils/extract';
 
+import { PortUtils } from '../board/port-utils';
 import { Esp32Utils } from '../ports/esp32-utils';
 import { Rp2Utils } from '../ports/rp2-utils';
 
@@ -51,4 +52,6 @@ export const getBoardUtils = async (board) => {
   if (info.sysname === 'rp2') {
     return new Rp2Utils(board, info);
   }
+
+  return new PortUtils(board, info);
 };

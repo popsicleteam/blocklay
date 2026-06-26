@@ -27,6 +27,11 @@ export class PortUtils {
     };
   }
 
+  // 需要被覆盖
+  readFeatures() {
+    return Promise.resolve();
+  }
+
   async execRepl(command) {
     await this.#board.stop();
     await this.#board.enterRawRepl();
@@ -39,7 +44,10 @@ export class PortUtils {
   async readMemory() {
     let command = '';
     command += `import os\n`;
-    command += `s=os.statvfs("/")\n`;
+    command += `try:\n`;
+    command += ` s=os.statvfs("/")\n`;
+    command += `except:\n`;
+    command += ` s=[0]*4\n`;
     command += `print('{"total":%s,"free":%s}'%(s[0]*s[2],s[0]*s[3]))\n`;
     command += `del s\n`;
 
@@ -54,15 +62,18 @@ export class PortUtils {
 
   async readBoardInfo() {
     let command = '';
-    command += `import sys,os,machine,binascii\n`;
+    command += `import sys,os,machine\n`;
     command += `try:\n`;
-    command += ` import network\n`;
+    command += ` import network,binascii\n`;
     command += ` w=network.WLAN()\n`;
     command += ` w.active(True)\n`;
     command += ` m='"'+binascii.hexlify(w.config("mac"),":").decode()+'"'\n`;
     command += `except:\n`;
     command += ` m="false"\n`;
-    command += `s=os.statvfs("/")\n`;
+    command += `try:\n`;
+    command += ` s=os.statvfs("/")\n`;
+    command += `except:\n`;
+    command += ` s=[0]*4\n`;
     command += `i='"release":"%s","version":"%s"'%os.uname()[2:-1]\n`;
     command += `i+=',"platform":"%s","freq":%s,"mac":%s'%(sys.platform,machine.freq(),m)\n`;
     command += `i+=',"memory":{"total":%s,"free":%s}'%(s[0]*s[2],s[0]*s[3])\n`;
