@@ -84,3 +84,6 @@ terminal = "Terminal Panel"
 propertySheet = "Properties Panel"
 fileExplorer = "File Explorer Panel"
 boardInfo = "Board Panel"
+
+[placeholders]
+search = "Search..."

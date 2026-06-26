@@ -1,25 +1,62 @@
+import { useText, Text } from 'preact-i18n';
+
 import { surface } from '../../theme/theme';
 
-import { Button } from '../../components/button/button';
-import { CloseIcon } from '../../components/input/input';
+import { Input, CloseIcon } from '../../components/input/input';
+import { Button as BaseButton } from '../../components/button/button';
+
+import { ReplaceIcon, PrevIcon, NextIcon } from './search-icons';
+
+const Button = ({ children, ...rest }) => (
+  <BaseButton
+    small
+    icon
+    ghost
+    class="size-5 p-0.5"
+    {...rest}
+  >
+    {children}
+  </BaseButton>
+);
+
+const Vr = () => <span class="w-1 h-5 mr-1 border-r border-gray-200 dark:border-gray-700"></span>;
 
 export function SearchBox({ onChange, onClose }) {
+  const { placeholder } = useText({
+    placeholder: <Text id="placeholders.search">Search...</Text>,
+  });
+
+  console.log(placeholder);
+
   return (
     <header
       class={surface({
         border: 'b',
-        class: 'w-full h-11 z-30 flex justify-between items-center bg-white dark:bg-gray-800',
+        class: 'w-full h-11 z-30 px-2 flex justify-between items-center bg-white dark:bg-gray-800',
       })}
     >
-      <div></div>
+      <div class="flex-1 flex items-center gap-1 mr-14">
+        <Input
+          class="flex-1"
+          placeholder={placeholder}
+        />
 
-      <Button
-        small
-        icon
-        ghost
-        class="mr-2"
-        onClick={onClose}
-      >
+        <Button>
+          <ReplaceIcon />
+        </Button>
+
+        <Vr />
+
+        <Button>
+          <PrevIcon />
+        </Button>
+
+        <Button>
+          <NextIcon />
+        </Button>
+      </div>
+
+      <Button onClick={onClose}>
         <CloseIcon />
       </Button>
     </header>

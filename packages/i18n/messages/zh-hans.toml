@@ -84,3 +84,6 @@ terminal = "终端面板"
 propertySheet = "属性面板"
 fileExplorer = "文件面板"
 boardInfo = "主板面板"
+
+[placeholders]
+search = "搜索…"
