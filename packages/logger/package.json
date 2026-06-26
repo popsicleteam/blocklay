@@ -1,9 +1,0 @@
-{
-  "name": "@blocklay/logger",
-  "version": "0.1.0",
-  "license": "MIT",
-  "author": "Yeqin Gong",
-  "exports": {
-    ".": "./src/main.js"
-  }
-}
