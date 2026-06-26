@@ -1,0 +1,18 @@
+{
+  "name": "@blocklay/blocks",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Yeqin Gong",
+  "exports": {
+    ".": "./src/main.js"
+  },
+  "scripts": {
+    "playground": "bun ./playground/**/*.html"
+  },
+  "dependencies": {
+    "@blocklay/i18n": "workspace:*",
+    "@preact/signals": "catalog:",
+    "preact-i18n": "catalog:",
+    "two.js": "catalog:"
+  }
+}

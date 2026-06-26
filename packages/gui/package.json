@@ -1,0 +1,33 @@
+{
+  "name": "@blocklay/gui",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Yeqin Gong",
+  "dependencies": {
+    "@blocklay/blocks": "workspace:",
+    "@blocklay/board": "workspace:",
+    "@blocklay/i18n": "workspace:",
+    "@blocklay/logger": "workspace:",
+    "@codemirror/autocomplete": "^6.20.2",
+    "@codemirror/commands": "^6.10.3",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.12.3",
+    "@codemirror/search": "^6.7.0",
+    "@codemirror/state": "^6.6.0",
+    "@codemirror/view": "^6.43.0",
+    "@lezer/highlight": "^1.2.3",
+    "@preact/signals": "catalog:",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-webgl": "^0.19.0",
+    "@xterm/xterm": "^6.0.0",
+    "hotkeys-js": "^4.0.4",
+    "nanoid": "^5.1.11",
+    "preact": "catalog:",
+    "preact-i18n": "catalog:",
+    "tailwind-merge": "catalog:",
+    "tailwind-variants": "catalog:",
+    "tailwindcss": "^4.3.0",
+    "two.js": "catalog:"
+  }
+}

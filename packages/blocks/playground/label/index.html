@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>Two.js 文本框</title>
+    <link
+      href="../style.css"
+      rel="stylesheet"
+    />
+    <script
+      src="./main.js"
+      type="module"
+    ></script>
+  </head>
+  <body>
+    <div id="two-container"></div>
+
+    <div
+      class="control-panel collapsed"
+      id="controlPanel"
+    >
+      <div class="panel-header">
+        <div class="panel-title">📝 输入框属性调节 <span>实时</span></div>
+        <div class="toggle-icon">▼</div>
+      </div>
+      <div class="panel-content">
+        <div class="section-title">🎨 基础样式</div>
+        <div class="ctrl-group">
+          <label>🔘 显示背景</label
+          ><input
+            type="checkbox"
+            id="displayBackground"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📦 背景色</label
+          ><input
+            type="color"
+            id="fillColor"
+            value="#1e293b"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🖌️ 边框色</label
+          ><input
+            type="color"
+            id="strokeColor"
+            value="#475569"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📏 边框粗细</label
+          ><input
+            type="number"
+            id="strokeWidth"
+            value="1"
+            step="0.5"
+            min="0"
+            max="6"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🔤 文字</label
+          ><input
+            type="text"
+            id="content"
+            value="Title"
+            step="1"
+            min="12"
+            max="36"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>✏️ 文字颜色</label
+          ><input
+            type="color"
+            id="textColor"
+            value="#f1f5f9"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🔤 文字大小</label
+          ><input
+            type="number"
+            id="fontSize"
+            value="18"
+            step="1"
+            min="12"
+            max="36"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📝 字体</label
+          ><select id="fontFamily">
+            <option value="Inter, system-ui, sans-serif">Inter (默认)</option>
+            <option value="'Segoe UI', system-ui">Segoe UI</option>
+            <option value="monospace">Monospace</option>
+            <option value="Arial, sans-serif">Arial</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label>↔️ 文字对齐</label
+          ><select id="textAlign">
+            <option value="left">左对齐</option>
+            <option value="center">居中</option>
+            <option value="right">右对齐</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label>📏 宽度</label
+          ><input
+            type="number"
+            id="width"
+            value="280"
+            step="5"
+            min="160"
+            max="450"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📏 高度</label
+          ><input
+            type="number"
+            id="height"
+            value="52"
+            step="4"
+            min="40"
+            max="90"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🔘 圆角</label
+          ><input
+            type="number"
+            id="radius"
+            value="26"
+            step="2"
+            min="8"
+            max="50"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📏 内边距(px)</label
+          ><input
+            type="number"
+            id="padding"
+            value="12"
+            step="1"
+            min="4"
+            max="40"
+          />
+        </div>
+
+        <hr />
+        <div style="font-size: 10px; text-align: center; margin-top: 8px; opacity: 0.6">
+          ✔️ 失焦后画布文本自动截断，超出宽度隐藏并显示...<br />
+          ✔️ 支持左/中/右文字对齐，真正实现文本排列<br />
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

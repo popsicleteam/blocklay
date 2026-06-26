@@ -1,0 +1,86 @@
+language = "简体中文"
+
+[menubar]
+nameInput = "输入项目名称"
+connect = "连接"
+
+[menu.file]
+title = "项目"
+new = "新建"
+open = "打开…"
+openRemote = "打开远程项目…"
+save = "保存"
+saveAs = "保存为…"
+export = "导出积木为…"
+
+[menu.edit]
+title = "编辑"
+undo = "撤销"
+redo = "重做"
+cut = "剪切"
+copy = "拷贝"
+paste = "粘贴"
+delete = "删除"
+
+[menu.help]
+title = "帮助"
+
+[menu.user]
+signUp = "注册"
+signIn = "登陆"
+signOut = "退出"
+about = "关于…"
+settings = "设置"
+
+[menu.board]
+connectBLE = "连接 BLE 主板"
+connectUSB = "连接 USB 主板"
+disconnect = "断开连接"
+run = "运行"
+stop = "停止"
+reset = "重启"
+firmware = "升级主板固件…"
+
+[dialog.button]
+ok = "好"
+save = "保存"
+close = "关闭"
+cancel = "取消"
+
+[board]
+waitforConnect = "正在等待连接主板…"
+diffWarn = "本地项目与主板项目不同"
+syncLocal = "将本地项目同步到主板"
+syncBoard = "从主板同步项目到本地"
+syncing = "正在同步…"
+syncSuccess = "同步成功"
+syncFailed = "同步失败"
+syncRetry = "重试"
+
+[panel.empty]
+label = "使用{{panel}}之前，请先打开项目或者连接主板"
+or = "或者"
+open = "打开项目"
+connect = "连接主板"
+
+[panel.board]
+core = "核芯"
+features = "特性"
+capabilities = "{{count}} 项功能"
+frequency = "CPU 频率：{{freq}} MHz"
+used = "已用：{{mem}} MB"
+free = "剩余：{{mem}} MB"
+total = "Flash 容量：{{mem}} MB"
+
+[tips]
+closeLeftDock = "关闭左侧面板"
+closeRightDock = "关闭右侧面板"
+closeBottomDock = "关闭底部面板"
+toolbox = "积木面板"
+extensions = "扩展面板"
+agent = "AI 代理面板"
+dataGraph = "数据图面板"
+terminal = "终端面板"
+propertySheet = "属性面板"
+fileExplorer = "文件面板"
+boardInfo = "主板面板"

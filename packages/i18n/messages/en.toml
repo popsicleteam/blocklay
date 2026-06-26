@@ -1,0 +1,86 @@
+language = "English"
+
+[menubar]
+nameInput = "Enter project name"
+connect = "Connect"
+
+[menu.file]
+title = "File"
+new = "New"
+open = "Open..."
+openRemote = "Open Remote..."
+save = "Save"
+saveAs = "Save As..."
+export = "Export Blocks As..."
+
+[menu.edit]
+title = "Edit"
+undo = "Undo"
+redo = "Redo"
+cut = "Cut"
+copy = "Copy"
+paste = "Paste"
+delete = "Delete"
+
+[menu.help]
+title = "Help"
+
+[menu.user]
+signUp = "Sign Up"
+signIn = "Sign In"
+signOut = "Sign Out"
+about = "About..."
+settings = "Settings"
+
+[menu.board]
+connectBLE = "Connect via BLE"
+connectUSB = "Connect via USB"
+disconnect = "Disconnect"
+run = "Run"
+stop = "Stop"
+reset = "Reset"
+firmware = "Update Firmware on Board..."
+
+[dialog.button]
+ok = "OK"
+save = "Save"
+close = "Close"
+cancel = "Cancel"
+
+[board]
+waitforConnect = "Waiting for board connection..."
+diffWarn = "Local project differs from board project"
+syncLocal = "Sync local project to the board"
+syncBoard = "Sync project from board to local"
+syncing = "Syncing..."
+syncSuccess = "Sync successful"
+syncFailed = "Sync failed"
+syncRetry = "Retry"
+
+[panel.empty]
+label = "Open a project or connect a board to use {{panel}}"
+or = "or"
+open = "Open Project"
+connect = "Connect Board"
+
+[panel.board]
+core = "Core"
+features = "Features"
+capabilities = ["{{count}} capabilities", "{{count}} capability"]
+frequency = "CPU: {{freq}} MHz"
+used = "Used: {{mem}} MB"
+free = "Free: {{mem}} MB"
+total = "Flash: {{mem}} MB"
+
+[tips]
+closeLeftDock = "Close Left Dock"
+closeRightDock = "Close Right Dock"
+closeBottomDock = "Close Bottom Dock"
+toolbox = "Blocks Panel"
+extensions = "Extensions Panel"
+agent = "Agent Panel"
+dataGraph = "Data Graph Panel"
+terminal = "Terminal Panel"
+propertySheet = "Properties Panel"
+fileExplorer = "File Explorer Panel"
+boardInfo = "Board Panel"

@@ -1,0 +1,33 @@
+{
+  "name": "blocklay",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Yeqin Gong",
+  "workspaces": {
+    "packages": [
+      "packages/*"
+    ],
+    "catalog": {
+      "@preact/signals": "latest",
+      "preact": "latest",
+      "preact-i18n": "preactx",
+      "tailwind-merge": "latest",
+      "tailwind-variants": "latest",
+      "two.js": "latest"
+    }
+  },
+  "scripts": {
+    "_build": "rm -rf dist && bun bundler/build.js",
+    "dev": "bun packages/gui/src/index.html --hot",
+    "make": "NODE_ENV=production bun _build && NODE_ENV=production electrobun build --env=canary",
+    "start": "bun _build && electrobun dev"
+  },
+  "dependencies": {
+    "electrobun": "^1.18.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "^4.3.0",
+    "@tailwindcss/oxide": "^4.3.0",
+    "@types/bun": "latest"
+  }
+}

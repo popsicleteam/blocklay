@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>Two.js 交互式按钮</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        user-select: none;
+      }
+
+      body {
+        overflow: hidden;
+        background: #0f172a;
+        font-family:
+          'Inter',
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+
+      #two-container {
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+
+      canvas,
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: default;
+      }
+
+      .control-panel {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(12px);
+        border-radius: 1.5rem;
+        color: #e2e8f0;
+        width: 420px;
+        max-height: 85vh;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 12px;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s ease;
+      }
+
+      .panel-header {
+        padding: 1rem 1.25rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+        border-radius: 1.5rem 1.5rem 0 0;
+        transition: background 0.2s;
+      }
+
+      .panel-header:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .panel-title {
+        font-weight: 700;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .panel-title span {
+        background: #2563eb;
+        padding: 2px 8px;
+        border-radius: 20px;
+        font-size: 10px;
+      }
+
+      .toggle-icon {
+        font-size: 16px;
+        transition: transform 0.3s;
+      }
+
+      .control-panel.collapsed .panel-header {
+        border-radius: 1.5rem;
+      }
+
+      .control-panel.collapsed .toggle-icon {
+        transform: rotate(-90deg);
+      }
+
+      .panel-content {
+        padding: 0 1.25rem 1rem 1.25rem;
+        overflow-y: auto;
+        transition: all 0.3s ease;
+      }
+
+      .control-panel.collapsed .panel-content {
+        display: none;
+      }
+
+      .section-title {
+        font-size: 12px;
+        font-weight: 600;
+        margin: 12px 0 8px 0;
+        padding-left: 8px;
+        border-left: 3px solid #3b82f6;
+        color: #cbd5e1;
+      }
+
+      .ctrl-group {
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .ctrl-group label {
+        font-weight: 500;
+        color: #94a3b8;
+        min-width: 110px;
+      }
+
+      input,
+      select {
+        background: #1e293b;
+        border: none;
+        border-radius: 40px;
+        padding: 6px 10px;
+        color: white;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        flex: 1;
+        min-width: 120px;
+      }
+
+      input[type='color'] {
+        padding: 0 4px;
+        height: 32px;
+      }
+
+      input[type='number'] {
+        text-align: center;
+      }
+
+      button {
+        background: #3b82f6;
+        border: none;
+        border-radius: 40px;
+        padding: 6px 12px;
+        color: white;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      button:hover {
+        background: #2563eb;
+        transform: scale(0.96);
+      }
+
+      hr {
+        margin: 10px 0;
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      @media (max-width: 600px) {
+        .control-panel {
+          width: 280px;
+          bottom: 10px;
+          right: 10px;
+        }
+
+        .ctrl-group {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .ctrl-group label {
+          margin-bottom: 4px;
+        }
+      }
+    </style>
+    <script src="https://unpkg.com/two.js/build/two.min.js"></script>
+  </head>
+  <body>
+    <div id="two-container"></div>
+
+    <div
+      class="control-panel collapsed"
+      id="controlPanel"
+    >
+      <div class="panel-header">
+        <div class="panel-title">🎮 按钮属性调节 <span>实时</span></div>
+        <div class="toggle-icon">▼</div>
+      </div>
+      <div class="panel-content">
+        <div class="section-title">📌 基础样式</div>
+        <div class="ctrl-group">
+          <label>🎨 填充色</label
+          ><input
+            type="color"
+            id="fillColorPicker"
+            value="#3b82f6"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🖌️ 边框色</label
+          ><input
+            type="color"
+            id="strokeColorPicker"
+            value="#ffffff"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📏 边框粗细</label
+          ><input
+            type="number"
+            id="strokeWidthSlider"
+            value="2"
+            step="0.5"
+            min="0"
+            max="8"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📝 文本</label
+          ><input
+            type="text"
+            id="buttonTextInput"
+            value="Button"
+            maxlength="12"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>✏️ 文字颜色</label
+          ><input
+            type="color"
+            id="textColorPicker"
+            value="#ffffff"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🔤 文字大小</label
+          ><input
+            type="number"
+            id="fontSizeSlider"
+            value="22"
+            step="1"
+            min="12"
+            max="48"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📝 字体</label
+          ><select id="fontFamilySelect">
+            <option value="Inter, system-ui, sans-serif">Inter (默认)</option>
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Helvetica, sans-serif">Helvetica</option>
+            <option value="'Segoe UI', system-ui">Segoe UI</option>
+            <option value="'Roboto', sans-serif">Roboto</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+            <option value="'Courier New', monospace">Courier New</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label>💪 字重</label
+          ><select id="fontWeightSelect">
+            <option value="normal">Normal (400)</option>
+            <option value="500">Medium (500)</option>
+            <option value="600">SemiBold (600)</option>
+            <option value="bold">Bold (700)</option>
+            <option value="800">ExtraBold (800)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label>📏 宽度</label
+          ><input
+            type="number"
+            id="widthSlider"
+            value="160"
+            step="5"
+            min="100"
+            max="280"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📏 高度</label
+          ><input
+            type="number"
+            id="heightSlider"
+            value="64"
+            step="4"
+            min="44"
+            max="120"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🔘 圆角</label
+          ><input
+            type="number"
+            id="radiusSlider"
+            value="28"
+            step="2"
+            min="8"
+            max="50"
+          />
+        </div>
+
+        <div class="section-title">🎭 交互样式</div>
+        <div class="ctrl-group">
+          <label>🟢 悬停填充色</label
+          ><input
+            type="color"
+            id="hoverFillColorPicker"
+            value="#2563eb"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🖌️ 悬停边框色</label
+          ><input
+            type="color"
+            id="hoverStrokeColorPicker"
+            value="#ffffff"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🔴 按下填充色</label
+          ><input
+            type="color"
+            id="pressedFillColorPicker"
+            value="#1e40af"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🖌️ 按下边框色</label
+          ><input
+            type="color"
+            id="pressedStrokeColorPicker"
+            value="#ffffff"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🔽 按下文字颜色</label
+          ><input
+            type="color"
+            id="pressedTextColorPicker"
+            value="#e2e8f0"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>✨ 光晕颜色</label
+          ><input
+            type="color"
+            id="glowColorPicker"
+            value="#facc15"
+          />
+        </div>
+
+        <div class="section-title">⚡ 光晕动画参数</div>
+        <div class="ctrl-group">
+          <label>📏 最大超出(px)</label
+          ><input
+            type="number"
+            id="glowMaxExtra"
+            value="16"
+            step="2"
+            min="4"
+            max="32"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>📏 扩展步长(px)</label
+          ><input
+            type="number"
+            id="glowStepExpand"
+            value="2"
+            step="1"
+            min="1"
+            max="8"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🌫️ 初始透明度</label
+          ><input
+            type="number"
+            id="glowStartOpacity"
+            value="0.4"
+            step="0.05"
+            min="0.1"
+            max="1"
+          />
+        </div>
+        <div class="ctrl-group">
+          <label>🌫️ 淡出步长</label
+          ><input
+            type="number"
+            id="glowFadeStep"
+            value="0.02"
+            step="0.005"
+            min="0.005"
+            max="0.1"
+          />
+        </div>
+
+        <hr />
+        <div style="font-size: 10px; text-align: center; margin-top: 8px; opacity: 0.6">
+          ✔️ 事件: pointerenter | move | down | up | click | leave | cancel<br />
+          📡 所有事件日志输出至控制台<br />
+          🔘 圆角自动限制 ≤ min(宽度/2, 高度/2)<br />
+          🖱️ 鼠标移入按钮区域自动变为手型<br />
+          ✨ 点击按钮时光晕扩散（可调颜色、大小、速度、透明度）
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ========== 1. 可复用的 Grid 类 ==========
+      class Grid extends Two.Group {
+        #step;
+        #style;
+        #lines = { vertical: [], horizontal: [] };
+
+        constructor(two, step = 50, options = {}) {
+          super();
+          this.two = two;
+          this.#step = step;
+          this.#style = {
+            stroke: options.stroke ?? '#334155',
+            linewidth: options.linewidth ?? 0.5,
+            opacity: options.opacity ?? 0.3,
+          };
+          this.#createGrid();
+        }
+
+        #createGrid() {
+          const w = this.two.width;
+          const h = this.two.height;
+          const step = this.#step;
+
+          for (let x = 0; x <= w; x += step) {
+            const line = this.two.makeLine(x, 0, x, h);
+            Object.assign(line, this.#style);
+            this.add(line);
+            this.#lines.vertical.push(line);
+          }
+          for (let y = 0; y <= h; y += step) {
+            const line = this.two.makeLine(0, y, w, y);
+            Object.assign(line, this.#style);
+            this.add(line);
+            this.#lines.horizontal.push(line);
+          }
+        }
+
+        resize(width, height) {
+          const step = this.#step;
+          this.#lines.vertical.forEach((line, idx) => {
+            const x = idx * step;
+            if (x <= width) {
+              line.vertices[0].x = x;
+              line.vertices[1].x = x;
+              line.vertices[0].y = 0;
+              line.vertices[1].y = height;
+              line.visible = true;
+            } else {
+              line.visible = false;
+            }
+          });
+          this.#lines.horizontal.forEach((line, idx) => {
+            const y = idx * step;
+            if (y <= height) {
+              line.vertices[0].x = 0;
+              line.vertices[1].x = width;
+              line.vertices[0].y = y;
+              line.vertices[1].y = y;
+              line.visible = true;
+            } else {
+              line.visible = false;
+            }
+          });
+          const needV = Math.ceil(width / step) + 1;
+          while (this.#lines.vertical.length < needV) {
+            const x = this.#lines.vertical.length * step;
+            const line = this.two.makeLine(x, 0, x, height);
+            Object.assign(line, this.#style);
+            this.add(line);
+            this.#lines.vertical.push(line);
+          }
+          const needH = Math.ceil(height / step) + 1;
+          while (this.#lines.horizontal.length < needH) {
+            const y = this.#lines.horizontal.length * step;
+            const line = this.two.makeLine(0, y, width, y);
+            Object.assign(line, this.#style);
+            this.add(line);
+            this.#lines.horizontal.push(line);
+          }
+          for (let i = needV; i < this.#lines.vertical.length; i++) this.#lines.vertical[i].visible = false;
+          for (let i = needH; i < this.#lines.horizontal.length; i++) this.#lines.horizontal[i].visible = false;
+        }
+      }
+
+      // ========== 2. 样式管理类 ==========
+      /**
+       * Style class for managing GUI component styling properties.
+       * Style 类，用于管理 GUI 组件的样式属性。
+       *
+       * Extends Two.Events to provide event-driven style updates.
+       * 继承 Two.Events，提供事件驱动式的样式更新。
+       *
+       * Supports built-in properties, hover/active states, and custom styles.
+       * 支持内置属性、悬停/激活状态和自定义样式。
+       */
+      class Style extends Two.Events {
+        #width;
+        #height;
+        #radius;
+        #padding;
+        #fillColor;
+        #strokeColor;
+        #strokeWidth;
+        #text;
+        #textColor;
+        #textAlign;
+        #fontSize;
+        #fontFamily;
+        #fontWeight;
+
+        /** Hover state styles / 悬停状态样式 */
+        #hover = Object.create(null);
+        /** Active state styles / 激活状态样式 */
+        #active = Object.create(null);
+        /** Disable state styles / 禁用状态样式 */
+        #disable = Object.create(null);
+
+        /** Custom style properties storage / 自定义样式属性存储 */
+        #customStyles = new Map();
+
+        /**
+         * Creates a nested Proxy for deep property access with event triggering.
+         * 创建嵌套代理，实现深层属性访问并触发事件。
+         *
+         * @param {Object} target - The target object to proxy / 要代理的目标对象
+         * @param {string} basePath - The base path for property identification / 属性标识的基础路径
+         * @returns {Proxy} A proxy that triggers events on property changes / 在属性变化时触发事件的代理
+         */
+        #createNestedProxy(target, basePath) {
+          return new Proxy(target, {
+            get: (target, prop) => {
+              const value = target[prop];
+              if (typeof value === 'object' && value !== null) {
+                return this.#createNestedProxy(value, `${basePath}.${prop}`);
+              }
+              return value;
+            },
+            set: (target, prop, newVal) => {
+              const oldVal = target[prop];
+              if (oldVal === newVal) return true;
+              target[prop] = newVal;
+              const fullPath = `${basePath}.${prop}`;
+              this.#update(fullPath, oldVal, newVal);
+              return true;
+            },
+          });
+        }
+
+        /**
+         * Triggers an update event with property change details.
+         * 触发带有属性变更详情的更新事件。
+         *
+         * @param {string} name - The property name that changed / 发生变更的属性名
+         * @param {*} oldValue - The old property value / 原属性值
+         * @param {*} newValue - The new property value / 新属性值
+         */
+        #update(name, oldValue, newValue) {
+          this.trigger('update', { name, oldValue, newValue });
+        }
+
+        constructor() {
+          super();
+          this.hover = this.#createNestedProxy(this.#hover, 'hover');
+          this.active = this.#createNestedProxy(this.#active, 'active');
+          this.disable = this.#createNestedProxy(this.#disable, 'disable');
+        }
+
+        /** Width / 宽度 */
+        get width() {
+          return this.#width;
+        }
+        set width(v) {
+          if (this.#width === v) return;
+          const old = this.#width;
+          this.#width = v;
+          this.#update('width', old, v);
+        }
+
+        /** Height / 高度 */
+        get height() {
+          return this.#height;
+        }
+        set height(v) {
+          if (this.#height === v) return;
+          const old = this.#height;
+          this.#height = v;
+          this.#update('height', old, v);
+        }
+
+        /** Corner radius / 圆角半径 */
+        get radius() {
+          return this.#radius;
+        }
+        set radius(v) {
+          if (this.#radius === v) return;
+          const old = this.#radius;
+          this.#radius = v;
+          this.#update('radius', old, v);
+        }
+
+        /** Padding / 内边距 */
+        get padding() {
+          return this.#padding;
+        }
+        set padding(v) {
+          if (this.#padding === v) return;
+          const old = this.#padding;
+          this.#padding = v;
+          this.#update('padding', old, v);
+        }
+
+        /** Fill color / 填充颜色 */
+        get fillColor() {
+          return this.#fillColor;
+        }
+        set fillColor(v) {
+          if (this.#fillColor === v) return;
+          const old = this.#fillColor;
+          this.#fillColor = v;
+          this.#update('fillColor', old, v);
+        }
+
+        /** Stroke color / 描边颜色 */
+        get strokeColor() {
+          return this.#strokeColor;
+        }
+        set strokeColor(v) {
+          if (this.#strokeColor === v) return;
+          const old = this.#strokeColor;
+          this.#strokeColor = v;
+          this.#update('strokeColor', old, v);
+        }
+
+        /** Stroke width / 描边宽度 */
+        get strokeWidth() {
+          return this.#strokeWidth;
+        }
+        set strokeWidth(v) {
+          if (this.#strokeWidth === v) return;
+          const old = this.#strokeWidth;
+          this.#strokeWidth = v;
+          this.#update('strokeWidth', old, v);
+        }
+
+        /** Text content / 文本内容 */
+        get text() {
+          return this.#text;
+        }
+        set text(v) {
+          if (this.#text === v) return;
+          const old = this.#text;
+          this.#text = v;
+          this.#update('text', old, v);
+        }
+
+        /** Text color / 文本颜色 */
+        get textColor() {
+          return this.#textColor;
+        }
+        set textColor(v) {
+          if (this.#textColor === v) return;
+          const old = this.#textColor;
+          this.#textColor = v;
+          this.#update('textColor', old, v);
+        }
+
+        /** Text align / 文本对齐 */
+        get textAlign() {
+          return this.#textAlign;
+        }
+        set textAlign(v) {
+          if (this.#textAlign === v) return;
+          const old = this.#textAlign;
+          this.#textAlign = v;
+          this.#update('textAlign', old, v);
+        }
+
+        /** Font size / 字体大小 */
+        get fontSize() {
+          return this.#fontSize;
+        }
+        set fontSize(v) {
+          if (this.#fontSize === v) return;
+          const old = this.#fontSize;
+          this.#fontSize = v;
+          this.#update('fontSize', old, v);
+        }
+
+        /** Font family / 字体系列 */
+        get fontFamily() {
+          return this.#fontFamily;
+        }
+        set fontFamily(v) {
+          if (this.#fontFamily === v) return;
+          const old = this.#fontFamily;
+          this.#fontFamily = v;
+          this.#update('fontFamily', old, v);
+        }
+
+        /** Font weight / 字体粗细 */
+        get fontWeight() {
+          return this.#fontWeight;
+        }
+        set fontWeight(v) {
+          if (this.#fontWeight === v) return;
+          const old = this.#fontWeight;
+          this.#fontWeight = v;
+          this.#update('fontWeight', old, v);
+        }
+
+        /**
+         * Adds a custom style property to the Style instance.
+         * 向 Style 实例添加自定义样式属性。
+         *
+         * @param {string} name - The name of the custom style property / 自定义样式属性名
+         * @param {*} initialValue - The initial value for the custom style / 自定义样式的初始值
+         * @returns {Style} This Style instance for method chaining / 当前 Style 实例，用于链式调用
+         */
+        addStyle(name, initialValue) {
+          if (name in this) {
+            console.warn(`Style: Style "${name}" already exists.`);
+            return this;
+          }
+          this.#customStyles.set(name, initialValue);
+          Object.defineProperty(this, name, {
+            enumerable: true,
+            configurable: true,
+            get: () => this.#customStyles.get(name),
+            set: (newVal) => {
+              const oldVal = this.#customStyles.get(name);
+              if (oldVal === newVal) return;
+              this.#customStyles.set(name, newVal);
+              this.#update(name, oldVal, newVal);
+            },
+          });
+          this.#update(name, undefined, initialValue);
+          return this;
+        }
+      }
+
+      // ========== 3. 新版交互工具类（带焦点管理） ==========
+      /**
+       * Interactive class for handling pointer events and user interactions.
+       * Interactive 类，用于处理指针事件和用户交互。
+       *
+       * Extends Two.Events to provide event-driven interaction handling.
+       * 继承 Two.Events，提供事件驱动式的交互处理。
+       */
+      class Interactive extends Two.Events {
+        #target;
+        #domElement;
+        #isHovered = false;
+        #isPressed = false;
+        #activePointerId = null;
+
+        /** Currently focused element / 当前聚焦的元素 */
+        static #currentFocusedElement = null;
+        /** Global event handlers attached flag / 全局事件处理器是否已附加 */
+        static #globalEventsAttached = false;
+
+        /**
+         * Sets focus to a target element.
+         * 设置焦点到目标元素。
+         *
+         * @param {Object} target - The target to focus / 要聚焦的目标
+         */
+        static #setFocus(target) {
+          if (Interactive.#currentFocusedElement === target) return;
+          Interactive.#currentFocusedElement?.blur?.();
+          Interactive.#currentFocusedElement = target;
+          target?.focus?.();
+        }
+
+        /**
+         * Clears the current focus.
+         * 清除当前焦点。
+         */
+        static #clearFocus() {
+          Interactive.#currentFocusedElement?.blur?.();
+          Interactive.#currentFocusedElement = null;
+        }
+
+        /**
+         * Converts client coordinates to world coordinates.
+         * 将客户端坐标转换为世界坐标。
+         *
+         * @param {HTMLElement} domElement - The DOM element / DOM 元素
+         * @param {number} clientX - Client X coordinate / 客户端 X 坐标
+         * @param {number} clientY - Client Y coordinate / 客户端 Y 坐标
+         * @returns {{x: number, y: number}} World coordinates / 世界坐标
+         */
+        static #clientToWorld(domElement, clientX, clientY) {
+          const rect = domElement.getBoundingClientRect();
+          const scaleX = domElement.clientWidth / rect.width;
+          const scaleY = domElement.clientHeight / rect.height;
+          return {
+            x: (clientX - rect.left) * scaleX,
+            y: (clientY - rect.top) * scaleY,
+          };
+        }
+
+        /**
+         * Attaches global event listeners for focus management.
+         * 附加用于焦点管理的全局事件监听器。
+         */
+        static #attachGlobalEvents() {
+          if (Interactive.#globalEventsAttached) return;
+          window.addEventListener('pointerdown', (e) => {
+            const focused = Interactive.#currentFocusedElement;
+            if (!focused) return;
+            const { x, y } = Interactive.#clientToWorld(focused.domElement, e.clientX, e.clientY);
+            if (!focused.contains?.(x, y)) {
+              Interactive.#clearFocus();
+            }
+          });
+          window.addEventListener('blur', () => {
+            Interactive.#clearFocus();
+          });
+          Interactive.#globalEventsAttached = true;
+        }
+
+        /**
+         * Creates an Interactive instance.
+         * 创建 Interactive 实例。
+         *
+         * @param {Object} target - The target object with domElement / 包含 domElement 的目标对象
+         */
+        constructor(target) {
+          super();
+          this.#target = target;
+          this.#domElement = target.domElement;
+          if (!this.#domElement) {
+            throw new Error('target.domElement not available');
+          }
+          Interactive.#attachGlobalEvents();
+          this.#attachEvents();
+        }
+
+        /**
+         * Attaches event listeners to the DOM element.
+         * 将事件监听器附加到 DOM 元素。
+         */
+        #attachEvents() {
+          this.#domElement.addEventListener('click', this.#onClick);
+          this.#domElement.addEventListener('pointerenter', this.#onPointerEnter);
+          this.#domElement.addEventListener('pointermove', this.#onPointerMove);
+          this.#domElement.addEventListener('pointerdown', this.#onPointerDown);
+          this.#domElement.addEventListener('pointerleave', this.#onPointerLeave);
+          this.#domElement.addEventListener('pointercancel', this.#onPointerCancel);
+          window.addEventListener('pointerup', this.#onWindowPointerUp);
+        }
+
+        /**
+         * Triggers an event with the target reference.
+         * 触发带有目标引用的事件。
+         *
+         * @param {string} eventName - The event name / 事件名
+         * @param {Object} data - Event data / 事件数据
+         */
+        #trigger(eventName, data) {
+          this.trigger(eventName, { ...data, target: this.#target });
+        }
+
+        /** Pointer enter handler / 指针进入处理器 */
+        #onPointerEnter = (e) => {
+          const { x, y } = Interactive.#clientToWorld(this.#domElement, e.clientX, e.clientY);
+          if (!this.#target.contains?.(x, y)) return;
+          if (!this.#isHovered) {
+            this.#isHovered = true;
+            this.#trigger('pointerenter', { originalEvent: e, worldX: x, worldY: y });
+          }
+        };
+
+        /** Pointer move handler / 指针移动处理器 */
+        #onPointerMove = (e) => {
+          const { x, y } = Interactive.#clientToWorld(this.#domElement, e.clientX, e.clientY);
+          const isInside = this.#target.contains?.(x, y);
+          if (isInside && !this.#isHovered) {
+            this.#isHovered = true;
+            this.#trigger('pointerenter', { originalEvent: e, worldX: x, worldY: y });
+          } else if (!isInside && this.#isHovered) {
+            this.#isHovered = false;
+            this.#trigger('pointerleave', { originalEvent: e, worldX: x, worldY: y });
+          }
+          if (this.#isHovered || isInside) {
+            if (!this.#isHovered) this.#isHovered = true;
+            this.#trigger('pointermove', { originalEvent: e, worldX: x, worldY: y });
+          }
+        };
+
+        /** Pointer down handler / 指针按下处理器 */
+        #onPointerDown = (e) => {
+          const { x, y } = Interactive.#clientToWorld(this.#domElement, e.clientX, e.clientY);
+          if (!this.#target.contains?.(x, y)) return;
+          if (!this.#isPressed) {
+            this.#isPressed = true;
+            this.#activePointerId = e.pointerId;
+            this.#trigger('pointerdown', { originalEvent: e, worldX: x, worldY: y });
+            this.#domElement.setPointerCapture?.(e.pointerId);
+          }
+        };
+
+        /** Click handler / 点击处理器 */
+        #onClick = (e) => {
+          const { x, y } = Interactive.#clientToWorld(this.#domElement, e.clientX, e.clientY);
+          if (this.#target.contains?.(x, y)) {
+            this.#trigger('click', { originalEvent: e, worldX: x, worldY: y });
+            Interactive.#setFocus(this.#target);
+          }
+        };
+
+        /** Pointer leave handler / 指针离开处理器 */
+        #onPointerLeave = (e) => {
+          if (this.#isHovered) {
+            this.#isHovered = false;
+            const { x, y } = Interactive.#clientToWorld(this.#domElement, e.clientX, e.clientY);
+            this.#trigger('pointerleave', { originalEvent: e, worldX: x, worldY: y });
+          }
+        };
+
+        /** Pointer cancel handler / 指针取消处理器 */
+        #onPointerCancel = (e) => {
+          if (this.#isPressed && (this.#activePointerId === null || this.#activePointerId === e.pointerId)) {
+            this.#isPressed = false;
+            this.#activePointerId = null;
+            this.#domElement.releasePointerCapture?.(e.pointerId);
+            this.#trigger('pointercancel', { originalEvent: e });
+          }
+        };
+
+        /** Window pointer up handler / 窗口指针抬起处理器 */
+        #onWindowPointerUp = (e) => {
+          if (this.#isPressed && (this.#activePointerId === null || this.#activePointerId === e.pointerId)) {
+            this.#isPressed = false;
+            this.#activePointerId = null;
+            this.#domElement.releasePointerCapture?.(e.pointerId);
+            const { x, y } = Interactive.#clientToWorld(this.#domElement, e.clientX, e.clientY);
+            const isInside = this.#target.contains?.(x, y);
+            if (isInside && !this.#isHovered) {
+              this.#isHovered = true;
+              this.#trigger('pointerenter', { originalEvent: e, worldX: x, worldY: y });
+            } else if (!isInside && this.#isHovered) {
+              this.#isHovered = false;
+              this.#trigger('pointerleave', { originalEvent: e, worldX: x, worldY: y });
+            }
+            this.#trigger('pointerup', { originalEvent: e, worldX: x, worldY: y, inside: isInside });
+          }
+        };
+
+        /** Whether the target is being hovered / 目标是否正在被悬停 */
+        get isHovered() {
+          return this.#isHovered;
+        }
+
+        /** Whether the target is being pressed / 目标是否正在被按下 */
+        get isPressed() {
+          return this.#isPressed;
+        }
+
+        /**
+         * Cleans up event listeners and resources.
+         * 清理事件监听器和资源。
+         */
+        destroy() {
+          if (Interactive.#currentFocusedElement === this.#target) {
+            Interactive.clearFocus();
+          }
+          if (this.#domElement) {
+            this.#domElement.removeEventListener('click', this.#onClick);
+            this.#domElement.removeEventListener('pointerenter', this.#onPointerEnter);
+            this.#domElement.removeEventListener('pointermove', this.#onPointerMove);
+            this.#domElement.removeEventListener('pointerdown', this.#onPointerDown);
+            this.#domElement.removeEventListener('pointerleave', this.#onPointerLeave);
+            this.#domElement.removeEventListener('pointercancel', this.#onPointerCancel);
+          }
+          window.removeEventListener('pointerup', this.#onWindowPointerUp);
+        }
+      }
+
+      // ========== 4. Button 类（将图形创建放入 #createGraphics） ==========
+      class Button extends Two.Group {
+        #style;
+        #domElement;
+        #interactive;
+        #rect;
+        #text;
+        #glowShape;
+        #glowAnimationId;
+
+        constructor(domElement, x, y, config = {}) {
+          super();
+          this.#domElement = domElement;
+
+          // 创建样式管理器
+          this.#style = new Style();
+
+          // 添加自定义样式（光晕参数）
+          this.#style.addStyle('glowColor', '#facc15');
+          this.#style.addStyle('glowMaxExtra', 16);
+          this.#style.addStyle('glowStepExpand', 2);
+          this.#style.addStyle('glowStartOpacity', 0.4);
+          this.#style.addStyle('glowFadeStep', 0.02);
+
+          // 应用用户配置（直接赋值）
+          Object.assign(this.#style, config);
+
+          this.position.set(x, y);
+          this.#createGraphics();
+          this.#setupInteractive();
+
+          this.#interactive?.on('pointerenter', this.#updateAppearance);
+          this.#interactive?.on('pointermove', this.#updateAppearance);
+          this.#interactive?.on('pointerdown', this.#updateAppearance);
+          this.#interactive?.on('pointerup', this.#updateAppearance);
+          this.#interactive?.on('pointerleave', this.#updateAppearance);
+
+          // 先注册事件监听
+          this.#style.on('update', this.#onStyleUpdate);
+        }
+
+        #createGraphics() {
+          // 使用当前样式中的值创建图形
+          const w = this.style.width ?? 160;
+          const h = this.style.height ?? 64;
+          const r = this.style.radius ?? 28;
+          this.#rect = new Two.RoundedRectangle(0, 0, w, h, r);
+          this.#rect.fill = this.style.fillColor ?? '#3b82f6';
+          this.#rect.stroke = this.style.strokeColor ?? '#ffffff';
+          this.#rect.linewidth = this.style.strokeWidth ?? 2;
+
+          this.#text = new Two.Text(this.style.text ?? 'Button', 0, 0);
+          this.#text.fill = this.style.textColor ?? '#ffffff';
+          this.#text.size = this.style.fontSize ?? 22;
+          this.#text.family = this.style.fontFamily ?? 'Inter, system-ui, sans-serif';
+          this.#text.weight = this.style.fontWeight ?? '600';
+
+          // 光晕形状
+          this.#glowShape = new Two.RoundedRectangle(0, 0, w + 2, h + 2, r + 1);
+          this.#glowShape.opacity = 0;
+          this.#glowShape.stroke = 'transparent';
+          this.#glowShape.fill = this.style.glowColor ?? '#facc15';
+
+          this.add(this.#glowShape, this.#rect, this.#text);
+        }
+
+        // ========== 内部方法 ==========
+
+        #onStyleUpdate = ({ name, oldValue, newValue }) => {
+          switch (name) {
+            case 'width':
+              this.#rect.width = newValue;
+              this.#updateSize();
+              break;
+            case 'height':
+              this.#rect.height = newValue;
+              this.#updateSize();
+              break;
+            case 'radius':
+              this.#rect.radius = newValue;
+              this.#updateSize();
+              break;
+            case 'fillColor':
+              if (!this.#interactive?.isHovered && !this.#interactive?.isPressed) {
+                this.#rect.fill = newValue;
+              }
+              break;
+            case 'strokeColor':
+              if (!this.#interactive?.isHovered && !this.#interactive?.isPressed) {
+                this.#rect.stroke = newValue;
+              }
+              break;
+            case 'strokeWidth':
+              this.#rect.linewidth = newValue;
+              break;
+            case 'text':
+              this.#text.value = newValue;
+              break;
+            case 'textColor':
+              if (!this.#interactive?.isHovered && !this.#interactive?.isPressed) {
+                this.#text.fill = newValue;
+              }
+              break;
+            case 'fontSize':
+              this.#text.size = newValue;
+              break;
+            case 'fontFamily':
+              this.#text.family = newValue;
+              break;
+            case 'fontWeight':
+              this.#text.weight = newValue;
+              break;
+            case 'glowColor':
+              this.#glowShape.fill = newValue;
+              break;
+            case 'hover.fillColor':
+            case 'hover.strokeColor':
+            case 'active.fillColor':
+            case 'active.strokeColor':
+            case 'active.textColor':
+              this.#updateAppearance();
+              break;
+            // 光晕动画参数无需立即更新
+            default:
+              break;
+          }
+        };
+
+        #updateSize() {
+          const max = Math.min(this.style.width / 2, this.style.height / 2);
+          if (this.#rect.radius > max) {
+            this.#rect.radius = max;
+          }
+          this.#updateGlowBaseSize();
+        }
+
+        #updateGlowBaseSize() {
+          const baseW = this.style.width + 2;
+          const baseH = this.style.height + 2;
+          const baseR = this.style.radius + 1;
+          if (!this.#glowAnimationId) {
+            this.#glowShape.width = baseW;
+            this.#glowShape.height = baseH;
+            this.#glowShape.radius = baseR;
+          }
+        }
+
+        #setupInteractive() {
+          this.#interactive = new Interactive(this);
+          const eventTypes = [
+            'pointerenter',
+            'pointermove',
+            'pointerdown',
+            'click',
+            'pointerup',
+            'pointerleave',
+            'pointercancel',
+          ];
+          for (const type of eventTypes) {
+            this.#interactive.on(type, (detail) => {
+              this.trigger(type, detail);
+            });
+          }
+          this.#interactive.on('click', this.#showGlow);
+        }
+
+        #showGlow = () => {
+          if (this.#glowAnimationId) {
+            cancelAnimationFrame(this.#glowAnimationId);
+            this.#glowAnimationId = null;
+          }
+
+          const baseW = this.style.width + 2;
+          const baseH = this.style.height + 2;
+          const baseR = this.style.radius + 1;
+          this.#glowShape.width = baseW;
+          this.#glowShape.height = baseH;
+          this.#glowShape.radius = baseR;
+          this.#glowShape.fill = this.style.glowColor;
+          this.#glowShape.opacity = this.style.glowStartOpacity;
+
+          const baseWidth = this.style.width;
+          const baseHeight = this.style.height;
+          const baseRadius = this.style.radius;
+          const glowMaxExtra = this.style.glowMaxExtra;
+          const glowStepExpand = this.style.glowStepExpand;
+          const glowFadeStep = this.style.glowFadeStep;
+
+          let currentExtra = 2;
+          let currentOpacity = this.style.glowStartOpacity;
+
+          const animate = () => {
+            if (currentExtra < glowMaxExtra) {
+              currentExtra += glowStepExpand;
+              if (currentExtra > glowMaxExtra) currentExtra = glowMaxExtra;
+              const newWidth = baseWidth + currentExtra;
+              const newHeight = baseHeight + currentExtra;
+              const newRadius = baseRadius + currentExtra / 2;
+              this.#glowShape.width = newWidth;
+              this.#glowShape.height = newHeight;
+              this.#glowShape.radius = newRadius;
+              this.#glowAnimationId = requestAnimationFrame(animate);
+            } else {
+              currentOpacity -= glowFadeStep;
+              if (currentOpacity > 0) {
+                this.#glowShape.opacity = currentOpacity;
+                this.#glowAnimationId = requestAnimationFrame(animate);
+              } else {
+                cancelAnimationFrame(this.#glowAnimationId);
+                this.#glowAnimationId = null;
+                this.#glowShape.opacity = 0;
+              }
+            }
+          };
+
+          this.#glowAnimationId = requestAnimationFrame(animate);
+        };
+
+        #updateAppearance = () => {
+          if (!this.#rect) return;
+          const isPressed = this.#interactive?.isPressed ?? false;
+          const isHovered = this.#interactive?.isHovered ?? false;
+
+          this.#domElement.style.cursor = isHovered || isPressed ? 'pointer' : 'default';
+
+          if (isPressed) {
+            this.#rect.fill = this.style.active.fillColor;
+            this.#rect.stroke = this.style.active.strokeColor;
+            this.#text.fill = this.style.active.textColor;
+          } else if (isHovered) {
+            this.#rect.fill = this.style.hover.fillColor;
+            this.#rect.stroke = this.style.hover.strokeColor;
+            this.#text.fill = this.style.textColor;
+          } else {
+            this.#rect.fill = this.style.fillColor;
+            this.#rect.stroke = this.style.strokeColor;
+            this.#text.fill = this.style.textColor;
+          }
+          this.#rect.linewidth = this.style.strokeWidth;
+          this.#text.size = this.style.fontSize;
+          this.#text.family = this.style.fontFamily;
+          this.#text.weight = this.style.fontWeight;
+        };
+
+        get style() {
+          return this.#style;
+        }
+
+        get domElement() {
+          return this.#domElement;
+        }
+
+        contains(worldX, worldY) {
+          return this.#rect?.contains(worldX, worldY) ?? false;
+        }
+
+        destroy() {
+          if (this.#glowAnimationId) {
+            cancelAnimationFrame(this.#glowAnimationId);
+            this.#glowAnimationId = null;
+          }
+          if (this.#interactive) {
+            this.#interactive.off('pointerenter', this.#updateAppearance);
+            this.#interactive.off('pointermove', this.#updateAppearance);
+            this.#interactive.off('pointerdown', this.#updateAppearance);
+            this.#interactive.off('pointerup', this.#updateAppearance);
+            this.#interactive.off('pointerleave', this.#updateAppearance);
+            this.#interactive.destroy();
+          }
+          this.#rect?.remove();
+          this.#text?.remove();
+          this.#glowShape?.remove();
+          this.#interactive = null;
+          this.#rect = null;
+          this.#text = null;
+          this.#glowShape = null;
+          if (this.#style) {
+            this.#style.off();
+            this.#style = null;
+          }
+        }
+      }
+
+      // ========== 5. 应用初始化 ==========
+      let two, grid, button;
+
+      const getEl = (id) => document.getElementById(id);
+
+      function init() {
+        const container = document.getElementById('two-container');
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+
+        two = new Two({ type: Two.Types.canvas, width, height, autostart: true });
+        container.appendChild(two.renderer.domElement);
+
+        grid = new Grid(two, 50);
+        two.add(grid);
+
+        button = new Button(two.renderer.domElement, width / 2, height / 2, {
+          fillColor: getEl('fillColorPicker').value,
+          strokeColor: getEl('strokeColorPicker').value,
+          strokeWidth: parseFloat(getEl('strokeWidthSlider').value),
+          text: getEl('buttonTextInput').value || 'Button',
+          textColor: getEl('textColorPicker').value,
+          fontSize: parseInt(getEl('fontSizeSlider').value, 10),
+          fontFamily: getEl('fontFamilySelect').value,
+          fontWeight: getEl('fontWeightSelect').value,
+          width: parseInt(getEl('widthSlider').value, 10),
+          height: parseInt(getEl('heightSlider').value, 10),
+          radius: parseInt(getEl('radiusSlider').value, 10),
+          hover: {
+            fillColor: getEl('hoverFillColorPicker').value,
+            strokeColor: getEl('hoverStrokeColorPicker').value,
+          },
+          active: {
+            fillColor: getEl('pressedFillColorPicker').value,
+            strokeColor: getEl('pressedStrokeColorPicker').value,
+            textColor: getEl('pressedTextColorPicker').value,
+          },
+          glowColor: getEl('glowColorPicker').value,
+          glowMaxExtra: parseFloat(getEl('glowMaxExtra').value),
+          glowStepExpand: parseFloat(getEl('glowStepExpand').value),
+          glowStartOpacity: parseFloat(getEl('glowStartOpacity').value),
+          glowFadeStep: parseFloat(getEl('glowFadeStep').value),
+        });
+        two.add(button);
+
+        // 外部监听事件
+        button.on('click', (detail) => console.log('[外部监听] 按钮被单击', detail));
+        button.on('pointerdown', (detail) => console.log('[外部监听] 按钮按下', detail));
+        button.on('pointerup', (detail) => console.log('[外部监听] 按钮抬起', detail));
+      }
+
+      function resizeHandler() {
+        two.width = window.innerWidth;
+        two.height = window.innerHeight;
+        two.renderer.setSize(window.innerWidth, window.innerHeight);
+        grid.resize(window.innerWidth, window.innerHeight);
+        button.position.set(window.innerWidth / 2, window.innerHeight / 2);
+      }
+
+      function initPanelToggle() {
+        const panel = document.getElementById('controlPanel');
+        const header = panel?.querySelector('.panel-header');
+        header?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          panel.classList.toggle('collapsed');
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        init();
+        initPanelToggle();
+        window.addEventListener('resize', resizeHandler);
+
+        const getEl = (id) => document.getElementById(id);
+        const applyUIConfig = () => {
+          if (!button) return;
+
+          // 基础样式
+          button.style.fillColor = getEl('fillColorPicker').value;
+          button.style.strokeColor = getEl('strokeColorPicker').value;
+          button.style.strokeWidth = parseFloat(getEl('strokeWidthSlider').value);
+          button.style.text = getEl('buttonTextInput').value || 'Button';
+          button.style.textColor = getEl('textColorPicker').value;
+          button.style.fontSize = parseInt(getEl('fontSizeSlider').value, 10);
+          button.style.fontFamily = getEl('fontFamilySelect').value;
+          button.style.fontWeight = getEl('fontWeightSelect').value;
+          button.style.width = parseInt(getEl('widthSlider').value, 10);
+          button.style.height = parseInt(getEl('heightSlider').value, 10);
+          button.style.radius = parseInt(getEl('radiusSlider').value, 10);
+
+          // 交互样式（嵌套对象）
+          button.style.hover.fillColor = getEl('hoverFillColorPicker').value;
+          button.style.hover.strokeColor = getEl('hoverStrokeColorPicker').value;
+          button.style.active.fillColor = getEl('pressedFillColorPicker').value;
+          button.style.active.strokeColor = getEl('pressedStrokeColorPicker').value;
+          button.style.active.textColor = getEl('pressedTextColorPicker').value;
+          button.style.glowColor = getEl('glowColorPicker').value;
+          button.style.glowMaxExtra = parseFloat(getEl('glowMaxExtra').value);
+          button.style.glowStepExpand = parseFloat(getEl('glowStepExpand').value);
+          button.style.glowStartOpacity = parseFloat(getEl('glowStartOpacity').value);
+          button.style.glowFadeStep = parseFloat(getEl('glowFadeStep').value);
+        };
+
+        const inputs = [
+          'fillColorPicker',
+          'strokeColorPicker',
+          'strokeWidthSlider',
+          'buttonTextInput',
+          'textColorPicker',
+          'fontSizeSlider',
+          'fontFamilySelect',
+          'fontWeightSelect',
+          'widthSlider',
+          'heightSlider',
+          'radiusSlider',
+          'hoverFillColorPicker',
+          'hoverStrokeColorPicker',
+          'pressedFillColorPicker',
+          'pressedStrokeColorPicker',
+          'pressedTextColorPicker',
+          'glowColorPicker',
+          'glowMaxExtra',
+          'glowStepExpand',
+          'glowStartOpacity',
+          'glowFadeStep',
+        ];
+        inputs.forEach((id) => getEl(id)?.addEventListener('input', applyUIConfig));
+        applyUIConfig();
+      });
+    </script>
+  </body>
+</html>

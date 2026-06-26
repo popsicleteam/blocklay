@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>图形库性能基准测试</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        user-select: none;
+      }
+      body {
+        font-family:
+          'Segoe UI',
+          system-ui,
+          -apple-system;
+        background: #1a1e2a;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        color: #eef2ff;
+      }
+      .test-container {
+        max-width: 1400px;
+        width: 100%;
+        background: #0f1219;
+        border-radius: 2rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .bench-header {
+        padding: 1rem 2rem;
+        background: #0b0e14;
+        border-bottom: 1px solid #2a2f3f;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .title-section h1 {
+        margin: 0;
+        font-size: 1.6rem;
+        background: linear-gradient(135deg, #c0d9ff, #8aa9ff);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+      .title-section p {
+        margin: 6px 0 0;
+        font-size: 0.8rem;
+        color: #a0a8cf;
+      }
+      .stats-panel {
+        display: flex;
+        gap: 28px;
+        background: #06080f;
+        padding: 8px 20px;
+        border-radius: 60px;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat-label {
+        font-size: 0.7rem;
+        color: #a0a8cf;
+        letter-spacing: 0.5px;
+      }
+      .stat-value {
+        font-size: 1.7rem;
+        font-weight: 700;
+        font-family: 'JetBrains Mono', monospace;
+        color: #f0f3ff;
+        line-height: 1;
+      }
+      .controls {
+        padding: 1rem 2rem;
+        background: #0e111b;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: flex-end;
+        border-bottom: 1px solid #252a38;
+      }
+      .control-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .control-group label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #cbd5ff;
+      }
+      select,
+      button,
+      .count-btn {
+        background: #1a1f2e;
+        border: 1px solid #2d3448;
+        color: #eef2ff;
+        padding: 8px 14px;
+        border-radius: 40px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: 0.2s;
+      }
+      select:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      select:hover:not(:disabled),
+      button:hover,
+      .count-btn:hover {
+        background: #2a3148;
+        border-color: #5f6b9b;
+      }
+      .count-btn.active {
+        background: #3b4b8a;
+        border-color: #6f8bff;
+        box-shadow: 0 0 6px rgba(111, 139, 255, 0.3);
+      }
+      .canvas-wrapper {
+        padding: 20px;
+        background: #0a0d14;
+        min-height: 500px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+      }
+      #render-container {
+        background: #0f121c;
+        border-radius: 24px;
+        box-shadow: 0 12px 28px black;
+        display: inline-block;
+        position: relative;
+      }
+      canvas,
+      svg {
+        display: block;
+        margin: 0 auto;
+        border-radius: 16px;
+      }
+      .footer-note {
+        padding: 1rem;
+        font-size: 0.7rem;
+        color: #8e96b5;
+        text-align: center;
+        border-top: 1px solid #1e2332;
+      }
+      .error-message {
+        background: #aa3e3e80;
+        color: #ffc0c0;
+        padding: 12px;
+        border-radius: 16px;
+        text-align: center;
+        margin: 20px;
+      }
+      @media (max-width: 700px) {
+        .stats-panel {
+          gap: 12px;
+          padding: 5px 14px;
+        }
+        .stat-value {
+          font-size: 1.2rem;
+        }
+        .controls {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+    </style>
+    <!-- 所有库均从 unpkg 加载最新稳定版 -->
+    <script src="https://unpkg.com/two.js/build/two.min.js"></script>
+    <script src="https://unpkg.com/zrender/dist/zrender.min.js"></script>
+    <script src="https://unpkg.com/paper/dist/paper-full.min.js"></script>
+    <script src="https://unpkg.com/fabric/dist/index.min.js"></script>
+    <script src="https://unpkg.com/konva/konva.min.js"></script>
+  </head>
+  <body>
+    <div class="test-container">
+      <div class="bench-header">
+        <div class="title-section">
+          <h1>⚡ 图形库性能对决 · 五引擎</h1>
+          <p>Two.js / ZRender / Paper.js / Fabric.js / Konva.js | 游走+自转动画 | 默认 8000 图形</p>
+        </div>
+        <div class="stats-panel">
+          <div class="stat">
+            <div class="stat-label">实时 FPS</div>
+            <div
+              class="stat-value"
+              id="fpsValue"
+            >
+              --
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">渲染耗时</div>
+            <div
+              class="stat-value"
+              id="renderTime"
+            >
+              --<span style="font-size: 0.8rem">ms</span>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">图形数量</div>
+            <div
+              class="stat-value"
+              id="shapeCount"
+            >
+              0
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>📚 渲染库</label>
+          <select id="librarySelect"></select>
+        </div>
+        <div class="control-group">
+          <label>🎨 渲染后端</label>
+          <select id="rendererSelect"></select>
+        </div>
+        <div class="control-group">
+          <label>🔢 图形数量</label>
+          <div
+            class="count-buttons"
+            id="countButtons"
+          >
+            <button
+              data-count="500"
+              class="count-btn"
+            >
+              500
+            </button>
+            <button
+              data-count="2000"
+              class="count-btn"
+            >
+              2K
+            </button>
+            <button
+              data-count="8000"
+              class="count-btn active"
+            >
+              8K
+            </button>
+            <button
+              data-count="16000"
+              class="count-btn"
+            >
+              16K
+            </button>
+            <button
+              data-count="32000"
+              class="count-btn"
+            >
+              32K
+            </button>
+            <button
+              data-count="64000"
+              class="count-btn"
+            >
+              64K
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <div id="render-container"></div>
+        <div
+          id="error-overlay"
+          class="error-message"
+          style="display: none; position: absolute; background: #000000cc; backdrop-filter: blur(4px)"
+        ></div>
+      </div>
+      <div class="footer-note">
+        🔍 每个图形随机颜色、大小，并进行小范围正弦游走 + 自转，模拟真实动画开销。<br />
+        🧪 所有库从 unpkg 加载最新稳定版。若某个库加载失败，下拉选项将自动禁用该库。
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // 定义可用库及其全局变量名
+        const libraries = {
+          two: { name: 'Two.js', varName: 'Two', renderers: ['webgl', 'canvas', 'svg'], defaultRenderer: 'canvas' },
+          zrender: { name: 'ZRender', varName: 'zrender', renderers: ['canvas', 'svg'], defaultRenderer: 'canvas' },
+          paper: { name: 'Paper.js', varName: 'paper', renderers: ['canvas'], defaultRenderer: 'canvas' },
+          fabric: { name: 'Fabric.js', varName: 'fabric', renderers: ['canvas'], defaultRenderer: 'canvas' },
+          konva: { name: 'Konva.js', varName: 'Konva', renderers: ['canvas'], defaultRenderer: 'canvas' },
+        };
+
+        // 检查每个库是否加载成功
+        const loadedStatus = {};
+        for (const [key, lib] of Object.entries(libraries)) {
+          loadedStatus[key] = typeof window[lib.varName] !== 'undefined';
+          if (!loadedStatus[key]) {
+            console.warn(`${lib.name} 未加载，将禁用该选项。`);
+          }
+        }
+
+        // 动态构建库下拉菜单（只显示已加载的库）
+        const librarySelect = document.getElementById('librarySelect');
+        let firstLoadedKey = null;
+        for (const [key, lib] of Object.entries(libraries)) {
+          if (loadedStatus[key]) {
+            if (firstLoadedKey === null) firstLoadedKey = key;
+            const option = document.createElement('option');
+            option.value = key;
+            option.textContent = lib.name;
+            librarySelect.appendChild(option);
+          }
+        }
+        if (firstLoadedKey === null) {
+          document.getElementById('error-overlay').style.display = 'block';
+          document.getElementById('error-overlay').innerHTML = '❌ 所有图形库均加载失败，请检查网络或刷新页面重试。';
+          return;
+        }
+
+        // 其他 DOM 元素
+        const rendererSelect = document.getElementById('rendererSelect');
+        const fpsSpan = document.getElementById('fpsValue');
+        const renderTimeSpan = document.getElementById('renderTime');
+        const shapeCountSpan = document.getElementById('shapeCount');
+        const countBtns = document.querySelectorAll('.count-btn');
+        const container = document.getElementById('render-container');
+
+        // 状态
+        let currentLibrary = firstLoadedKey;
+        let currentRenderer = libraries[currentLibrary].defaultRenderer;
+        let currentCount = 8000;
+        let activeEngine = null;
+        let shapes = [];
+        let animationId = null;
+        let animationActive = false;
+        let frameCount = 0;
+        let lastFpsUpdate = 0;
+
+        // 辅助函数：更新渲染器下拉选项
+        function updateRendererSelect() {
+          const lib = libraries[currentLibrary];
+          if (!lib) return;
+          rendererSelect.disabled = false;
+          rendererSelect.innerHTML = '';
+          for (const r of lib.renderers) {
+            const option = document.createElement('option');
+            option.value = r;
+            let label = r;
+            if (r === 'webgl') label = 'WebGL';
+            else if (r === 'canvas') label = 'Canvas 2D';
+            else if (r === 'svg') label = 'SVG';
+            option.textContent = label;
+            rendererSelect.appendChild(option);
+          }
+          if (!lib.renderers.includes(currentRenderer)) {
+            currentRenderer = lib.defaultRenderer;
+          }
+          rendererSelect.value = currentRenderer;
+          if (lib.renderers.length === 1) {
+            rendererSelect.disabled = true;
+          }
+        }
+
+        // 生成随机图形参数 (统一数据源)
+        function generateShapeParams(count, width, height) {
+          const params = [];
+          const margin = 40;
+          for (let i = 0; i < count; i++) {
+            const isCircle = Math.random() > 0.3;
+            const size = 12 + Math.random() * 16;
+            const x = margin + Math.random() * (width - margin * 2);
+            const y = margin + Math.random() * (height - margin * 2);
+            const hue = Math.random() * 360;
+            const color = `hsl(${hue}, 70%, 65%)`;
+            const strokeColor = '#ffffff';
+            const lineWidth = 1.2;
+            params.push({
+              isCircle,
+              size,
+              x,
+              y,
+              color,
+              strokeColor,
+              lineWidth,
+              anim: {
+                baseX: x,
+                baseY: y,
+                angleSpeed: (Math.random() - 0.5) * 0.04,
+                phaseX: Math.random() * Math.PI * 2,
+                phaseY: Math.random() * Math.PI * 2,
+                ampX: Math.random() * 12 + 4,
+                ampY: Math.random() * 12 + 4,
+                rotation: Math.random() * Math.PI * 2,
+              },
+            });
+          }
+          return params;
+        }
+
+        // ---------- 各库实现 (与之前相同，但确保全局变量存在) ----------
+        function destroyEngine() {
+          if (animationId) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+            animationActive = false;
+          }
+          if (activeEngine) {
+            if (currentLibrary === 'two' && activeEngine.renderer && activeEngine.renderer.domElement) {
+              const el = activeEngine.renderer.domElement;
+              if (el && el.parentNode) el.parentNode.removeChild(el);
+            } else if (currentLibrary === 'zrender' && activeEngine.dispose) {
+              activeEngine.dispose();
+            } else if (currentLibrary === 'paper' && activeEngine.view) {
+              const canvas = activeEngine.view.element;
+              if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+            } else if (currentLibrary === 'fabric' && activeEngine.dispose) {
+              activeEngine.dispose();
+            } else if (currentLibrary === 'konva' && activeEngine.stage) {
+              activeEngine.stage.destroy();
+            }
+            activeEngine = null;
+          }
+          while (container.firstChild) container.removeChild(container.firstChild);
+          shapes = [];
+        }
+
+        // Two.js
+        function initTwo(rendererType, width, height) {
+          const typeMap = { webgl: Two.Types.webgl, canvas: Two.Types.canvas, svg: Two.Types.svg };
+          const two = new Two({ type: typeMap[rendererType] || Two.Types.webgl, width, height, autostart: false });
+          two.appendTo(container);
+          two.background = '#0f121c';
+          return two;
+        }
+        function buildTwoShapes(two, params) {
+          const shapesList = [];
+          for (const p of params) {
+            let shape;
+            if (p.isCircle) shape = two.makeCircle(p.x, p.y, p.size);
+            else {
+              const w = p.size * 1.2,
+                h = p.size * 0.9;
+              shape = two.makeRectangle(p.x, p.y, w, h);
+            }
+            shape.fill = p.color;
+            shape.stroke = p.strokeColor;
+            shape.linewidth = p.lineWidth;
+            shape.rotation = p.anim.rotation;
+            shape._anim = p.anim;
+            shapesList.push(shape);
+          }
+          return shapesList;
+        }
+        function updateTwoShapes(shapesList, now) {
+          const t = now * 0.003;
+          for (let s of shapesList) {
+            const a = s._anim;
+            if (!a) continue;
+            const dx = Math.sin(t + a.phaseX) * a.ampX;
+            const dy = Math.cos(t * 0.7 + a.phaseY) * a.ampY;
+            s.translation.set(a.baseX + dx, a.baseY + dy);
+            s.rotation += a.angleSpeed;
+          }
+        }
+
+        // ZRender
+        function initZRender(rendererType, width, height) {
+          const zr = zrender.init(container, { renderer: rendererType, width, height });
+          const bgRect = new zrender.Rect({
+            shape: { x: 0, y: 0, width, height },
+            style: { fill: '#0f121c' },
+            silent: true,
+            z: -1000,
+          });
+          zr.add(bgRect);
+          return zr;
+        }
+        function buildZRenderShapes(zr, params) {
+          const shapesList = [];
+          for (const p of params) {
+            let shape;
+            if (p.isCircle) {
+              shape = new zrender.Circle({
+                shape: { cx: p.x, cy: p.y, r: p.size },
+                style: { fill: p.color, stroke: p.strokeColor, lineWidth: p.lineWidth },
+                rotation: p.anim.rotation,
+              });
+            } else {
+              const w = p.size * 1.2,
+                h = p.size * 0.9;
+              shape = new zrender.Rect({
+                shape: { x: p.x - w / 2, y: p.y - h / 2, width: w, height: h },
+                style: { fill: p.color, stroke: p.strokeColor, lineWidth: p.lineWidth },
+                rotation: p.anim.rotation,
+                origin: [p.x, p.y],
+              });
+            }
+            shape._anim = p.anim;
+            zr.add(shape);
+            shapesList.push(shape);
+          }
+          return shapesList;
+        }
+        function updateZRenderShapes(shapesList, now) {
+          const t = now * 0.003;
+          for (let s of shapesList) {
+            const a = s._anim;
+            if (!a) continue;
+            const dx = Math.sin(t + a.phaseX) * a.ampX;
+            const dy = Math.cos(t * 0.7 + a.phaseY) * a.ampY;
+            const newX = a.baseX + dx,
+              newY = a.baseY + dy;
+            if (s.shape && s.shape.cx !== undefined) {
+              s.attr('shape', { cx: newX, cy: newY });
+              s.attr('origin', [newX, newY]);
+            } else {
+              const w = s.shape.width,
+                h = s.shape.height;
+              s.attr('shape', { x: newX - w / 2, y: newY - h / 2 });
+              s.attr('origin', [newX, newY]);
+            }
+            s.attr('rotation', (s.rotation || 0) + a.angleSpeed);
+          }
+        }
+
+        // Paper.js
+        function initPaper(width, height) {
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          container.appendChild(canvas);
+          paper.setup(canvas);
+          const project = paper.project;
+          const bg = new paper.Path.Rectangle([0, 0], [width, height]);
+          bg.fillColor = '#0f121c';
+          bg.sendToBack();
+          return project;
+        }
+        function buildPaperShapes(project, params) {
+          const shapesList = [];
+          for (const p of params) {
+            let shape;
+            if (p.isCircle)
+              shape = new paper.Path.Circle({
+                center: [p.x, p.y],
+                radius: p.size,
+                fillColor: p.color,
+                strokeColor: p.strokeColor,
+                strokeWidth: p.lineWidth,
+              });
+            else {
+              const w = p.size * 1.2,
+                h = p.size * 0.9;
+              shape = new paper.Path.Rectangle({
+                point: [p.x - w / 2, p.y - h / 2],
+                size: [w, h],
+                fillColor: p.color,
+                strokeColor: p.strokeColor,
+                strokeWidth: p.lineWidth,
+              });
+            }
+            shape.rotation = (p.anim.rotation * 180) / Math.PI;
+            shape._anim = p.anim;
+            shapesList.push(shape);
+          }
+          return shapesList;
+        }
+        function updatePaperShapes(shapesList, now) {
+          const t = now * 0.003;
+          for (let s of shapesList) {
+            const a = s._anim;
+            if (!a) continue;
+            const dx = Math.sin(t + a.phaseX) * a.ampX;
+            const dy = Math.cos(t * 0.7 + a.phaseY) * a.ampY;
+            s.position = new paper.Point(a.baseX + dx, a.baseY + dy);
+            s.rotation = (s.rotation || 0) + (a.angleSpeed * 180) / Math.PI;
+          }
+        }
+
+        // Fabric.js
+        function initFabric(width, height) {
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          container.appendChild(canvas);
+          return new fabric.Canvas(canvas, { backgroundColor: '#0f121c' });
+        }
+        function buildFabricShapes(fabricCanvas, params) {
+          const shapesList = [];
+          for (const p of params) {
+            let shape;
+            if (p.isCircle) {
+              shape = new fabric.Circle({
+                radius: p.size,
+                left: p.x - p.size,
+                top: p.y - p.size,
+                fill: p.color,
+                stroke: p.strokeColor,
+                strokeWidth: p.lineWidth,
+                originX: 'center',
+                originY: 'center',
+              });
+            } else {
+              const w = p.size * 1.2,
+                h = p.size * 0.9;
+              shape = new fabric.Rect({
+                width: w,
+                height: h,
+                left: p.x - w / 2,
+                top: p.y - h / 2,
+                fill: p.color,
+                stroke: p.strokeColor,
+                strokeWidth: p.lineWidth,
+                originX: 'center',
+                originY: 'center',
+              });
+            }
+            shape.angle = (p.anim.rotation * 180) / Math.PI;
+            shape._anim = p.anim;
+            fabricCanvas.add(shape);
+            shapesList.push(shape);
+          }
+          fabricCanvas.renderAll();
+          return shapesList;
+        }
+        function updateFabricShapes(fabricCanvas, shapesList, now) {
+          const t = now * 0.003;
+          for (let s of shapesList) {
+            const a = s._anim;
+            if (!a) continue;
+            const dx = Math.sin(t + a.phaseX) * a.ampX;
+            const dy = Math.cos(t * 0.7 + a.phaseY) * a.ampY;
+            s.set({ left: a.baseX + dx, top: a.baseY + dy });
+            s.angle = (s.angle || 0) + (a.angleSpeed * 180) / Math.PI;
+          }
+          fabricCanvas.renderAll();
+        }
+
+        // Konva.js
+        function initKonva(width, height) {
+          const stage = new Konva.Stage({ container, width, height });
+          const layer = new Konva.Layer();
+          const bg = new Konva.Rect({ x: 0, y: 0, width, height, fill: '#0f121c' });
+          layer.add(bg);
+          stage.add(layer);
+          return { stage, layer };
+        }
+        function buildKonvaShapes(konvaObj, params) {
+          const { layer } = konvaObj;
+          const shapesList = [];
+          for (const p of params) {
+            let shape;
+            if (p.isCircle) {
+              shape = new Konva.Circle({
+                x: p.x,
+                y: p.y,
+                radius: p.size,
+                fill: p.color,
+                stroke: p.strokeColor,
+                strokeWidth: p.lineWidth,
+                rotation: (p.anim.rotation * 180) / Math.PI,
+              });
+            } else {
+              const w = p.size * 1.2,
+                h = p.size * 0.9;
+              shape = new Konva.Rect({
+                x: p.x - w / 2,
+                y: p.y - h / 2,
+                width: w,
+                height: h,
+                fill: p.color,
+                stroke: p.strokeColor,
+                strokeWidth: p.lineWidth,
+                rotation: (p.anim.rotation * 180) / Math.PI,
+              });
+            }
+            shape._anim = p.anim;
+            layer.add(shape);
+            shapesList.push(shape);
+          }
+          layer.batchDraw();
+          return shapesList;
+        }
+        function updateKonvaShapes(konvaObj, shapesList, now) {
+          const { layer } = konvaObj;
+          const t = now * 0.003;
+          for (let s of shapesList) {
+            const a = s._anim;
+            if (!a) continue;
+            const dx = Math.sin(t + a.phaseX) * a.ampX;
+            const dy = Math.cos(t * 0.7 + a.phaseY) * a.ampY;
+            if (s.getClassName() === 'Circle') {
+              s.position({ x: a.baseX + dx, y: a.baseY + dy });
+            } else {
+              const w = s.width(),
+                h = s.height();
+              s.position({ x: a.baseX + dx - w / 2, y: a.baseY + dy - h / 2 });
+            }
+            s.rotation((s.rotation() || 0) + (a.angleSpeed * 180) / Math.PI);
+          }
+          layer.batchDraw();
+        }
+
+        // 重建场景
+        function rebuildScene() {
+          destroyEngine();
+
+          const width = Math.min(1200, window.innerWidth - 80);
+          const height = 540;
+          const finalWidth = width < 600 ? 600 : width;
+          const finalHeight = height < 400 ? 400 : height;
+
+          const shapeParams = generateShapeParams(currentCount, finalWidth, finalHeight);
+
+          // 根据库创建引擎
+          if (currentLibrary === 'two') {
+            const two = initTwo(currentRenderer, finalWidth, finalHeight);
+            activeEngine = two;
+            shapes = buildTwoShapes(two, shapeParams);
+            two.update();
+          } else if (currentLibrary === 'zrender') {
+            const zr = initZRender(currentRenderer, finalWidth, finalHeight);
+            activeEngine = zr;
+            shapes = buildZRenderShapes(zr, shapeParams);
+            zr.refresh();
+          } else if (currentLibrary === 'paper') {
+            const project = initPaper(finalWidth, finalHeight);
+            activeEngine = project;
+            shapes = buildPaperShapes(project, shapeParams);
+            project.view.update();
+          } else if (currentLibrary === 'fabric') {
+            const canvas = initFabric(finalWidth, finalHeight);
+            activeEngine = canvas;
+            shapes = buildFabricShapes(canvas, shapeParams);
+            canvas.renderAll();
+          } else if (currentLibrary === 'konva') {
+            const konvaObj = initKonva(finalWidth, finalHeight);
+            activeEngine = konvaObj;
+            shapes = buildKonvaShapes(konvaObj, shapeParams);
+            konvaObj.layer.batchDraw();
+          }
+
+          shapeCountSpan.innerText = currentCount.toLocaleString();
+
+          // 动画循环
+          animationActive = true;
+          lastFpsUpdate = performance.now();
+          frameCount = 0;
+          let lastFrameMark = null;
+          function animate(now) {
+            if (!animationActive || !activeEngine) return;
+            if (currentLibrary === 'two') {
+              updateTwoShapes(shapes, now);
+              activeEngine.update();
+            } else if (currentLibrary === 'zrender') {
+              updateZRenderShapes(shapes, now);
+              activeEngine.refresh();
+            } else if (currentLibrary === 'paper') {
+              updatePaperShapes(shapes, now);
+              activeEngine.view.update();
+            } else if (currentLibrary === 'fabric') {
+              updateFabricShapes(activeEngine, shapes, now);
+            } else if (currentLibrary === 'konva') {
+              updateKonvaShapes(activeEngine, shapes, now);
+            }
+
+            const renderEnd = performance.now();
+            const renderDuration = renderEnd - (lastFrameMark || renderEnd);
+            renderTimeSpan.innerText = renderDuration.toFixed(2);
+            lastFrameMark = renderEnd;
+
+            frameCount++;
+            if (renderEnd - lastFpsUpdate >= 1000) {
+              const fps = (frameCount * 1000) / (renderEnd - lastFpsUpdate);
+              fpsSpan.innerText = Math.min(120, Math.floor(fps));
+              frameCount = 0;
+              lastFpsUpdate = renderEnd;
+              if (fps < 30) fpsSpan.style.color = '#ffaa66';
+              else if (fps < 50) fpsSpan.style.color = '#ffdd99';
+              else fpsSpan.style.color = '#f0f3ff';
+            }
+            animationId = requestAnimationFrame(animate);
+          }
+          animationId = requestAnimationFrame(animate);
+        }
+
+        // 事件监听
+        librarySelect.addEventListener('change', () => {
+          currentLibrary = librarySelect.value;
+          updateRendererSelect();
+          rebuildScene();
+          updateCountActive();
+        });
+        rendererSelect.addEventListener('change', () => {
+          if (!rendererSelect.disabled) {
+            currentRenderer = rendererSelect.value;
+            rebuildScene();
+          }
+        });
+        function updateCountActive() {
+          countBtns.forEach((btn) => {
+            const val = parseInt(btn.dataset.count);
+            if (val === currentCount) btn.classList.add('active');
+            else btn.classList.remove('active');
+          });
+        }
+        countBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const newCount = parseInt(btn.dataset.count);
+            if (!isNaN(newCount) && newCount !== currentCount) {
+              currentCount = newCount;
+              updateCountActive();
+              rebuildScene();
+            }
+          });
+        });
+        window.addEventListener('resize', () => {
+          let resizeTimer;
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => rebuildScene(), 150);
+        });
+
+        // 初始化
+        updateRendererSelect();
+        rebuildScene();
+      })();
+    </script>
+  </body>
+</html>
