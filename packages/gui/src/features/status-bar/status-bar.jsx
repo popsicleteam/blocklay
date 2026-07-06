@@ -11,8 +11,6 @@ import { surface, button } from '../../theme/theme';
 import { Kbd } from '../../components/kbd/kbd';
 import { ToolTip } from '../../components/tool-tip/tool-tip';
 
-import { ChipIcon } from '../board-info/board-icons';
-
 import { BarButton } from './bar-button';
 import { LanguageMenu } from './language-menu';
 
@@ -24,6 +22,7 @@ import {
   TerminalIcon,
   PropertySheetIcon,
   FileExplorerIcon,
+  DeviceIcon,
   LanguageIcon,
   GitHubIcon,
 } from './dock-icons';
@@ -264,7 +263,7 @@ export function StatusBar() {
           checked={docks.rightDock.value === 'boardInfo'}
           onKbd={useCallback(() => toggleDock('right', 'boardInfo'), [])}
         >
-          <ChipIcon />
+          <DeviceIcon />
 
           <ToolTip placement="top-left">
             {docks.rightDock.value === 'boardInfo' ? (

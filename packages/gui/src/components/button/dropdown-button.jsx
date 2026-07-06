@@ -24,7 +24,7 @@ export const DropdownButton = ({
   return (
     <span class={cn('inline-flex items-center', className)}>
       <Button
-        class={compact && 'rounded-r-none border-r-0'}
+        class={compact && 'rounded-r-none border-r-0 active:translate-x-[0.5%]'}
         onClick={onClick}
         {...props}
       >
@@ -42,7 +42,7 @@ export const DropdownButton = ({
       {compact && (
         <Button
           icon
-          class="w-5 p-0.5 rounded-l-none"
+          class="w-5 p-0.5 rounded-l-none active:translate-x-[-0.5%]"
           onClick={onMenu}
           {...props}
         >
