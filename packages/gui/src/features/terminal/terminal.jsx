@@ -7,15 +7,14 @@ import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
 
 import { useLocaleEffect } from '@blocklay/i18n';
+import { useBoard, useBoardEffect } from '@blocklay/board';
 import { createLogger } from '@blocklay/logger';
 
 import { useThemeEffect } from '../../hooks/theme';
-import { useBoard, useBoardEffect } from '../../hooks/board';
+import { bg } from '../../theme/theme';
 
 import { is } from '../../utils/is';
 import { debounce } from '../../utils/debounce';
-
-import { bg } from '../../theme/theme';
 
 import { lightTheme, darkTheme } from './terminal-theme';
 

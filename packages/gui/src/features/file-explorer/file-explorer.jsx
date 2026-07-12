@@ -2,10 +2,9 @@ import { useCallback } from 'preact/hooks';
 import { useSignalEffect, batch, useSignal, useComputed } from '@preact/signals';
 import { cn } from 'tailwind-variants';
 
+import { useBoard } from '@blocklay/board';
+import { useStorage } from '@blocklay/storage';
 import { createLogger } from '@blocklay/logger';
-
-import { useBoard } from '../../hooks/board';
-import { useFile } from '../../hooks/file';
 
 import { FileItem } from './file-item';
 import { ChipIcon } from './file-icons';
@@ -35,7 +34,7 @@ const combineFiles = (afiles, bfiles) => {};
 export function FileExplorer() {
   const { board, utils: boardUtils, metadata: boardMetadata, files: boardFiles } = useBoard();
 
-  const { info, snapshot, original, content, recent, metadata: localMetadata, files: localFiles } = useFile();
+  const { info, snapshot, original, content, recent, metadata: localMetadata, files: localFiles } = useStorage();
 
   const loading = useSignal(false);
 

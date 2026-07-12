@@ -15,8 +15,6 @@ export const baseConfig = [
   view.highlightSpecialChars(),
   view.drawSelection(),
   view.dropCursor(),
-  view.rectangularSelection(),
-  view.crosshairCursor(),
   view.highlightActiveLine(),
   search.highlightSelectionMatches(),
   language.foldGutter({

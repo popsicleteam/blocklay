@@ -2,7 +2,8 @@ import { useCallback } from 'preact/hooks';
 import { useSignal } from '@preact/signals';
 import { Text } from 'preact-i18n';
 
-import { useBoard } from '../../hooks/board';
+import { useBoard } from '@blocklay/board';
+
 import { DropdownButton } from '../../components/button/dropdown-button';
 
 import { BoardMenu } from '../board-menu/board-menu';

@@ -1,9 +1,9 @@
 import { useRef, useCallback } from 'preact/hooks';
 import { useSignal, useComputed } from '@preact/signals';
 
-import { useBoard } from '../../hooks/board';
-import { HotKeys } from '../../hooks/hotkeys';
+import { useBoard } from '@blocklay/board';
 
+import { HotKeys } from '../../hooks/hotkeys';
 import { Tabs, TabItem } from '../../components/tabs/tabs';
 
 import { Terminal } from '../terminal/terminal';

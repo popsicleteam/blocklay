@@ -1,15 +1,15 @@
-import { useCallback, useId } from 'preact/hooks';
+import { useCallback } from 'preact/hooks';
 import { Text } from 'preact-i18n';
 
-import { HotKeys } from '../../hooks/hotkeys';
-import { useFile } from '../../hooks/file';
+import { useStorage } from '@blocklay/storage';
 
+import { HotKeys } from '../../hooks/hotkeys';
 import { Menu, MenuItem, MenuLine } from '../../components/menu/menu';
 
 import { NewIcon, OpenIcon, RemoteIcon, SaveIcon, ExportIcon } from './file-icons';
 
 export function FileMenu({ onCloseMenu }) {
-  const { metadata } = useFile();
+  const { metadata } = useStorage();
 
   const createProject = useCallback(() => {
     metadata.value = null; // 关闭老项目

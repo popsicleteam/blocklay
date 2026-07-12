@@ -3,7 +3,7 @@ import { useComputed, useSignal, batch } from '@preact/signals';
 import { Text } from 'preact-i18n';
 import { cn } from 'tailwind-variants';
 
-import { useBoard } from '../../hooks/board';
+import { useBoard } from '@blocklay/board';
 
 import { Button } from '../../components/button/button';
 import { ProgressBar } from '../../components/progress-bar/progress-bar';

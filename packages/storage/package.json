@@ -1,0 +1,14 @@
+{
+  "name": "@blocklay/storage",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Yeqin Gong",
+  "exports": {
+    ".": "./src/main.js"
+  },
+  "dependencies": {
+    "@preact/signals": "catalog:",
+    "nanoid": "^5.1.16",
+    "preact": "catalog:"
+  }
+}

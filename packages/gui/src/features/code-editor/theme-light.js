@@ -70,28 +70,41 @@ const theme = EditorView.theme(
       color: foreground,
       backgroundColor: background,
     },
-    '.cm-content': { caretColor: cursor },
+    '.cm-content': {
+      caretColor: cursor,
+    },
     '.cm-cursor, .cm-dropCursor': {
       borderLeftColor: cursor,
       borderLeftWidth: '2px',
     },
     '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection':
-      { backgroundColor: selection },
-    '.cm-panels': { backgroundColor: background, color: syntax.primary },
-    '.cm-panels.cm-panels-top': { borderBottom: `1px solid ${tooltipBorder}` },
-    '.cm-panels.cm-panels-bottom': { borderTop: `1px solid ${tooltipBorder}` },
+      {
+        backgroundColor: selection,
+      },
+    '.cm-panels': {
+      backgroundColor: background,
+      color: syntax.primary,
+    },
+    '.cm-panels.cm-panels-top': {
+      borderBottom: `1px solid ${tooltipBorder}`,
+    },
+    '.cm-panels.cm-panels-bottom': {
+      borderTop: `1px solid ${tooltipBorder}`,
+    },
     '.cm-searchMatch': {
       backgroundColor: '#5c79e266',
-      outline: `1px solid ${syntax.attribute}`,
     },
     '.cm-searchMatch.cm-searchMatch-selected': {
       backgroundColor: '#d0a92366',
     },
-    '.cm-activeLine': { backgroundColor: currentLine },
-    '.cm-selectionMatch': { backgroundColor: `color-mix(in srgb, ${selection} 60%, transparent)` },
+    '.cm-activeLine': {
+      backgroundColor: currentLine,
+    },
+    '.cm-selectionMatch': {
+      backgroundColor: `color-mix(in srgb, ${selection} 60%, transparent)`,
+    },
     '&.cm-focused .cm-matchingBracket, &.cm-focused .cm-nonmatchingBracket': {
-      backgroundColor: '#e5e9f0',
-      outline: '1px solid #abb2bf',
+      backgroundColor: `color-mix(in srgb, ${selection} 60%, transparent)`,
     },
     '.cm-gutters': {
       backgroundColor: gutterBackground,

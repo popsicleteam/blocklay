@@ -2,11 +2,10 @@ import { useCallback } from 'preact/hooks';
 import { batch, useSignal } from '@preact/signals';
 import { Text } from 'preact-i18n';
 
-import { USBBoard, BLEBoard, getBoardUtils } from '@blocklay/board';
+import { useStorage } from '@blocklay/storage';
+import { USBBoard, BLEBoard, getBoardUtils, useBoard } from '@blocklay/board';
 import { createLogger } from '@blocklay/logger';
 
-import { useBoard } from '../../hooks/board';
-import { useFile } from '../../hooks/file';
 import { HotKeys, useHotKeysEffect } from '../../hooks/hotkeys';
 
 import { Menu, MenuItem, MenuLine } from '../../components/menu/menu';
@@ -18,7 +17,7 @@ const logger = createLogger('BoardMenu');
 export function BoardMenu({ placement, onlyConnect, onSync, onCloseMenu }) {
   const { board, repl, utils: boardUtils, metadata: boardMetadata } = useBoard();
 
-  const { metadata: localMetadata } = useFile();
+  const { metadata: localMetadata } = useStorage();
 
   const syncStatus = useSignal(false);
 
@@ -79,7 +78,7 @@ export function BoardMenu({ placement, onlyConnect, onSync, onCloseMenu }) {
         logger.error(e);
       }
     } finally {
-      onSync(false);
+      onSync?.(false);
     }
   }, []);
 

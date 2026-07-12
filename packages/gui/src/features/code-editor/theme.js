@@ -10,6 +10,7 @@ export const themeCompartment = new Compartment();
 const baseTheme = EditorView.theme({
   '&': {
     height: '100%',
+    '--editor-line-height': '1.75',
   },
   '&.has-selection .cm-activeLine': {
     backgroundColor: 'transparent',
@@ -19,7 +20,7 @@ const baseTheme = EditorView.theme({
   },
   '.cm-content': {
     padding: '0',
-    lineHeight: '1.75',
+    lineHeight: 'var(--editor-line-height)',
   },
   '.cm-scroller': {
     overscrollBehavior: 'none',
@@ -29,7 +30,7 @@ const baseTheme = EditorView.theme({
   },
   '.cm-gutterElement': {
     padding: '0 0.5rem',
-    lineHeight: '1.75',
+    lineHeight: 'var(--editor-line-height)',
     overflow: 'hidden',
   },
   '.cm-foldGutter .cm-gutterElement div': {

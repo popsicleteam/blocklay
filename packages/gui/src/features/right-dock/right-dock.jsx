@@ -1,9 +1,9 @@
 import { useCallback } from 'preact/hooks';
 import { useSignal, useSignalEffect } from '@preact/signals';
 
-import { useDocks } from '../../hooks/docks';
-import { useBoard } from '../../hooks/board';
+import { useBoard } from '@blocklay/board';
 
+import { useDocks } from '../../hooks/docks';
 import { surface } from '../../theme/theme';
 
 import { defaultWidth as defaultLeftDockWidth } from '../left-dock/left-dock';

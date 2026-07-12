@@ -8,6 +8,8 @@
   },
   "dependencies": {
     "@blocklay/logger": "workspace:",
-    "esptool-js": "^0.6.0"
+    "@preact/signals": "catalog:",
+    "esptool-js": "^0.6.0",
+    "preact": "catalog:"
   }
 }

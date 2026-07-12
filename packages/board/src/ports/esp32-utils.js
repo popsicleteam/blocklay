@@ -1,6 +1,6 @@
 import { createLogger } from '@blocklay/logger';
 
-import { PortUtils } from '../board/port-utils.js';
+import { PortUtils } from '../board/port-utils';
 
 const logger = createLogger('Esp32Utils');
 

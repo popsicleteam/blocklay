@@ -1,7 +1,7 @@
-import { sleep } from '../utils/sleep.js';
+import { sleep } from '../utils/sleep';
 
-import { Serial } from './io/serial.js';
-import { MicroPythonBoard } from './micropython.js';
+import { Serial } from './io/serial';
+import { MicroPythonBoard } from './micropython';
 
 export class USBBoard extends MicroPythonBoard {
   requestPort(filters = []) {

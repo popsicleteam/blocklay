@@ -24,7 +24,7 @@ const metadata = signal(null);
 // 项目文件 [{ name, path, dir, items, content }]
 const files = signal(null);
 
-const file = {
+const storage = {
   info,
   snapshot,
   original,
@@ -34,11 +34,13 @@ const file = {
   files,
 };
 
-const FileContext = createContext(file);
+const StorageContext = createContext(storage);
 
-export const useFile = () => useContext(FileContext);
+export const useStorage = () => useContext(StorageContext);
 
-export const FileProvider = ({ children }) => <FileContext.Provider value={file}>{children}</FileContext.Provider>;
+export const StorageProvider = ({ children }) => (
+  <StorageContext.Provider value={storage}>{children}</StorageContext.Provider>
+);
 
 effect(() =>
   batch(() => {

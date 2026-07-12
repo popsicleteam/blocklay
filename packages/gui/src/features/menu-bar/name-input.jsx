@@ -1,11 +1,12 @@
 import { useCallback } from 'preact/hooks';
 import { useText, Text } from 'preact-i18n';
 
-import { useFile } from '../../hooks/file';
+import { useStorage } from '@blocklay/storage';
+
 import { Input } from '../../components/input/input';
 
 export function NameInput() {
-  const { metadata } = useFile();
+  const { metadata } = useStorage();
 
   const { nameInput } = useText({
     nameInput: <Text id="menubar.nameInput">Enter project name</Text>,

@@ -5,10 +5,10 @@ import { EditorView, keymap } from '@codemirror/view';
 import { EditorState, Prec } from '@codemirror/state';
 import { history } from '@codemirror/commands';
 
+import { useStorage } from '@blocklay/storage';
 import { createLogger } from '@blocklay/logger';
 
 import { useThemeEffect } from '../../hooks/theme';
-import { useFile } from '../../hooks/file';
 import { HotKeys } from '../../hooks/hotkeys';
 
 import { is } from '../../utils/is';
@@ -30,7 +30,7 @@ export function CodeEditor({ hidden }) {
 
   const searchValue = useSignal('');
 
-  const { info, snapshot, original, content, recent } = useFile();
+  const { info, snapshot, original, content, recent } = useStorage();
 
   const tabs = useComputed(() => {
     if (recent.value) {
