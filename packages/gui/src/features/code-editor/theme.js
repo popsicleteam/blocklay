@@ -10,7 +10,6 @@ export const themeCompartment = new Compartment();
 const baseTheme = EditorView.theme({
   '&': {
     height: '100%',
-    '--editor-line-height': '1.75',
   },
   '&.has-selection .cm-activeLine': {
     backgroundColor: 'transparent',
@@ -20,7 +19,9 @@ const baseTheme = EditorView.theme({
   },
   '.cm-content': {
     padding: '0',
-    lineHeight: 'var(--editor-line-height)',
+  },
+  '.cm-cursor, .cm-dropCursor': {
+    borderLeftWidth: '2px',
   },
   '.cm-scroller': {
     overscrollBehavior: 'none',
@@ -30,7 +31,6 @@ const baseTheme = EditorView.theme({
   },
   '.cm-gutterElement': {
     padding: '0 0.5rem',
-    lineHeight: 'var(--editor-line-height)',
     overflow: 'hidden',
   },
   '.cm-foldGutter .cm-gutterElement div': {
@@ -44,6 +44,16 @@ const baseTheme = EditorView.theme({
   },
   '.cm-lineNumbers': {
     minWidth: '4rem',
+  },
+  '.cm-foldPlaceholder': {
+    border: 'none',
+  },
+  '.cm-tooltip': {
+    borderRadius: '6px',
+    overflow: 'clip',
+  },
+  '.cm-tooltip-autocomplete  > ul > li': {
+    lineHeight: '1.5 !important',
   },
 });
 

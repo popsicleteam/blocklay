@@ -75,7 +75,6 @@ const theme = EditorView.theme(
     },
     '.cm-cursor, .cm-dropCursor': {
       borderLeftColor: cursor,
-      borderLeftWidth: '2px',
     },
     '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection':
       {
@@ -83,7 +82,7 @@ const theme = EditorView.theme(
       },
     '.cm-panels': {
       backgroundColor: background,
-      color: syntax.primary,
+      color: foreground,
     },
     '.cm-panels.cm-panels-top': {
       borderBottom: `1px solid ${tooltipBorder}`,
@@ -116,7 +115,6 @@ const theme = EditorView.theme(
     },
     '.cm-foldPlaceholder': {
       backgroundColor: 'transparent',
-      border: 'none',
       color: syntax.comment,
     },
     '.cm-foldGutter .cm-gutterElement:hover div': {
@@ -129,8 +127,6 @@ const theme = EditorView.theme(
       border: `1px solid ${tooltipBorder}`,
       backgroundColor: tooltipBackground,
       boxShadow: '0 2px 5px rgba(0,0,0,0.05)',
-      borderRadius: '6px',
-      overflow: 'clip',
     },
     '.cm-tooltip .cm-tooltip-arrow:before': {
       borderTopColor: 'transparent',
@@ -142,11 +138,11 @@ const theme = EditorView.theme(
     },
     '.cm-tooltip-autocomplete': {
       '& > ul > li': {
-        lineHeight: '1.5 !important',
+        color: foreground,
       },
       '& > ul > li[aria-selected]': {
         backgroundColor: selection,
-        color: syntax.primary,
+        color: foreground,
       },
     },
   },
