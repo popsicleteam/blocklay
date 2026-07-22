@@ -1,4 +1,4 @@
-import tailwind from './tailwind-plugin';
+import tailwind from 'tailwindcss-bun-plugin';
 
 await Bun.build({
   entrypoints: ['packages/gui/src/index.html'],

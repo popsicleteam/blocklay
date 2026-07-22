@@ -1,2 +1,2 @@
 [serve.static]
-plugins = ["./bundler/tailwind-plugin"]
+plugins = ["tailwindcss-bun-plugin"]
