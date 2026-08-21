@@ -1,5 +1,6 @@
 import { useRef, useCallback } from 'preact/hooks';
 import { useSignal, useComputed } from '@preact/signals';
+import { Text } from 'preact-i18n';
 
 import { useBoard } from '@blocklay/board';
 
@@ -45,7 +46,7 @@ export function TerminalPanel() {
           <span class="size-4 mr-1">
             <TerminalIcon />
           </span>
-          {tabLabel}
+          {boardUtils.value ? tabLabel : <Text id="board.waitforConnect">Waiting for board connection...</Text>}
         </TabItem>
       </Tabs>
 

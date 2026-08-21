@@ -9,7 +9,7 @@ export function NameInput() {
   const { metadata } = useStorage();
 
   const { nameInput } = useText({
-    nameInput: <Text id="menubar.nameInput">Enter project name</Text>,
+    nameInput: <Text id="menu.bar.nameInput">Enter project name</Text>,
   });
 
   return (

@@ -25,9 +25,9 @@
     "hotkeys-js": "^4.0.4",
     "preact": "catalog:",
     "preact-i18n": "catalog:",
-    "tailwind-merge": "^3.6.0",
-    "tailwind-variants": "^3.2.2",
-    "tailwindcss": "^4.3.3",
+    "tailwind-merge": "latest",
+    "tailwind-variants": "latest",
+    "tailwindcss": "latest",
     "two.js": "catalog:"
   }
 }

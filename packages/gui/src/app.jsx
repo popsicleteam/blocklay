@@ -1,4 +1,4 @@
-import './theme/tailwind.css';
+import './theme/styles/tailwind.css';
 
 import { render } from 'preact';
 

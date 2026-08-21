@@ -76,6 +76,7 @@ effect(() =>
         },
       ];
       metadata.value = {
+        // project.json 文件内容
         name: 'by' + nanoid(), // 项目唯一ID
         description: '', // 用于用户定义项目名（作为保存文件名）
         urls: {
@@ -93,3 +94,9 @@ effect(() =>
     }
   }),
 );
+
+// 从浏览器缓存载入之前的项目
+const cache = localStorage.getItem('project-cache');
+if (cache) {
+  batch(() => {});
+}

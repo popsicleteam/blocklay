@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+
+@import './animate.css';
+@import './font.css';
+
+@custom-variant dark (&:where(.dark, .dark *));

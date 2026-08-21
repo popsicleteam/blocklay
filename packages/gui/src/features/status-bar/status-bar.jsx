@@ -173,9 +173,7 @@ export function StatusBar() {
 
       <BarItemGroup>
         <span class="mr-1.5">{status.info.value}</span>
-
         <Vr />
-
         <BarButton
           kbd={HotKeys.DataGraphPanel}
           checked={docks.bottomDock.value === 'dataGraph'}
@@ -195,7 +193,6 @@ export function StatusBar() {
             )}
           </ToolTip>
         </BarButton>
-
         <BarButton
           kbd={HotKeys.TerminalPanel}
           checked={docks.bottomDock.value === 'terminal'}
@@ -215,9 +212,7 @@ export function StatusBar() {
             )}
           </ToolTip>
         </BarButton>
-
         <Vr />
-
         <BarButton
           kbd={HotKeys.PropertySheetPanel}
           checked={docks.rightDock.value === 'propertySheet'}
@@ -237,7 +232,6 @@ export function StatusBar() {
             )}
           </ToolTip>
         </BarButton>
-
         <BarButton
           kbd={HotKeys.FileExplorerPanel}
           checked={docks.rightDock.value === 'fileExplorer'}
@@ -257,7 +251,6 @@ export function StatusBar() {
             )}
           </ToolTip>
         </BarButton>
-
         <BarButton
           kbd={HotKeys.BoardInfoPanel}
           checked={docks.rightDock.value === 'boardInfo'}
@@ -282,13 +275,12 @@ export function StatusBar() {
 
         <BarButton
           selected={selectedMenu.value}
-          onPointerDown={useCallback(() => (selectedMenu.value = !selectedMenu.value), [])}
+          onMenu={useCallback(() => (selectedMenu.value = !selectedMenu.value), [])}
         >
           <LanguageIcon />
 
           {selectedMenu.value && <LanguageMenu onClose={useCallback(() => (selectedMenu.value = false), [])} />}
         </BarButton>
-
         <a
           href="https://github.com/PopsicleTeam/blocklay.git"
           target="_blank"

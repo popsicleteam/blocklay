@@ -2,19 +2,22 @@ import { useCallback } from 'preact/hooks';
 import { useSignal, useSignalEffect } from '@preact/signals';
 import { Text } from 'preact-i18n';
 
+import { useStatus } from '../../hooks/status';
 import { surface } from '../../theme/theme';
-import { Button } from '../../components/button/button';
+import { HotKeys, useHotKeysEffect } from '../../hooks/hotkeys';
 
-import { AboutDialog } from '../about-dialog/about-dialog';
+import { Button } from '../../components/button/button';
+import { ToolTip } from '../../components/tool-tip/tool-tip';
+
+import { LogoIcon, AboutDialog } from '../about-dialog/about-dialog';
 import { FileMenu } from '../file-menu/file-menu';
-import { EditMenu } from '../edit-menu/edit-menu';
-import { UserMenu } from '../user-menu/user-menu';
+import { ShareMenu } from '../share-menu/share-menu';
 import { ThemeSwitcher } from '../theme-switcher/theme-switcher';
+import { BoardButton } from '../board-menu/board-button';
 
 import { MenuLabel } from './menu-label';
 import { NameInput } from './name-input';
-import { BoardButton } from './board-button';
-import { SettingIcon } from './menu-icons';
+import { UndoIcon, RedoIcon, ShareIcon } from './menu-icons';
 
 const BarItemGroup = ({ children }) => <div class="items-center inline-grid grid-flow-col gap-2 mx-2">{children}</div>;
 
@@ -49,6 +52,19 @@ export function MenuBar() {
       })}
     >
       <BarItemGroup>
+        <Button
+          icon
+          ghost
+          class="p-0"
+          onClick={useCallback(() => toggleSelected('about'), [])}
+        >
+          <LogoIcon />
+
+          {isSelected('about') && <AboutDialog onClose={unselectItem} />}
+        </Button>
+
+        <Vr />
+
         <MenuLabel
           text={<Text id="menu.file.title">File</Text>}
           selected={isSelected('file')}
@@ -59,39 +75,63 @@ export function MenuBar() {
           {isSelected('file') && <FileMenu onCloseMenu={unselectItem} />}
         </MenuLabel>
 
-        <MenuLabel
-          text={<Text id="menu.edit.title">Edit</Text>}
-          selected={isSelected('edit')}
-          onPointerDown={stopSelected}
-          onPointerEnter={useCallback(() => hoverSelected('edit'), [])}
-          onClick={useCallback(() => toggleSelected('edit'), [])}
-        >
-          {isSelected('edit') && <EditMenu onCloseMenu={unselectItem} />}
-        </MenuLabel>
-
-        <Vr />
-
         <NameInput />
 
-        <BoardButton
-          selectedMenu={isSelected('board')}
-          onActiveMenu={useCallback(() => toggleSelected('board'), [])}
-          onCloseMenu={unselectItem}
-        />
-      </BarItemGroup>
-
-      <BarItemGroup>
         <Button
           icon
           ghost
-          class="p-1 rounded-full"
-          onClick={useCallback(() => toggleSelected('user'), [])}
+          disabled
+          class="p-1"
+          onClick={useCallback(() => toggleSelected('edit'), [])}
         >
-          <SettingIcon />
+          <UndoIcon />
 
-          {isSelected('user') && <UserMenu onAbout={useCallback(() => toggleSelected('about'), [])} />}
+          <ToolTip placement="bottom-left">
+            <Text id="menu.bar.undo">Undo</Text>
+          </ToolTip>
+        </Button>
 
-          {isSelected('about') && <AboutDialog onClose={unselectItem} />}
+        <Button
+          icon
+          ghost
+          disabled
+          class="p-1"
+          onClick={useCallback(() => toggleSelected('edit'), [])}
+        >
+          <RedoIcon />
+
+          <ToolTip placement="bottom-left">
+            <Text id="menu.bar.redo">Redo</Text>
+          </ToolTip>
+        </Button>
+
+        <Vr />
+      </BarItemGroup>
+
+      <BarItemGroup>
+        <BoardButton
+          selectedMenu={isSelected('board')}
+          onActiveMenu={useCallback(() => toggleSelected('board'), [])}
+          onPointerDown={stopSelected}
+          onCloseMenu={unselectItem}
+        />
+
+        <Vr />
+
+        <Button
+          ghost
+          class="px-2 aria-selected:bg-gray-200 dark:aria-selected:bg-gray-700"
+          aria-selected={isSelected('share')}
+          onPointerDown={stopSelected}
+          onClick={useCallback(() => toggleSelected('share'), [])}
+        >
+          <span class="w-4 mr-1">
+            <ShareIcon />
+          </span>
+
+          <Text id="menu.share.title">Share</Text>
+
+          {isSelected('share') && <ShareMenu />}
         </Button>
 
         <ThemeSwitcher />

@@ -36,7 +36,10 @@ export function FileMenu({ onCloseMenu }) {
         <Text id="menu.file.open">Open</Text>
       </MenuItem>
 
-      <MenuItem icon={<RemoteIcon />}>
+      <MenuItem
+        disabled
+        icon={<RemoteIcon />}
+      >
         <Text id="menu.file.openRemote">Open Remote...</Text>
       </MenuItem>
 

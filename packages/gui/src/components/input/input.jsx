@@ -1,4 +1,4 @@
-import { useRef, useCallback } from 'preact/hooks';
+import { useRef, useCallback, useEffect } from 'preact/hooks';
 import { useSignal } from '@preact/signals';
 
 import { bg } from '../../theme/theme';
@@ -26,14 +26,16 @@ export function Input({
   disabled,
   placeholder,
   icon,
+  firstFocus,
   onBlur,
   onFocus,
   onChange,
   onInput,
+  onEscape,
 }) {
   const inputRef = useRef(null);
 
-  const focused = useSignal(false);
+  const focused = useSignal(firstFocus ?? false);
 
   const forceFocus = useSignal(false);
 
@@ -65,6 +67,7 @@ export function Input({
   const update = useCallback((e) => {
     if (e.code === 'Escape') {
       inputRef.current?.blur();
+      onEscape?.(e);
       return;
     }
 
@@ -83,6 +86,12 @@ export function Input({
     buffer.value = '';
     inputRef.current?.focus();
     onChange?.(new CustomEvent('change', { detail: { value: buffer.value } }));
+  }, []);
+
+  useEffect(() => {
+    if (firstFocus) {
+      inputRef.current?.focus();
+    }
   }, []);
 
   return (

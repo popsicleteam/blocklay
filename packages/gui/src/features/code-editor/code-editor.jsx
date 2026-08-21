@@ -1,6 +1,5 @@
 import { useRef, useCallback, useEffect } from 'preact/hooks';
-import { useComputed, useSignal, batch } from '@preact/signals';
-import { cn } from 'tailwind-variants';
+import { useSignal } from '@preact/signals';
 import { EditorView, keymap } from '@codemirror/view';
 import { EditorState, Prec } from '@codemirror/state';
 import { history } from '@codemirror/commands';
@@ -13,7 +12,6 @@ import { HotKeys } from '../../hooks/hotkeys';
 
 import { is } from '../../utils/is';
 import { surface, bg } from '../../theme/theme';
-import { Tabs, TabItem } from '../../components/tabs/tabs';
 
 import { SearchBox } from '../search-box/search-box';
 
@@ -23,71 +21,28 @@ import { themeCompartment, staticTheme, lightTheme, darkTheme } from './theme';
 
 const logger = createLogger('CodeEditor');
 
-export function CodeEditor({ hidden }) {
-  const editorRef = useRef(null);
-
-  const searchVisible = useSignal(false);
-
-  const searchValue = useSignal('');
-
+export function CodeEditor({ hidden, searchBoxVisible, onChangeSearchBoxVisible }) {
   const { info, snapshot, original, content, recent } = useStorage();
 
-  const tabs = useComputed(() => {
-    if (recent.value) {
-      const items = Object.values(recent.value);
-      if (info.value && !recent.value[info.value.path]) {
-        items.push({ info: info.value });
-      }
-      return items;
-    }
-  });
+  const editorRef = useRef(null);
 
   const closeSearch = useCallback(() => {
-    searchVisible.value = false;
-    editorRef.view?.focus();
+    onChangeSearchBoxVisible(false);
   }, []);
 
-  const openFile = useCallback(async (file) => {
-    batch(() => {
-      // 缓存当前更改的
-      if (info.value) {
-        recent.value = {
-          ...recent.value,
-          [info.value.path]: {
-            info: info.value,
-            content: content.value,
-            original: original.value,
-            state: snapshot.value?.get(),
-          },
-        };
-      }
+  // 显示时自动焦点
+  useEffect(() => {
+    if (!hidden) {
+      editorRef.view?.focus();
+    }
+  }, [hidden]);
 
-      // 打开缓存的
-      const cache = recent.value?.[file.path];
-      if (cache) {
-        info.value = cache.info;
-        content.value = cache.content;
-        original.value = cache.original;
-      }
-    });
-  }, []);
-
-  const closeFile = useCallback((file) => {
-    batch(() => {
-      const oldRecent = recent.value ? Object.entries(recent.value) : [];
-      recent.value = Object.fromEntries(oldRecent.filter(([path]) => path !== file.path));
-
-      // 打开临近的文档
-      if (info.value.path === file.path) {
-        const newRecent = Object.values(recent.value);
-        let index = oldRecent.findIndex(([path]) => path === file.path);
-        index = Math.min(Math.max(index, 0), newRecent.length - 1);
-        info.value = newRecent[index]?.info;
-      }
-    });
-
-    logger.info('Close file:', file.path);
-  }, []);
+  // 搜索框隐藏时焦点
+  useEffect(() => {
+    if (!searchBoxVisible) {
+      editorRef.view?.focus();
+    }
+  }, [searchBoxVisible]);
 
   // 打开新文件
   useEffect(() => {
@@ -127,14 +82,14 @@ export function CodeEditor({ hidden }) {
 
   useEffect(() => {
     if (editorRef.current) {
-      // 自定义快捷键
+      // 自定义搜索快捷键行为
       const customKeymap = Prec.highest(
         keymap.of([
           {
             key: HotKeys.Search.toString('-').replaceAll('Command', 'Meta'), // CodeMirror 快捷键对齐
             preventDefault: true, // 确保不触发任何其他处理
             run() {
-              searchVisible.value = true;
+              onChangeSearchBoxVisible(true);
               return true;
             },
           },
@@ -142,8 +97,7 @@ export function CodeEditor({ hidden }) {
             key: HotKeys.Escape.toString(),
             preventDefault: true, // 确保不触发任何其他处理
             run() {
-              searchVisible.value = false;
-              editorRef.view?.focus();
+              onChangeSearchBoxVisible(false);
               return true;
             },
           },
@@ -153,13 +107,13 @@ export function CodeEditor({ hidden }) {
       const editor = new EditorView({
         parent: editorRef.current,
         state: EditorState.create({
-          doc: '',
+          doc: content.value || original.value || '',
           extensions: [
             baseConfig,
             staticTheme,
             customKeymap,
             historyCompartment.of(history()),
-            languageCompartment.of(codeLanguage()),
+            languageCompartment.of(codeLanguage(info.value?.name)),
             themeCompartment.of(is.darkMode ? darkTheme : lightTheme),
             changeListener((doc) => (content.value = doc)),
           ],
@@ -174,7 +128,7 @@ export function CodeEditor({ hidden }) {
       };
 
       return () => {
-        view.destroy();
+        editor.destroy();
         snapshot.value = null;
       };
     }
@@ -187,48 +141,12 @@ export function CodeEditor({ hidden }) {
       })}
       aria-hidden={hidden}
     >
-      {tabs.value?.length > 0 && (
-        <Tabs>
-          {tabs.value.map((tab) => (
-            <TabItem
-              key={tab.info.path}
-              selected={tab.info.path === info.value?.path}
-              dot={
-                tab.info.path === info.value?.path
-                  ? content.value && content.value !== original.value
-                  : tab.content && tab.content !== tab.original
-              }
-              onClick={() => openFile(tab.info)}
-              onClose={() => closeFile(tab.info)}
-            >
-              {tab.info.name}
-            </TabItem>
-          ))}
-        </Tabs>
-      )}
-
-      {info.value && (
-        <div
-          class={surface({
-            grain: 'white',
-            border: !searchVisible.value ? 'b' : undefined,
-            class: 'h-10 px-2 flex items-center',
-          })}
-        >
-          <span class="flex-1">{info.value.path}</span>
-
-          <div class="flex items-center"></div>
-        </div>
-      )}
-
-      {searchVisible.value && <SearchBox onClose={closeSearch} />}
+      {searchBoxVisible && <SearchBox onClose={closeSearch} />}
 
       <div class="relative flex-1">
         <div
           class={bg({
-            class: cn('absolute w-full h-full overflow-auto text-base', {
-              hidden: !info.value,
-            }),
+            class: ['absolute w-full h-full overflow-auto text-base', 'border-t border-gray-200 dark:border-gray-700'],
           })}
           ref={editorRef}
         ></div>

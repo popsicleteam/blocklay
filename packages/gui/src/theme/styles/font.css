@@ -1,0 +1,12 @@
+@font-face {
+  font-family: 'Gilbert Color';
+  font-style: normal;
+  font-weight: 400;
+  src:
+    local('Gilbert Color'),
+    url('./GilbertColor-Bold-Preview5.woff') format('woff');
+}
+
+@theme {
+  --font-logo: 'Gilbert Color', sans-serif;
+}

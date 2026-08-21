@@ -46,7 +46,7 @@ export function BoardMenu({ placement, onlyConnect, onSync, onCloseMenu }) {
       const port = await newBoard.requestPort();
       await newBoard.open(port);
 
-      onSync(true);
+      onSync?.(true);
 
       const newUtils = await getBoardUtils(newBoard);
       if (!newUtils) {

@@ -1,10 +1,4 @@
-@import 'tailwindcss';
-
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --animate-error-blink: errorBlink 0.2s step-start 2;
-
   @keyframes errorBlink {
     0%,
     100% {
@@ -14,6 +8,8 @@
       filter: contrast(1.03);
     }
   }
+
+  --animate-error-blink: errorBlink 0.2s step-start 2;
 }
 
 .animate-error-blink {

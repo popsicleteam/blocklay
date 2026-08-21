@@ -22,11 +22,11 @@
     "deploy": "NODE_ENV=production bun _build && gh-pages -d dist -b pages"
   },
   "dependencies": {
-    "electrobun": "^1.18.1"
+    "electrobun": "latest"
   },
   "devDependencies": {
     "@types/bun": "latest",
-    "gh-pages": "^6.3.0",
-    "tailwindcss-bun-plugin": "^4.3.3"
+    "gh-pages": "latest",
+    "tailwindcss-bun-plugin": "latest"
   }
 }

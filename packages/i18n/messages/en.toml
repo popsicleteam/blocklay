@@ -1,8 +1,12 @@
 language = "English"
 
-[menubar]
+[menu.bar]
 nameInput = "Enter project name"
-connect = "Connect"
+untitled = "Untitled"
+undo = "Undo"
+redo = "Redo"
+codingModeOn = "Turn on Coding Mode"
+codingModeOff = "Turn off Coding Mode"
 
 [menu.file]
 title = "File"
@@ -14,9 +18,6 @@ saveAs = "Save As..."
 export = "Export Blocks As..."
 
 [menu.edit]
-title = "Edit"
-undo = "Undo"
-redo = "Redo"
 cut = "Cut"
 copy = "Copy"
 paste = "Paste"
@@ -25,14 +26,17 @@ delete = "Delete"
 [menu.help]
 title = "Help"
 
+[menu.share]
+title = "Share"
+settings = "Settings"
+
 [menu.user]
 signUp = "Sign Up"
 signIn = "Sign In"
 signOut = "Sign Out"
-about = "About..."
-settings = "Settings"
 
 [menu.board]
+connect = "Connect"
 connectBLE = "Connect via BLE"
 connectUSB = "Connect via USB"
 disconnect = "Disconnect"

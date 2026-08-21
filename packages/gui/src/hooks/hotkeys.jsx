@@ -100,6 +100,7 @@ HotKeys.TerminalPanel = HotKeys('ctrl+`');
 HotKeys.PropertySheetPanel = HotKeys('cmd+p');
 HotKeys.FileExplorerPanel = HotKeys('shift+cmd+f');
 HotKeys.BoardInfoPanel = HotKeys('cmd+i');
+// Menu bar
 // File menu
 HotKeys.New = HotKeys('cmd+n');
 HotKeys.Open = HotKeys('cmd+o');
@@ -114,8 +115,6 @@ HotKeys.Delete = HotKeys('back');
 // Board menu
 HotKeys.Run = HotKeys('cmd+return');
 HotKeys.Stop = HotKeys('ctrl+esc');
-// User menu
-HotKeys.Settings = HotKeys('cmd+,');
 // Terminal
 HotKeys.TerminalControl = HotKeys('ctrl+a, ctrl+b, ctrl+c, ctrl+d, ctrl+e, ctrl+f');
 HotKeys.TerminalRawRepl = HotKeys('ctrl+a');

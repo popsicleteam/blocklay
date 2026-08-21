@@ -15,7 +15,7 @@ export function BlocksEditor({ hidden }) {
     <div
       class={bg({
         grain: 'grid',
-        class: 'z-0 flex-1 flex flex-col aria-hidden:hidden',
+        class: ['z-0 flex-1', 'border-t border-gray-200 dark:border-gray-700', 'aria-hidden:hidden'],
       })}
       aria-hidden={hidden}
       ref={blocksRef}

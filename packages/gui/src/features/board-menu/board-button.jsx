@@ -6,12 +6,10 @@ import { useBoard } from '@blocklay/board';
 
 import { DropdownButton } from '../../components/button/dropdown-button';
 
-import { BoardMenu } from '../board-menu/board-menu';
-import { FlagSolidIcon } from '../board-menu/board-icons';
+import { BoardMenu } from './board-menu';
+import { ConnectIcon, LoadingIcon, FlagSolidIcon } from './board-icons';
 
-import { ConnectIcon, LoadingIcon } from '../menu-bar/menu-icons';
-
-export function BoardButton({ selectedMenu, onActiveMenu, onCloseMenu }) {
+export function BoardButton({ selectedMenu, onPointerDown, onActiveMenu, onCloseMenu }) {
   const onlyConnect = useSignal(false);
 
   const syncing = useSignal(false);
@@ -47,6 +45,8 @@ export function BoardButton({ selectedMenu, onActiveMenu, onCloseMenu }) {
       visibleMenu={selectedMenu}
       onMenu={activeFullMenu}
       onClick={doActions}
+      onPointerDown={onPointerDown}
+      onMenuPointerDown={onPointerDown}
     >
       <span class="w-4 mr-1">
         {syncing.value ? <LoadingIcon /> : board.value ? <FlagSolidIcon /> : <ConnectIcon />}
@@ -57,7 +57,7 @@ export function BoardButton({ selectedMenu, onActiveMenu, onCloseMenu }) {
       ) : board.value ? (
         <Text id="menu.board.run">Run</Text>
       ) : (
-        <Text id="menubar.connect">Connect</Text>
+        <Text id="menu.board.connect">Connect</Text>
       )}
     </DropdownButton>
   );

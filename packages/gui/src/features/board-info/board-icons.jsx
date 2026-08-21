@@ -1,4 +1,4 @@
-export { LoadingIcon } from '../file-explorer/file-icons';
+export { LoadingIcon } from '../menu-bar/menu-icons';
 
 export const ChipIcon = ({ strokeWidth = 1.5 }) => (
   <svg

@@ -34,7 +34,7 @@ export function BoardInfo() {
 
   const loading = useComputed(() => !boardInfo.value?.platform);
 
-  const boardNames = useComputed(() => boardInfo.value?.machine?.split('with'));
+  const boardNames = useComputed(() => boardInfo.value?.machine?.toUpperCase().split(/with/i));
 
   const freq = useComputed(() => boardInfo.value?.freq / 1000000);
 
@@ -80,7 +80,7 @@ export function BoardInfo() {
     >
       <div class="pb-2! bg-violet-800 dark:bg-violet-700">
         <div class="text-xl font-bold text-white">{boardNames.value?.[0]}</div>
-        <div class="text-xs">{boardNames.value?.slice(1)}</div>
+        <div class="text-xs">{boardNames.value?.[1]}</div>
 
         <div class="pt-3 flex items-center text-xs gap-3 text-white">
           <span class="inline-flex items-center gap-1">

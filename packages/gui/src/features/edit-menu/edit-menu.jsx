@@ -1,29 +1,13 @@
 import { Text } from 'preact-i18n';
 
 import { HotKeys } from '../../hooks/hotkeys';
-import { Menu, MenuItem, MenuLine } from '../../components/menu/menu';
+import { Menu, MenuItem } from '../../components/menu/menu';
 
-import { UndoIcon, RedoIcon, CutIcon, CopyIcon, PasteIcon, DeleteIcon } from './edit-icons';
+import { CutIcon, CopyIcon, PasteIcon, DeleteIcon } from './edit-icons';
 
 export function EditMenu() {
   return (
     <Menu withIcon>
-      <MenuItem
-        icon={<UndoIcon />}
-        kbd={HotKeys.Undo}
-      >
-        <Text id="menu.edit.undo">Undo</Text>
-      </MenuItem>
-
-      <MenuItem
-        icon={<RedoIcon />}
-        kbd={HotKeys.Redo}
-      >
-        <Text id="menu.edit.redo">Redo</Text>
-      </MenuItem>
-
-      <MenuLine />
-
       <MenuItem
         icon={<CutIcon />}
         kbd={HotKeys.Cut}

@@ -20,10 +20,12 @@ export const MenuItem = ({ children, disabled, checked, icon, kbd, onClick }) =>
     class={cn(
       'px-3 py-1.5 w-full text-nowrap group',
       'inline-flex items-center justify-between',
-      disabled ? 'opacity-50 pointer-events-none' : 'hover:bg-gray-200 dark:hover:bg-gray-700',
+      'hover:bg-gray-200 dark:hover:bg-gray-700',
+      {
+        'opacity-50 pointer-events-none': disabled,
+      },
     )}
-    aria-disabled={disabled}
-    onClick={!disabled && onClick}
+    onClick={onClick}
   >
     <span class="mr-4 inline-flex items-center">
       <span

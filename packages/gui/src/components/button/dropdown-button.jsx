@@ -19,6 +19,8 @@ export const DropdownButton = ({
   visibleMenu,
   onMenu,
   onClick,
+  onPointerDown,
+  onMenuPointerDown,
   ...props
 }) => {
   return (
@@ -26,6 +28,7 @@ export const DropdownButton = ({
       <Button
         class={compact && 'rounded-r-none border-r-0 active:translate-x-[0.5%]'}
         onClick={onClick}
+        onPointerDown={onPointerDown}
         {...props}
       >
         {children}
@@ -44,6 +47,7 @@ export const DropdownButton = ({
           icon
           class="w-5 p-0.5 rounded-l-none active:translate-x-[-0.5%]"
           onClick={onMenu}
+          onPointerDown={onMenuPointerDown}
           {...props}
         >
           <CaretDownIcon />

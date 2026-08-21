@@ -4,16 +4,23 @@ import { useSignal } from '@preact/signals';
 import { surface } from '../../theme/theme';
 
 import { Portal } from '../portal/portal';
+import { Kbd } from '../kbd/kbd';
 
-export function ToolTip({ children, target, placement }) {
+export function ToolTip({ children, target, placement, kbd, delay }) {
   const visible = useSignal(false);
 
   useEffect(() => {
     const targetNode = target ?? this.__P;
     if (!targetNode) return;
 
-    const showTip = () => (visible.value = true);
-    const hideTip = () => (visible.value = false);
+    let timer;
+    const showTip = () => {
+      timer = setTimeout(() => (visible.value = true), delay ?? 500);
+    };
+    const hideTip = () => {
+      clearTimeout(timer);
+      visible.value = false;
+    };
 
     targetNode.addEventListener('pointerenter', showTip);
     targetNode.addEventListener('pointerleave', hideTip);
@@ -23,6 +30,7 @@ export function ToolTip({ children, target, placement }) {
       targetNode.removeEventListener('pointerenter', showTip);
       targetNode.removeEventListener('pointerleave', hideTip);
       window.removeEventListener('pointerleave', hideTip);
+      clearTimeout(timer);
     };
   }, []);
 
@@ -44,7 +52,14 @@ export function ToolTip({ children, target, placement }) {
             ],
           })}
         >
-          {children}
+          {kbd ? (
+            <span class="inline-flex items-center gap-5">
+              {children}
+              <Kbd keys={kbd} />
+            </span>
+          ) : (
+            children
+          )}
         </div>
       </Portal>
     )

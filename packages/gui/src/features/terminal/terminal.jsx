@@ -1,6 +1,5 @@
 import { useRef, useEffect, useCallback, useImperativeHandle } from 'preact/hooks';
 import { cn } from 'tailwind-variants';
-import { useText, Text } from 'preact-i18n';
 import { Terminal as XTerm } from '@xterm/xterm';
 import { WebglAddon } from '@xterm/addon-webgl';
 import { FitAddon } from '@xterm/addon-fit';
@@ -25,19 +24,12 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
 
   const { board, repl } = useBoard();
 
-  const { waitforConnect } = useText({
-    waitforConnect: <Text id="board.waitforConnect">Waiting for board connection...</Text>,
-  });
-
   const refreshTerminal = useCallback(() => {
     if (!xtermRef.view) return;
     xtermRef.view.clear();
     xtermRef.view.write('\x1b[2K\r');
     xtermRef.view.write(repl.value);
-    if (!board.value) {
-      xtermRef.view.write(waitforConnect);
-    }
-  }, [waitforConnect]);
+  }, []);
 
   useLocaleEffect(() => {
     if (!board.peek()) refreshTerminal();
@@ -53,6 +45,7 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
 
     xtermRef.view.options.cursorBlink = !!board.value;
     xtermRef.view.options.disableStdin = !board.value;
+    xtermRef.view.options.cursorInactiveStyle = board.value ? 'outline' : 'none';
 
     if (board.value) {
       const readData = ({ detail: data }) => xtermRef.view.write(data);
@@ -64,7 +57,7 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
         dataWriter.dispose(); // 取消监听
       });
 
-      xtermRef.view.write('\x1b[2K\r');
+      // xtermRef.view.write('\x1b[2K\r');
     } else {
       if (repl.peek().length > 0) {
         xtermRef.view.write('\r\n');
@@ -73,7 +66,6 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
         cache.set([13, 10], repl.value.length); // 加入 \r\n
         repl.value = cache;
       }
-      xtermRef.view.write(waitforConnect);
     }
   });
 
@@ -94,7 +86,7 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
         disableStdin: true,
         cursorBlink: false,
         cursorStyle: 'block',
-        cursorInactiveStyle: 'outline',
+        cursorInactiveStyle: 'none',
         fontFamily: '"Cascadia Code", Menlo, monospace',
         fontSize: 14,
         lineHeight: 1.2,
@@ -129,7 +121,7 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
       resizer.observe(xtermRef.current);
 
       xterm.write(repl.value);
-      if (!board.value) xterm.write(waitforConnect);
+      // if (!board.value) xterm.write(waitforConnect);
 
       return () => {
         xterm.clear();
@@ -143,7 +135,9 @@ export function Terminal({ class: className, terminalRef, onChangeSize }) {
     <div class="relative flex-1">
       <div
         class={bg({
-          class: cn('absolute w-full h-full px-1.5 py-0.5', 'flex flex-col-reverse overflow-clip', className),
+          class: cn('absolute w-full h-full px-1.5 py-0.5', 'flex flex-col-reverse overflow-clip', className, {
+            'pointer-events-none': !board.value,
+          }),
         })}
         ref={xtermRef}
       ></div>

@@ -14,6 +14,7 @@ export const Button = ({
   success,
   warning,
   ghost,
+  disabled,
   ...props
 }) => {
   return (
@@ -32,7 +33,13 @@ export const Button = ({
                 : ghost
                   ? 'ghost'
                   : undefined,
-        class: cn({ 'rounded-full': icon && rounded }, className),
+        class: cn(
+          {
+            'rounded-full': icon && rounded,
+            'opacity-50 pointer-events-none': disabled,
+          },
+          className,
+        ),
       })}
       {...props}
     >
